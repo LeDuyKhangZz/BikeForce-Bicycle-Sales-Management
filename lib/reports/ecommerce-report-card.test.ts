@@ -39,7 +39,7 @@ describe('ảnh báo cáo Sàn TMĐT', () => {
     const { context, texts } = recordingContext();
     drawEcommerceReportCard(context, {
       employeeName: ECOMMERCE_REPORT_ACCOUNT,
-      reportDate: '08/10/2026',
+      reportDate: 'Thứ Năm, 08/10/2026',
       syncedAt: '08/10/2026, 23:50',
       metrics: [
         { label: 'Đơn hàng', display: '10' },
@@ -82,6 +82,10 @@ describe('ảnh báo cáo Sàn TMĐT', () => {
     ]));
     expect(texts).not.toContain('Đơn từ Ads');
     expect(texts).not.toContain('GMV Ads');
+    expect(texts).toContain('Thứ Năm');
+    expect(texts).toContain('08/10');
+    expect(texts).toContain('2026');
+    expect(texts).not.toContain('Thứ Năm, 08/10');
     expect(texts).toContain('BIKEFORCE · BÁO CÁO SÀN TMĐT');
     expect(texts).not.toContain('TRI ÂN THẦY CÔ');
     expect(texts).not.toContain('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11');

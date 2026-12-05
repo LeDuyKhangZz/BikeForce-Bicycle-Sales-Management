@@ -123,14 +123,13 @@ export function drawEcommerceReportCard(ctx: EcommerceCanvas2DLike, report: Ecom
   ctx.fillText(`Dữ liệu ngày ${report.reportDate}`, 38, 141);
   ctx.fillStyle = 'rgba(255, 245, 220, 0.96)'; roundedRect(ctx, 416, 31, 95, 113, 12); ctx.fill();
   ctx.strokeStyle = '#9f6330'; ctx.lineWidth = 1; roundedRect(ctx, 416.5, 31.5, 94, 112, 12); ctx.stroke();
-  const [day, month, year] = report.reportDate.split('/');
-  const reportDay = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
-  const weekday = Number.isNaN(reportDay.getTime())
-    ? 'Ngày'
-    : new Intl.DateTimeFormat('vi-VN', { weekday: 'long', timeZone: 'UTC' }).format(reportDay);
+  const dateParts = /^(?:(.+?),\s*)?(\d{2})\/(\d{2})\/(\d{4})$/.exec(report.reportDate);
+  const weekday = dateParts?.[1] ?? 'Ngày';
+  const shortDate = dateParts ? `${dateParts[2]}/${dateParts[3]}` : '—';
+  const year = dateParts?.[4] ?? '';
   ctx.textAlign = 'center'; ctx.fillStyle = GREEN; ctx.font = '700 14px ReportFont-Bold';
   ctx.fillText(weekday.charAt(0).toUpperCase() + weekday.slice(1), 464, 60);
-  ctx.fillStyle = RED; ctx.font = '700 23px ReportFont-Bold'; ctx.fillText(`${day ?? ''}/${month ?? ''}`, 464, 94);
+  ctx.fillStyle = RED; ctx.font = '700 23px ReportFont-Bold'; ctx.fillText(shortDate, 464, 94);
   ctx.fillStyle = GREEN; ctx.font = '700 16px ReportFont-Bold'; ctx.fillText(year ?? '', 464, 121); ctx.textAlign = 'left';
 
   panel(ctx, 17, 158, 506, 268); sectionTitle(ctx, 'Tổng quan báo cáo', 180);
