@@ -1,5 +1,9 @@
 # 05 — UI/UX Design
 
+## 05/12/2026 — Nhãn báo cáo telesale Huỳnh Tố Vy (DEC-126)
+
+Hàng/bản xem trước/ảnh của account `Abraham Kế Toán Bánhàng` hiển thị `Huỳnh Tố Vy`, mã `VP-TLS-005`. Dùng mẫu báo cáo telesale 9:16 hiện hữu, gồm khối tháng AMIS và khối ngày SaleWork + CRM. Không thay layout, kích thước control, nền hoặc participant tháng lịch sử. Đã render kiểm tra ảnh 1080×1920 và bản thu nhỏ rộng 375px với fixture ghi rõ dữ liệu giả lập; tên/mã mới đọc được, không tràn.
+
 ## Bổ sung 12/09/2026 — DEC-089
 
 Form công tác phí Admin giữ layout/controls cũ, thêm ba người báo cáo tháng; lưu/mở lại đúng tháng. Báo cáo tháng dùng dòng Công tác phí hiện có; không thêm menu Sales. Không mở Chrome test; 375px chưa kiểm tra trực quan trong task này.

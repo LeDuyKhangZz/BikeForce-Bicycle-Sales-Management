@@ -1,5 +1,5 @@
 const CRM_CALL_EMPLOYEE_CODE_BY_ACCOUNT: Readonly<Record<string, string>> = {
-  'Abraham Kế Toán Bánhàng': 'CT-QL-003',
+  'Abraham Kế Toán Bánhàng': 'VP-TLS-005',
   'Hải TeleSale': 'VP-TLS-004',
   'Nguyễn Nhật Chỉnh': 'KD-MT4-003',
 };

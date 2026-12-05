@@ -45,7 +45,7 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
   });
 
   it('hiển thị mã mới của Hải và không tái dùng mã nhân viên đã nghỉ', () => {
-    expect(getTelesaleCode('Abraham Kế Toán Bánhàng')).toBe('CT-QL-003');
+    expect(getTelesaleCode('Abraham Kế Toán Bánhàng')).toBe('VP-TLS-005');
     expect(getTelesaleCode('Hải TeleSale')).toBe('VP-TLS-004');
     expect(getTelesaleCode('Giao - Kế Toán bán hàng')).toBe('—');
   });
@@ -73,7 +73,7 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
       expect(renderedTexts).not.toContain('20/10');
   });
 
-  it('hiển thị theme tri ân 20/11 cho Nguyễn Thị Kim Hương', () => {
+  it('hiển thị tên và mã telesale Huỳnh Tố Vy trên mẫu báo cáo hiện tại', () => {
     const { context, texts } = recordingContext();
     drawReportCard(context, {
       accountName: 'Abraham Kế Toán Bánhàng', conversations: 1, sentMessages: 2,
@@ -82,6 +82,10 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
     });
 
     const renderedTexts = texts.map((call) => call.text);
+    expect(renderedTexts).toContain('Huỳnh Tố Vy');
+    expect(renderedTexts).toContain('Mã telesale: VP-TLS-005');
+    expect(renderedTexts).not.toContain('Nguyễn Thị Kim Hương');
+    expect(renderedTexts).not.toContain('Mã telesale: CT-QL-003');
     expect(renderedTexts).toContain('TRI ÂN THẦY CÔ');
     expect(renderedTexts).toContain('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11');
     expect(renderedTexts).not.toContain('PHỤ NỮ VIỆT NAM');

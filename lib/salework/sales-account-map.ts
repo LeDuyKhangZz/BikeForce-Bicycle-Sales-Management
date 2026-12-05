@@ -20,7 +20,7 @@ const SALES_SALEWORK_ACCOUNT_MAP: Readonly<Record<string, string>> = {
 
 const SALEWORK_DISPLAY_NAME_MAP: Readonly<Record<string, string>> = {
   // Giữ nguyên tài khoản SaleWork lịch sử; chỉ đổi người đang sử dụng luồng này.
-  'Abraham Kế Toán Bánhàng': 'Nguyễn Thị Kim Hương',
+  'Abraham Kế Toán Bánhàng': 'Huỳnh Tố Vy',
 };
 
 /** Các tài khoản TeleSale cần xuất báo cáo cuối ngày từ SaleWork. */
@@ -40,12 +40,12 @@ const SALEWORK_ONLY_REPORT_ACCOUNT_NAMES: ReadonlySet<string> = new Set(['Cô L�
 
 const SALEWORK_ACCOUNT_SELECTION_NAME_MAP: Readonly<Record<string, string>> = {
   // SaleWork đã đổi nhãn tài khoản; giữ khóa snapshot cũ để không tách lịch sử.
-  'Abraham Kế Toán Bánhàng': 'Chị Hương',
+  'Abraham Kế Toán Bánhàng': 'Vy Telesale',
   'Abraham Khải Khánh Hoà': 'Khải MT',
 };
 
 const SALEWORK_ACCOUNT_CANONICAL_NAME_MAP: Readonly<Record<string, string>> = {
-  'Chị Hương': 'Abraham Kế Toán Bánhàng',
+  'Vy Telesale': 'Abraham Kế Toán Bánhàng',
   'Abraham Khải Miền Trung': 'Abraham Khải Khánh Hoà',
   'Khải MT': 'Abraham Khải Khánh Hoà',
 };

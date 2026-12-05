@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-126 — Báo cáo telesale Huỳnh Tố Vy thay luồng Chị Hương
+
+- **Date:** 2026-12-05.
+- **Decision:** Theo xác nhận và ảnh tài khoản của người dùng, chọn biệt danh SaleWork `Vy Telesale`, chuẩn hóa về khóa hiện hữu `Abraham Kế Toán Bánhàng`. Báo cáo telesale hiện tại hiển thị `Huỳnh Tố Vy`, mã CRM/mã trên ảnh `VP-TLS-005`; khối AMIS trong báo cáo này đọc đúng nhân viên `Huỳnh Tố Vy`. Bỏ alias chọn `Chị Hương` và không ghép mã `CT-QL-003` vào luồng này.
+- **Reason:** Tài khoản nguồn đã đổi người phụ trách/biệt danh, khiến worker bỏ qua tài khoản và báo cáo vẫn ghép số của người trước.
+- **Alternatives:** Tạo khóa SaleWork mới sẽ làm đứt URL/snapshot; chỉ đổi tên hiển thị vẫn ghép nhầm dữ liệu CRM/AMIS; tìm gần đúng tên có thể chọn sai tài khoản. Giữ khóa cũ và đổi ánh xạ tường minh.
+- **Impact:** Đồng bộ chọn Vy Telesale; bảng, danh sách telesale và ảnh dùng cùng nhãn/mã mới. CRM chỉ cộng snapshot đúng ngày và đúng mã một lần, không nhân bản hàng. Không đổi schema/quyền/thuật toán cộng; các participant lương/tổng kết tháng lịch sử của Nguyễn Thị Như Quỳnh và Nguyễn Thị Kim Hương không bị đổi danh tính. Dữ liệu thật phải được nguồn cập nhật thành công trước khi nghiệm thu đầy đủ.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 05/12/2026.
+
 ## DEC-089 — Công tác phí ba participant báo cáo tháng
 
 - Date: 2026-09-12.

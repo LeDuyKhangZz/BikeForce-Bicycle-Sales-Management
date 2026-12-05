@@ -1,5 +1,24 @@
 # BikeForce Project Checklist
 
+## 2026-12-05 — Ghép telesale Huỳnh Tố Vy (DEC-126)
+
+- [x] Chọn `Vy Telesale`, giữ khóa SaleWork cũ; nhãn/AMIS Huỳnh Tố Vy, CRM/mã ảnh `VP-TLS-005`.
+- [x] Test ghép đúng một báo cáo, không cộng số chị Hương/hôm trước, không cộng lặp; renderer đúng tên/mã.
+- [x] 10 regression đỏ trước sửa; 114/114 pass sau sửa, typecheck/ESLint riêng file/build production pass.
+- [x] Kiểm tra ảnh fixture 1080×1920 và 375px; cập nhật quyết định/nghiệp vụ/data flow/UI/testing.
+- [x] Làm mới phiên CRM và chạy lấy dữ liệu hôm nay: HTTP 200, 1 dòng, chưa có mã Vy.
+- [ ] Xác nhận sync SaleWork thật có Vy sau lỗi HTTP 403/xác thực; đối chiếu CRM Vy đúng ngày.
+- [ ] Push/deploy mapping và kiểm tra báo cáo production; không coi ảnh fixture là số liệu thật.
+
+## 2026-12-05 — Kiểm tra vận hành SaleWork (ISSUE-065)
+
+- [x] Xác minh task chính vẫn bật, lặp 10 phút và tự chạy sáng 05/12.
+- [x] Quan sát lượt 08:16–08:20: SaleWork timeout bảng, chưa ghi số hôm nay; snapshot gần nhất 23:12:57 ngày 04/12 với 11 tài khoản.
+- [x] Phân biệt thiếu tài khoản Chị Hương, lỗi SaleWork và lỗi AMIS/CRM độc lập; ghi rõ giới hạn kiểm tra bằng log/snapshot.
+- [x] Chạy quality gate: typecheck pass; unit 89 passed/1 failed, lint 8 errors/2 warnings, build lỗi tải font; không ghi PASS toàn bộ.
+- [ ] Xác nhận một lượt lịch ngày 05/12 ghi thành công và số liệu production đúng ngày qua phiên chịu RLS.
+- [ ] Kiểm tra tên/quyền của Chị Hương và nguyên nhân bảng SaleWork không xuất hiện sau Tổng hợp.
+
 ## 2026-11-20 — Thêm chi nhánh Hạt Dẻ 77 OIK Q11
 
 - [x] Tái hiện lỗi RPC/validation trước sửa; chỉ rõ allowlist và CHECK thiếu mã.

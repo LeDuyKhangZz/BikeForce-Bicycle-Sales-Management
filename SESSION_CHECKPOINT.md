@@ -1,5 +1,21 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-05 — Nối báo cáo telesale Huỳnh Tố Vy (DEC-126)
+
+Đã đổi alias chọn SaleWork từ `Chị Hương` sang `Vy Telesale`, giữ khóa `Abraham Kế Toán Bánhàng`; nhãn báo cáo/nguồn AMIS là `Huỳnh Tố Vy`, CRM và mã trên ảnh `VP-TLS-005`. Đã bỏ ghép `CT-QL-003`. Không thay participant lương/tổng kết tháng lịch sử. Regression service xác nhận chỉ một báo cáo, chỉ cộng CRM Vy đúng ngày một lần; fixture có số chị Hương/hôm trước để khóa không ghép nhầm. 10 test đỏ trước sửa; sau sửa 114/114 pass, typecheck, ESLint file thay đổi và build production pass. Lint toàn repo còn 8 errors/2 warnings hiện hữu. Ảnh fixture 1080×1920 và 375px đã render/xem đúng tên/mã, không phải báo cáo số liệu thật.
+
+Đã làm mới phiên CRM bằng `amis-harvest.ts --crm-only` (không Telegram) và chạy `fetch_call_statistics.py`: HTTP 200, ghi 1 nhân viên; nguồn chưa trả `VP-TLS-005` ngày 05/12. Sync SaleWork thử trong sandbox bị chặn mạng; lượt có quyền mạng vẫn gặp HTTP 403/boot-verify-failed rồi timeout chờ Tổng quan 90 giây, chưa xác nhận snapshot Vy. Không đọc trực tiếp DB bằng service role hoặc sửa schema/quyền. ISSUE-065 giữ mở cho phần lỗi nguồn.
+
+**Next Exact Steps:** kiểm tra phiên SaleWork của profile đồng bộ và lượt lịch kế tiếp; sau khi nguồn hoạt động, xác nhận log ghi đủ 12 tài khoản và snapshot `Abraham Kế Toán Bánhàng`. Chờ/đối chiếu CRM `VP-TLS-005` đúng ngày. Triển khai commit mapping lên web để `/admin/report-previews`, `/admin/salework` và URL ảnh hiện tên/mã Vy. Chưa được dùng ảnh fixture để gửi như báo cáo thật.
+
+## 2026-12-05 — Kiểm tra sức khỏe đồng bộ SaleWork (ISSUE-065)
+
+Kiểm tra lúc 08:20 giờ Việt Nam: task `BikeForce - Auto Sync Reports` vẫn bật, lặp `PT10M`. Lượt tự chạy 08:16:22–08:20:07 thất bại: SaleWork đã bấm Tổng hợp nhưng chờ hàng bảng 60 giây bị timeout; không có dòng xác nhận ghi Supabase. Snapshot cục bộ còn mốc 23:12:57 ngày 04/12, 11 tài khoản; log lượt đó xác nhận ghi Supabase và Polymind 2/2 HTTP 200. Tài khoản `Chị Hương` / `Abraham Kế Toán Bánhàng` không thấy trong dropdown nên bị bỏ qua. AMIS/CRM cũng lỗi riêng (timeout Chọn tham số, phiên hết hạn). Không kết luận toàn bộ đồng bộ đang bình thường.
+
+Chỉ quan sát lịch tự chạy và đọc log/source/snapshot, không khởi chạy thêm sync, đổi lịch, sửa source hoặc đọc production DB bằng service role. Kiểm chứng: typecheck exit 0; unit SaleWork/nhóm độc lập 89 passed, 1 failed (test CRM còn kỳ vọng `VP-SA-001`, code trả `CT-QL-003`); lint 8 errors/2 warnings hiện hữu; build thất bại tải Inter từ Google Fonts. Chưa xác minh ảnh production/đọc lại DB bằng phiên chịu RLS.
+
+**Next Exact Steps:** quan sát kết quả lượt lịch 08:21:26 hoặc lượt kế tiếp trong `logs/auto-sync.log`; chỉ xác nhận cập nhật khi có `Đã lưu ... tài khoản ngày vào Supabase`. Nếu tiếp tục timeout, kiểm tra bảng/khoảng ngày và phản hồi Tổng hợp trên SaleWork. Xác nhận tên/quyền hiện tại của tài khoản Chị Hương trước khi sửa mapping; kiểm tra đăng nhập AMIS riêng. Không dùng số hôm trước làm số hôm nay.
+
 ## 2026-11-20 — Hạt Dẻ nhận 77 OIK Q11 (DEC-125 / ISSUE-064)
 
 Đã chuẩn bị migration `20261120030000_hatde_oik_q11_branch.sql`: CHECK bảng và RPC nhận thêm `bep_trung_tam`, `77_oik_q11`, giữ sáu mã lịch sử, payload 1–8 mã không trùng. Mapping ứng dụng thêm `77 OIK Q11`; Zod lấy giới hạn theo danh mục. Không đổi RLS/quyền/cột/chữ ký RPC. SQL cloud chưa được người dùng cung cấp, nên phân tích dựa vào migration repo và local, chưa khẳng định cloud giống hệt.

@@ -1,5 +1,9 @@
 # 07 — API & Data Flow
 
+## 05/12/2026 — Ghép telesale Huỳnh Tố Vy (DEC-126)
+
+Worker chọn `Vy Telesale`, chuẩn hóa về `Abraham Kế Toán Bánhàng` và ghi snapshot như cũ. Khi dựng báo cáo, service nối snapshot CRM `__CRM70__:<ngày VN>:VP-TLS-005`, cộng chỉ số bằng `combineCallMetrics` đúng một lần; phần AMIS dùng `Huỳnh Tố Vy` và tháng hiện tại. Trang SaleWork, danh sách xem trước telesale và renderer dùng nhãn `Huỳnh Tố Vy` / `VP-TLS-005`. URL ảnh vẫn `/api/salework/report-image?account=Abraham%20K%E1%BA%BF%20To%C3%A1n%20B%C3%A1nh%C3%A0ng`; cơ chế xác thực không đổi. Không dùng snapshot CRM hôm trước hoặc mã `CT-QL-003` làm dữ liệu thay thế.
+
 ## 19/10/2026 — Luồng Pancake Việt Nam và Singapore
 
 Supabase Cron gọi `pancake-sync`; worker chạy hai shop độc lập bằng `Promise.allSettled`. Shop Việt Nam đọc mọi nguồn theo ngày UTC+7, shop Singapore đọc ngày UTC+8 và nhận hai nguồn Shopee/TikTok. Mỗi shop gọi cùng RPC upsert theo khóa `(report_date, shop_id)`. UI/route ảnh đọc collection hai snapshot; tổng quan lấy Việt Nam, phần nguồn hiển thị riêng Singapore bằng SGD.

@@ -1,5 +1,18 @@
 # 12 — Known Issues
 
+## ISSUE-065 — SaleWork vẫn chạy lịch nhưng cập nhật không ổn định và thiếu Chị Hương
+
+- **Severity:** P1.
+- **Status:** OPEN — ghi nhận 2026-12-05 lúc 08:20 giờ Việt Nam.
+- **Module:** `scripts/salework-sync.ts` / Scheduled Task đồng bộ báo cáo.
+- **Description:** lịch 10 phút còn bật nhưng lượt sáng 05/12 không lấy được bảng SaleWork; những lượt thành công gần nhất chỉ lưu 11 tài khoản, bỏ qua Chị Hương.
+- **Expected:** số liệu ngày hiện tại được ghi khi bảng nguồn tải đầy đủ; tài khoản cấu hình còn sử dụng phải được chọn đúng.
+- **Actual:** lượt 08:16:22–08:20:07 timeout 60 giây chờ hàng bảng sau Tổng hợp. Snapshot cục bộ còn 23:12:57 ngày 04/12; log lượt tối xác nhận ghi 11 tài khoản và Polymind 2/2 HTTP 200. Dropdown không có `Chị Hương` / `Abraham Kế Toán Bánhàng`.
+- **Root Cause:** người dùng xác nhận tài khoản có biệt danh mới `Vy Telesale` và thuộc Huỳnh Tố Vy / CRM `VP-TLS-005`, trong khi mapping còn tìm Chị Hương. Nguyên nhân timeout nguồn chưa xác định đầy đủ; lượt thử tiếp theo còn HTTP 403/xác thực. AMIS/CRM có lỗi độc lập và không ngăn nhóm SaleWork được gọi.
+- **Fix:** DEC-126 đã sửa alias, nhãn, mã CRM/ảnh và nguồn AMIS trong báo cáo telesale; giữ khóa lịch sử. Refresh CRM-only thành công, chạy Report 70 HTTP 200/ghi 1 dòng nhưng chưa có mã Vy hôm nay. Giữ OPEN vì SaleWork thật còn timeout/xác thực, chưa xác nhận ghi Vy.
+- **Verification:** quan sát trực tiếp Scheduled Task và log 05/12, đối chiếu file snapshot/source; chưa đọc lại DB/ảnh production. Ngày 04/12 có 27/32 lượt log ghi SaleWork. Typecheck pass; unit liên quan 89 passed/1 failed (mã CRM kỳ vọng cũ), lint 8 errors/2 warnings, build lỗi tải Inter; không coi các kiểm tra source là bằng chứng nguồn đã phục hồi.
+- **Verification sau DEC-126:** 10 test đỏ trước sửa; 114/114 liên quan pass sau sửa, typecheck/ESLint file thay đổi/build production pass. Ảnh fixture 375px đúng tên/mã. Lượt SaleWork có mạng lỗi HTTP 403 rồi timeout 90 giây chờ Tổng quan; chưa đóng issue từ kết quả test.
+
 ## ISSUE-054 — AMIS bỏ chọn nhân viên khi checkbox đã bật sẵn
 
 **Severity:** P1

@@ -75,7 +75,9 @@ describe('normalizeSaleWorkAccountName', () => {
     ['(OFF)Hải TeleSale', 'Hải TeleSale'],
     ['(off) Abraham San Miền Trung ', 'Abraham San Miền Trung'],
     ['  (OFF)   Abraham Khải Hcm  ', 'Abraham Khải Hcm'],
-    ['Chị Hương', 'Abraham Kế Toán Bánhàng'],
+    ['Vy Telesale', 'Abraham Kế Toán Bánhàng'],
+    ['(OFF) Vy Telesale', 'Abraham Kế Toán Bánhàng'],
+    ['Chị Hương', 'Chị Hương'],
     ['Abraham Khải Miền Trung', 'Abraham Khải Khánh Hoà'],
     ['(OFF) Abraham Khải Miền Trung', 'Abraham Khải Khánh Hoà'],
     ['Khải MT', 'Abraham Khải Khánh Hoà'],
@@ -85,9 +87,9 @@ describe('normalizeSaleWorkAccountName', () => {
 });
 
 describe('getSaleWorkAccountSelectionName', () => {
-  it('chọn Chị Hương nhưng giữ khóa snapshot kế toán cũ', () => {
+  it('chọn Vy Telesale nhưng giữ khóa snapshot kế toán cũ', () => {
     expect(getSaleWorkAccountSelectionName('Abraham Kế Toán Bánhàng')).toBe(
-      'Chị Hương',
+      'Vy Telesale',
     );
   });
 
@@ -105,8 +107,8 @@ describe('getSaleWorkAccountSelectionName', () => {
 });
 
 describe('getSaleWorkDisplayName', () => {
-  it('đổi nhãn tài khoản kế toán sang Kim Hương nhưng giữ nguyên khóa SaleWork', () => {
-    expect(getSaleWorkDisplayName('Abraham Kế Toán Bánhàng')).toBe('Nguyễn Thị Kim Hương');
+  it('đổi nhãn báo cáo telesale sang Huỳnh Tố Vy nhưng giữ nguyên khóa SaleWork', () => {
+    expect(getSaleWorkDisplayName('Abraham Kế Toán Bánhàng')).toBe('Huỳnh Tố Vy');
     expect(getSaleWorkDisplayName('Abraham Khải Hcm')).toBe('Abraham Khải Hcm');
   });
 });
@@ -146,9 +148,9 @@ describe('tài khoản báo cáo TeleSale', () => {
 });
 
 describe('AMIS_EMPLOYEE_MAP', () => {
-  it('giữ luồng SaleWork kế toán nhưng lấy số liệu AMIS và CRM của Kim Hương', () => {
-    expect(AMIS_EMPLOYEE_MAP['Abraham Kế Toán Bánhàng']).toBe('Nguyễn Thị Kim Hương');
-    expect(getCrmCallEmployeeCode('Abraham Kế Toán Bánhàng')).toBe('CT-QL-003');
+  it('ghép luồng SaleWork kế toán với số liệu AMIS và CRM của Huỳnh Tố Vy', () => {
+    expect(AMIS_EMPLOYEE_MAP['Abraham Kế Toán Bánhàng']).toBe('Huỳnh Tố Vy');
+    expect(getCrmCallEmployeeCode('Abraham Kế Toán Bánhàng')).toBe('VP-TLS-005');
   });
 
   it('ghép Hải TeleSale với đúng nhân viên AMIS mới và bỏ nhân viên đã nghỉ', () => {

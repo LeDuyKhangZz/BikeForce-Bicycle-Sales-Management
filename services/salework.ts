@@ -67,7 +67,7 @@ type AmisEmployeeMetricRow = {
  * Thêm dòng mới khi có tài khoản SaleWork mới cần gắn số liệu AMIS.
  */
 export const AMIS_EMPLOYEE_MAP: Record<string, string> = {
-  'Abraham Kế Toán Bánhàng': 'Nguyễn Thị Kim Hương',
+  'Abraham Kế Toán Bánhàng': 'Huỳnh Tố Vy',
   'Hải TeleSale': 'Đặng Thanh Hải',
   'Abraham Nhâm Miền Trung': 'Võ Thanh Nhâm',
   'Nguyễn Nhật Chỉnh': 'Nguyễn Nhật Chỉnh',

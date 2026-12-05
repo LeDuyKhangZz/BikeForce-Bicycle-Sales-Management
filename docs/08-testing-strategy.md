@@ -1,5 +1,9 @@
 # 08 — Testing Strategy
 
+## 05/12/2026 — Hồi quy ghép telesale Vy (DEC-126)
+
+`lib/salework/telesale-report.test.ts` chạy service với nguồn giả lập gồm SaleWork, CRM Vy đúng ngày, CRM Vy hôm trước và CRM chị Hương. Khóa đúng một báo cáo, chỉ cộng mã `VP-TLS-005` đúng ngày một lần, AMIS chọn Vy và không lấy số cũ làm fallback. Test mapping kiểm alias `Vy Telesale`/`(OFF)`, renderer kiểm tên/mã mới và loại tên/mã cũ. Đã thấy 10 test đỏ trước sửa; sau sửa nhóm liên quan 114/114 pass, gồm kiểm tra participant tháng lịch sử. Typecheck, ESLint các file thay đổi và production build pass; lint toàn repo vẫn có 8 errors/2 warnings hiện hữu. Kiểm tra ảnh 375px dùng fixture có nhãn, không phải bằng chứng dữ liệu production.
+
 ## Hạt Dẻ — bổ sung 77 OIK Q11 (20/11/2026)
 
 Đã tái hiện payload sáu chi nhánh bị `P0001` trên Supabase local trước migration, và unit Zod từ chối mã mới. Sau migration: 13 integration test xác nhận payload 0/0, đủ tám mã, tập con một mã, idempotency, CHECK bảng, mã lạ/trùng, tổng lệch, số âm/null, mảng rỗng/sai kiểu/quá giới hạn; các lượt lỗi không thay snapshot đã lưu. Ba RLS test qua JWT thật xác nhận Admin đọc được, Sales không đọc, anon/authenticated không gọi RPC và forced RLS/quyền DML worker giữ nguyên. 42 unit liên quan schema/view model/webhook/ảnh pass, gồm route ảnh dùng view model thật trả 200/image/png với sáu mã có 77 OIK Q11. `scripts/test-hatde-oik-snapshot.sql` dùng đúng payload người dùng trong transaction kết thúc `ROLLBACK`. Chưa chạy trên production.

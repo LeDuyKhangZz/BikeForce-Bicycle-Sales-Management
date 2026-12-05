@@ -1,5 +1,17 @@
 # BikeForce Worklog
 
+## 2026-12-05 — Báo cáo telesale Huỳnh Tố Vy
+
+Theo yêu cầu/ảnh người dùng, DEC-126 đổi chọn SaleWork sang `Vy Telesale`, khóa cũ `Abraham Kế Toán Bánhàng`, nhãn/AMIS `Huỳnh Tố Vy`, CRM/mã ảnh `VP-TLS-005`. Không còn ghép chị Hương/`CT-QL-003` vào báo cáo hiện tại; không đổi participant tháng lịch sử. Đã thấy 10 test regression đỏ rồi 114/114 liên quan xanh sau sửa; typecheck, ESLint file thay đổi và build production pass. Lint toàn repo còn 8 errors/2 warnings hiện hữu. Render/xem ảnh fixture ở 1080×1920 và rộng 375px xác nhận tên/mã không tràn.
+
+Làm mới phiên CRM hiện hữu thành công, chạy lấy ngày 05/12 HTTP 200/ghi 1 dòng; nguồn chưa trả mã Vy. Lượt SaleWork có mạng bị HTTP 403/lỗi xác thực, timeout 90 giây chờ Tổng quan; chưa xác nhận dữ liệu Vy thật. Không gửi Telegram thủ công, không đọc DB bằng service-role, không thay schema/quyền. Chỉ các kiểm tra nguồn thật mới có thể đóng phần vận hành còn lại của ISSUE-065.
+
+## 2026-12-05 — Kiểm tra tự động lấy số liệu SaleWork
+
+Đọc Scheduled Task thực tế, source điều phối, log và snapshot cục bộ. Task chính vẫn bật/lặp 10 phút; task `SaleWork Daily Sync` cũ đã tắt, nguồn đang chạy qua `reports:sync`. Lượt tự chạy 08:16:22–08:20:07 lỗi timeout 60 giây chờ bảng SaleWork sau Tổng hợp; lần ghi thành công gần nhất trong log là lượt 23:11–23:13 ngày 04/12, snapshot cục bộ cập nhật 23:12:57 với 11 tài khoản, Polymind 2/2 HTTP 200. Chị Hương bị bỏ qua vì không có trong dropdown. Ngày 04/12 có 27/32 lượt log ghi thành công SaleWork, nên lịch vẫn hoạt động nhưng nguồn chưa ổn định. AMIS/CRM lỗi riêng; không suy lỗi tổng thành mọi nguồn đều chưa ghi. Ghi ISSUE-065, chưa sửa hoặc đóng.
+
+Không chạy thêm sync/gửi thông báo, đổi source/config/lịch/schema hoặc đọc production DB. Typecheck exit 0; unit liên quan 89 passed/1 failed (kỳ vọng mã CRM cũ); lint 8 errors/2 warnings; build thất bại tải Google Fonts. Chỉ cập nhật hồ sơ chẩn đoán, giữ nguyên các thay đổi có sẵn trong working tree. Next: theo dõi lượt lịch kế tiếp, đối chiếu tài khoản Chị Hương và trạng thái bảng Tổng hợp; kiểm tra AMIS riêng.
+
 ## 2026-11-20 — Sửa danh mục chi nhánh RPC Hạt Dẻ
 
 Người dùng yêu cầu SQL sửa lỗi khi thêm 77 OIK Q11. SQL repo thiếu cả mã mới và Bếp trung tâm trong allowlist/CHECK; payload sáu dòng chỉ còn bốn dòng hợp lệ, gây exception. Biên 1–6 không phải nguyên nhân với sáu dòng, tổng 0 và so sánh -100 hợp lệ. Production có thể đã khác repo vì người dùng cho biết Bếp trung tâm từng chạy được.
