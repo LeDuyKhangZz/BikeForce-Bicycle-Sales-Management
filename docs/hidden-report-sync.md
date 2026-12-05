@@ -12,6 +12,17 @@ Task chính vẫn bật và lặp `PT10M`; task `SaleWork Daily Sync` cũ tắt,
 
 Ngày 04/12 có 27/32 lượt log ghi thành công SaleWork; các lượt còn lại có timeout hoặc lỗi tiến trình. Wrapper chỉ ghi stdout/stderr sau khi process kết thúc, nên một dòng START chưa kèm END không chứng minh riêng SaleWork bị treo. Đọc snapshot cục bộ cần đối chiếu log ghi Supabase vì file được tạo trước lệnh upsert. Chưa đọc lại production DB/ảnh; không khởi chạy thêm sync hoặc thay đổi cấu hình trong lượt kiểm tra này. Lượt lịch kế tiếp theo Scheduler là 08:21:26 ngày 05/12; đối chiếu log kết thúc trước khi xác nhận phục hồi.
 
+**DEC-090 kiểm chứng thật:** TaskPT10M đã áp dụng. Wrapper -NoTelegram kết thúc12:00:22 exit0/stderr rỗng, Chrome AMIS đóng; harvestCRM lượt tiếp theo tựmở cùngprofile và đóng lại sau exit0. Không cần deploywebsite.
+
+**Kiểm chứng cuối 2026-09-14:** Wrapper -NoTelegram 11:52:54–11:53:25 exit 0, stderr rỗng; AMIS và SaleWork hoàn tất. Lượt Scheduled Task tự chạy kế tiếp chưa quan sát.
+
+**Cập nhật ISSUE-053:** SaleWork đã chạy thật exit 0, ghi đủ 8 tài khoản sau khi chờ Tổng hợp tải hoàn tất (tối đa 180s) và hai lượt bảng đầy đủ/ổn định. Giữ thao tác cũ; script chờ session WebSocket trước mở thống kê. Kiểm tra wrapper dùng -NoTelegram; lượt lịch cần theo dõi riêng.
+
+**2026-09-14 — ISSUE-053:** Script SaleWork chờ loading và reload một lần nếu kẹt trước chọn tài khoản; không force click. AMIS tự tạo cache công nợ tháng hiện tại VN trong harvest ngày. Kiểm tra thật: ACT tháng 09 + push thành công, SaleWork vẫn lỗi nguồn HTTP 500/403/e.reduce sau retry; task toàn chuỗi chưa xác nhận thành công.
+
+Task `BikeForce - Auto Sync Reports` chạy mỗi 10 phút (DEC-090) với logic trong
+`scripts/sync-all-reports.bat` → `npm.cmd run reports:sync`.
+
 ## Action mới
 
 - Program: `C:\Windows\System32\wscript.exe`
