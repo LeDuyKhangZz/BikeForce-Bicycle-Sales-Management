@@ -23,7 +23,24 @@ class DailyReport70RequestTest(unittest.TestCase):
         columns = base64.b64decode(report70.request_body(report_day)["Columns"]).decode("utf-8")
 
         self.assertIn("QuantityOfCalled", columns)
-        self.assertIn("TotalCallAwayTime", columns)
+        self.assertIn("TotalCallTime", columns)
+
+    def test_normalize_rows_keeps_total_call_time(self) -> None:
+        rows = report70.normalize_rows({"Data": [{
+            "Code": "VP-TLS-005", "FullName": "Huỳnh Tố Vy",
+            "QuantityOfCall": 5, "QuantityOfCalled": 5,
+            "TotalCallAwayTime": 120, "TotalCallIncomingTime": 60,
+            "TotalCallTime": 180,
+        }]})
+
+        self.assertEqual(rows[0]["total_quantity"], 5)
+        self.assertEqual(rows[0]["called_quantity"], 5)
+        self.assertEqual(rows[0]["total_duration_seconds"], 180)
+        payload = report70.build_snapshot_payload(rows, "2026-12-05", "2026-12-05T04:00:00Z")
+        self.assertEqual(payload[0]["account_name"], "__CRM70__:2026-12-05:VP-TLS-005")
+        self.assertEqual(payload[0]["call_duration"], "CRM_TOTAL:180 giây")
+        self.assertEqual(payload[0]["conversations"], 5)
+        self.assertEqual(payload[0]["outgoing_calls"], 5)
 
     def test_snapshot_key_is_daily_not_monthly(self) -> None:
         self.assertEqual(

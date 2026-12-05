@@ -27,15 +27,14 @@ describe('combineCallMetrics', () => {
         {
           totalQuantity: 12,
           calledQuantity: 12,
-          incomingSuccessful: 3,
-          outgoingDurationSeconds: 694,
+          totalDurationSeconds: 800,
         },
       ),
     ).toEqual({
       conversations: 25,
       outgoingCalls: 12,
-      incomingCalls: 5,
-      callDuration: '36.51 phút',
+      incomingCalls: 2,
+      callDuration: '38.37 phút',
     });
   });
 

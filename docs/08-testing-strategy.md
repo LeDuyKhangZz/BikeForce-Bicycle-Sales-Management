@@ -1,5 +1,9 @@
 # 08 — Testing Strategy
 
+## 05/12/2026 — Hồi quy ba phép cộng CRM telesale (DEC-129)
+
+Unit `combineCallMetrics` kiểm chỉ cộng tổng lượng, SL đã gọi và tổng thời gian; cuộc gọi đến không đổi dù CRM có giá trị. Service test hai mã/ngày Vy/Hằng, tin nhắn giữ SaleWork, không lấy ngày/mã khác, và không nhầm thời gian snapshot cũ với `TotalCallTime`. Python test cột `TotalCallTime` và payload đánh dấu `CRM_TOTAL:`. Kiểm ảnh API sau khi worker sync snapshot mới.
+
 ## 05/12/2026 — Mẫu ảnh Noel ba báo cáo (DEC-128)
 
 Test chọn nền chỉ cho Vy/Hằng/Triết, giữ nền cũ cho Hải/Cô Lê/Sales khác. Test text trên hai renderer xác nhận nhãn Noel thay 20/11 ở ba báo cáo, số liệu động vẫn hiện. Dựng fixture ảnh 1080×1920 và bản thu 375px cho Vy, Hằng, Triết để kiểm chữ/tên không lẫn đồ trang trí. Test hồi quy ô ngày Triết với `Thứ Năm, 08/10/2026`; API production sau deploy trả HTTP 200 cho cả ba ảnh và đã xem đúng thứ/ngày/năm.

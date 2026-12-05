@@ -135,8 +135,10 @@ function combineReportCalls(
       ? {
           totalQuantity: row.conversations,
           calledQuantity: row.outgoing_calls,
-          incomingSuccessful: row.incoming_calls,
-          outgoingDurationSeconds: parseSaleWorkDurationSeconds(row.call_duration),
+          // Snapshot cũ lưu thời gian gọi đi; chỉ cộng bản mới mang TotalCallTime.
+          totalDurationSeconds: row.call_duration.startsWith('CRM_TOTAL:')
+            ? parseSaleWorkDurationSeconds(row.call_duration)
+            : 0,
         }
       : null,
   );

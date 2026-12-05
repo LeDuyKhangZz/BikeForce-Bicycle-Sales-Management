@@ -246,6 +246,27 @@ def crm_snapshot_key(report_date: str, employee_code: str) -> str:
     return f"__CRM70__:{report_date}:{employee_code}"
 
 
+def build_snapshot_payload(
+    rows: list[dict[str, Any]], report_date: str, synced_at: str
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "account_name": crm_snapshot_key(report_date, row["employee_code"]),
+            "conversations": row["total_quantity"],
+            "sent_messages": 0,
+            "received_messages": 0,
+            "incoming_calls": row["incoming_successful"],
+            "outgoing_calls": row["called_quantity"],
+            "missed_calls": row["not_called_quantity"],
+            # CRM_TOTAL phân biệt TotalCallTime với snapshot cũ lưu TotalCallAwayTime.
+            "call_duration": f"CRM_TOTAL:{row['total_duration_seconds']} giây",
+            "updated_at": synced_at,
+        }
+        for row in rows
+        if row["employee_code"] and row["employee_name"]
+    ]
+
+
 def upsert_to_supabase(rows: list[dict[str, Any]], report_day: datetime) -> int:
     """Ghi snapshot CRM theo ngày; chạy lại cùng ngày không cộng lặp."""
     if not SUPABASE_URL or not SERVICE_ROLE_KEY:
@@ -258,21 +279,7 @@ def upsert_to_supabase(rows: list[dict[str, Any]], report_day: datetime) -> int:
 
     synced_at = datetime.now(timezone.utc).isoformat()
     report_date = report_day.strftime("%Y-%m-%d")
-    payload = [
-        {
-            "account_name": crm_snapshot_key(report_date, row["employee_code"]),
-            "conversations": row["total_quantity"],
-            "sent_messages": 0,
-            "received_messages": 0,
-            "incoming_calls": row["incoming_successful"],
-            "outgoing_calls": row["called_quantity"],
-            "missed_calls": row["not_called_quantity"],
-            "call_duration": f"{row['outgoing_duration_seconds']} giây",
-            "updated_at": synced_at,
-        }
-        for row in rows
-        if row["employee_code"] and row["employee_name"]
-    ]
+    payload = build_snapshot_payload(rows, report_date, synced_at)
     if not payload:
         return 0
 

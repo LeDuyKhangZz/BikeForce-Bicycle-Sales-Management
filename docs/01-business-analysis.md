@@ -1,5 +1,9 @@
 # 01 — Business Analysis (Phân tích nghiệp vụ)
 
+## 05/12/2026 — Quy tắc cộng CRM cho telesale Vy/Hằng (DEC-129)
+
+Sáu dòng hoạt động ngày của Vy và Hằng lấy SaleWork làm gốc. Chỉ cộng CRM Report 70 đúng ngày và đúng mã nhân viên vào ba dòng: “Số lượng hội thoại tương tác” + `Tổng số lượng`, “Số lượng cuộc gọi đã gọi” + `SL đã gọi`, “Tổng thời gian đã nghe máy” + `Tổng thời gian gọi`. “Số lượng tin nhắn đã gửi”, “Số lượng tin nhắn đã nhận” và “Số lượng cuộc gọi đến đã nghe” giữ nguyên SaleWork. Không có CRM đúng ngày thì giữ số SaleWork; không lấy mã/ngày của người khác.
+
 ## Bổ sung 05/12/2026 — Báo cáo telesale Nguyễn Thị Thúy Hằng (DEC-127)
 
 Tài khoản SaleWork `Thúy Hằng Abraham Bike` / biệt danh `Hằng Telesale` và nhân viên CRM `VP-TLS-006` / `Nguyễn Thị Thúy Hằng` là một người. Tạo một báo cáo telesale riêng cho Hằng, không cộng chung với Vy. Số hoạt động ghép SaleWork với CRM đúng ngày/mã một lần; số AMIS tháng chỉ lấy nhân viên Hằng khi nguồn có dòng tương ứng.

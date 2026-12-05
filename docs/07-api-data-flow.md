@@ -1,5 +1,9 @@
 # 07 — API & Data Flow
 
+## 05/12/2026 — Ba phép cộng CRM của Vy/Hằng (DEC-129)
+
+`fetch_call_statistics.py` ghi khóa `__CRM70__:<ngày VN>:<mã>` với `conversations = QuantityOfCall`, `outgoing_calls = QuantityOfCalled`, `call_duration = CRM_TOTAL:<TotalCallTime> giây`. `getSaleWorkReport()` nối đúng khóa `VP-TLS-005`/`VP-TLS-006` vào snapshot SaleWork ngày; chỉ cộng ba trường đó. `sent_messages`, `received_messages`, `incoming_calls` vẫn từ SaleWork. Dấu `CRM_TOTAL:` ngăn snapshot cũ lưu `TotalCallAwayTime` bị hiểu thành tổng thời gian; cần sync lại để có tổng thời gian CRM.
+
 ## 05/12/2026 — Chọn nền ảnh Noel (DEC-128)
 
 `getSaleWorkReportBackgroundPath()` chọn `/images/christmas-report-background.png` đúng ba khóa SaleWork Vy, Hằng và account sàn TMĐT Triết. Route `/api/salework/report-image` và nút xuất ảnh trên web cùng dùng selector này. Renderer telesale và renderer Triết vẽ dữ liệu động trên nền Noel, không đọc số từ ảnh mẫu; các nguồn SaleWork/CRM/AMIS/Pancake/Ads và cơ chế xác thực giữ nguyên.

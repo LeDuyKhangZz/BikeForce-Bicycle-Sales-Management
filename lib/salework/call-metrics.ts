@@ -10,8 +10,7 @@ type SaleWorkCallMetrics = CombinedCallMetrics;
 type CrmCallMetrics = {
   totalQuantity: number;
   calledQuantity: number;
-  incomingSuccessful: number;
-  outgoingDurationSeconds: number;
+  totalDurationSeconds: number;
 };
 
 /** SaleWork dùng `25.17 phút` để biểu diễn 25 phút 17 giây. */
@@ -77,9 +76,9 @@ export function combineCallMetrics(
   return {
     conversations: salework.conversations + crm.totalQuantity,
     outgoingCalls: salework.outgoingCalls + crm.calledQuantity,
-    incomingCalls: salework.incomingCalls + crm.incomingSuccessful,
+    incomingCalls: salework.incomingCalls,
     callDuration: formatCallDuration(
-      parseSaleWorkDurationSeconds(salework.callDuration) + crm.outgoingDurationSeconds,
+      parseSaleWorkDurationSeconds(salework.callDuration) + crm.totalDurationSeconds,
     ),
   };
 }

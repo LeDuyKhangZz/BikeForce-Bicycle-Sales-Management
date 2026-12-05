@@ -1,5 +1,7 @@
 # 03 — Workflow nghiệp vụ end-to-end
 
+**DEC-129 (05/12/2026):** Sau khi lấy SaleWork ngày, CRM Report 70 đọc `QuantityOfCall`, `QuantityOfCalled`, `TotalCallTime` đúng ngày/mã Vy/Hằng và UPSERT snapshot có dấu `CRM_TOTAL:`. Lúc dựng báo cáo, chỉ ba dòng hội thoại/cuộc gọi đã gọi/thời gian được cộng; tin nhắn và cuộc gọi đến giữ số SaleWork. Snapshot cũ thiếu dấu không được coi thời gian gọi đi là tổng thời gian gọi.
+
 **Auto-sync DEC-090 (2026-09-14):** Mỗi 10 phút → mở tab AMIS bằng profile hiện có → thu thập CRM/Kế toán tuần tự → đóng tab → push dữ liệu → SaleWork/Report70 → kết thúc. Lượt sau mở lại tab; không đổi workflow báo cáo Sales/Admin.
 > Status: DRAFT | Phase: 0 | Last updated: 2026-08-07
 > Nguồn sự thật cấp trên: BIKEFORCE_MASTER_SPEC.md → docs/11-decisions.md → tài liệu này
@@ -1101,10 +1103,11 @@ Sau khi route ảnh đã xác thực phiên và đọc được báo cáo qua RL
 SaleWork, đọc snapshot đã đồng bộ và dựng sáu dòng chỉ đọc. Cả bản đầu ngày lẫn cuối ngày dùng cùng nguồn;
 không có ánh xạ thì giữ mẫu cũ, có ánh xạ nhưng chưa có snapshot thì sáu giá trị hiện `—`.
 
-Với ảnh Telesale hiện tại, sáu dòng “trong ngày” cộng snapshot SaleWork ngày với CRM Report 70 cũng của
-đúng ngày đó. Script AMIS gửi `Period=0`, khoảng đầu ngày–cuối ngày theo giờ Việt Nam và lưu khóa ngày;
-service chỉ ghép khóa của `getVietnamToday()`. Không lấy hiệu lũy kế tháng và không dùng `Period=13`
-cho khối này (DEC-079). Khối “trong tháng” phía trên vẫn giữ nguồn AMIS tháng riêng.
+Với ảnh Telesale hiện tại, sáu dòng “trong ngày” lấy snapshot SaleWork đúng ngày làm gốc. CRM Report 70
+cùng ngày/mã chỉ cộng vào hội thoại, cuộc gọi đã gọi và tổng thời gian; ba dòng tin nhắn gửi/nhận và
+cuộc gọi đến giữ nguyên SaleWork (DEC-129). Script AMIS gửi `Period=0`, khoảng đầu ngày–cuối ngày theo
+giờ Việt Nam và lưu khóa ngày; service chỉ ghép khóa của `getVietnamToday()`. Không lấy hiệu lũy kế tháng
+và không dùng `Period=13` cho khối này (DEC-079). Khối “trong tháng” phía trên vẫn giữ nguồn AMIS tháng riêng.
 
 Luồng đồng bộ SaleWork ngày: chọn đủ tám tài khoản → bấm **Tổng hợp** → tìm vùng cuộn dọc của bảng →
 cuộn từ đầu đến cuối và gom các dòng DOM ảo → kiểm tra đủ đúng tám tên → UPSERT một mẻ vào Supabase →

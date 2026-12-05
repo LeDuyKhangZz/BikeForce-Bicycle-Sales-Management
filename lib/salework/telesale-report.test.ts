@@ -42,7 +42,7 @@ describe('báo cáo telesale Huỳnh Tố Vy', () => {
     query.snapshots.mockResolvedValue({
       data: [
         snapshot('Abraham Kế Toán Bánhàng', 10),
-        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-005', 7), outgoing_calls: 5 },
+        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-005', 7), outgoing_calls: 5, incoming_calls: 9, call_duration: 'CRM_TOTAL:90 giây' },
         snapshot('__CRM70__:2026-12-05:CT-QL-003', 700),
         snapshot('__CRM70__:2026-12-04:VP-TLS-005', 900),
       ],
@@ -72,9 +72,9 @@ describe('báo cáo telesale Huỳnh Tố Vy', () => {
       conversations: 17,
       sentMessages: 3,
       receivedMessages: 4,
-      incomingCalls: 2,
+      incomingCalls: 1,
       outgoingCalls: 7,
-      callDuration: '2.00 phút',
+      callDuration: '2.30 phút',
       amis: { sales: 123, netSales: 123 },
     });
     expect(getSaleWorkDisplayName(reports[0]?.accountName ?? '')).toBe('Huỳnh Tố Vy');
@@ -101,13 +101,29 @@ describe('báo cáo telesale Huỳnh Tố Vy', () => {
     ]);
   });
 
+  it('không nhầm thời gian gọi đi của snapshot CRM cũ thành Tổng thời gian gọi', async () => {
+    query.snapshots.mockResolvedValue({
+      data: [
+        snapshot('Abraham Kế Toán Bánhàng', 10),
+        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-005', 7), outgoing_calls: 5, incoming_calls: 9, call_duration: '90 giây' },
+      ],
+      error: null,
+    });
+
+    expect(await getSaleWorkReport()).toEqual([
+      expect.objectContaining({
+        conversations: 17, outgoingCalls: 7, incomingCalls: 1, callDuration: '1.00 phút',
+      }),
+    ]);
+  });
+
   it('tạo hai báo cáo riêng cho Vy và Hằng, mỗi báo cáo chỉ cộng CRM cùng mã đúng ngày', async () => {
     query.snapshots.mockResolvedValue({
       data: [
         snapshot('Abraham Kế Toán Bánhàng', 10),
         snapshot('Thúy Hằng Abraham Bike', 20),
-        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-005', 7), outgoing_calls: 5 },
-        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-006', 9), outgoing_calls: 6 },
+        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-005', 7), outgoing_calls: 5, incoming_calls: 9, call_duration: 'CRM_TOTAL:90 giây' },
+        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-006', 9), outgoing_calls: 6, incoming_calls: 8, call_duration: 'CRM_TOTAL:120 giây' },
         snapshot('__CRM70__:2026-12-04:VP-TLS-006', 900),
       ],
       error: null,
@@ -124,10 +140,12 @@ describe('báo cáo telesale Huỳnh Tố Vy', () => {
     expect(reports).toHaveLength(2);
     expect(reports).toContainEqual(expect.objectContaining({
       accountName: 'Abraham Kế Toán Bánhàng', conversations: 17, outgoingCalls: 7,
+      incomingCalls: 1, sentMessages: 3, receivedMessages: 4, callDuration: '2.30 phút',
       amis: expect.objectContaining({ sales: 123 }),
     }));
     expect(reports).toContainEqual(expect.objectContaining({
       accountName: 'Thúy Hằng Abraham Bike', conversations: 29, outgoingCalls: 8,
+      incomingCalls: 1, sentMessages: 3, receivedMessages: 4, callDuration: '3.00 phút',
       amis: expect.objectContaining({ sales: 456 }),
     }));
     expect(getSaleWorkDisplayName('Thúy Hằng Abraham Bike')).toBe('Nguyễn Thị Thúy Hằng');

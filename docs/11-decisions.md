@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-129 — Ba chỉ số cộng CRM Report 70 vào báo cáo telesale
+
+- **Date:** 2026-12-05.
+- **Decision:** Với Vy `VP-TLS-005` và Hằng `VP-TLS-006`, lấy SaleWork làm gốc. Cộng CRM `QuantityOfCall` vào hội thoại, `QuantityOfCalled` vào cuộc gọi đã gọi, `TotalCallTime` vào thời gian đã nghe máy. Tin nhắn gửi/nhận và cuộc gọi đến đã nghe giữ nguyên SaleWork. Ghép CRM đúng mã/ngày một lần.
+- **Reason:** Người dùng xác định rõ ba cột CRM cần cộng theo ảnh Report 70; bản cũ cộng thêm cuộc gọi đến và lấy `TotalCallAwayTime` nên không đúng yêu cầu.
+- **Alternatives:** Cộng toàn bộ cột CRM sẽ đổi cả chỉ số không yêu cầu; dùng thời gian gọi đi bỏ qua `TotalCallTime`. Chọn ba phép cộng tường minh.
+- **Impact:** Snapshot CRM mới đánh dấu `CRM_TOTAL:` trong `call_duration` để phân biệt bản cũ lưu thời gian gọi đi. Bản cũ không được cộng vào thời gian cho đến khi sync lại; số hội thoại/cuộc gọi đã gọi vẫn cộng đúng. Không đổi schema, nguồn SaleWork, quyền hay giao diện.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 05/12/2026.
+
 ## DEC-128 — Mẫu ảnh Noel cho Vy, Hằng và sàn TMĐT Triết
 
 - **Date:** 2026-12-05.
