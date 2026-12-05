@@ -58,6 +58,7 @@ export const PLACEHOLDER = '—';
 // Thêm dòng mới khi có tài khoản mới cần gán mã.
 export const TELESALE_CODES: Record<string, string> = {
   'Abraham Kế Toán Bánhàng': 'VP-TLS-005',
+  'Thúy Hằng Abraham Bike': 'VP-TLS-006',
   'Hải TeleSale': 'VP-TLS-004',
 };
 

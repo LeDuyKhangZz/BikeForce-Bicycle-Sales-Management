@@ -1,5 +1,9 @@
 # 08 — Testing Strategy
 
+## 05/12/2026 — Hồi quy báo cáo telesale Hằng (DEC-127)
+
+Kiểm alias `Hằng Telesale`/`(OFF)`, khóa snapshot, ánh xạ CRM/AMIS, tên/mã trên ảnh. Test service dùng đồng thời snapshot Vy/Hằng và CRM hai mã cùng ngày, CRM Hằng ngày cũ; xác nhận đúng hai báo cáo, mỗi người chỉ nhận số của mình. Nhóm 5 file liên quan 62/62 pass; typecheck, ESLint file sửa và build pass. Full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo 8 errors/2 warnings hiện hữu. Kiểm tra thêm ảnh production sau triển khai.
+
 ## 05/12/2026 — Hồi quy ghép telesale Vy (DEC-126)
 
 `lib/salework/telesale-report.test.ts` chạy service với nguồn giả lập gồm SaleWork, CRM Vy đúng ngày, CRM Vy hôm trước và CRM chị Hương. Khóa đúng một báo cáo, chỉ cộng mã `VP-TLS-005` đúng ngày một lần, AMIS chọn Vy và không lấy số cũ làm fallback. Test mapping kiểm alias `Vy Telesale`/`(OFF)`, renderer kiểm tên/mã mới và loại tên/mã cũ. Đã thấy 10 test đỏ trước sửa; sau sửa nhóm liên quan 114/114 pass, gồm kiểm tra participant tháng lịch sử. Typecheck, ESLint các file thay đổi và production build pass; lint toàn repo vẫn có 8 errors/2 warnings hiện hữu. Kiểm tra ảnh 375px dùng fixture có nhãn, không phải bằng chứng dữ liệu production.

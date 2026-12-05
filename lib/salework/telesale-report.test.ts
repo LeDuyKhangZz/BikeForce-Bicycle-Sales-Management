@@ -100,4 +100,36 @@ describe('báo cáo telesale Huỳnh Tố Vy', () => {
       expect.objectContaining({ conversations: 10, outgoingCalls: 2 }),
     ]);
   });
+
+  it('tạo hai báo cáo riêng cho Vy và Hằng, mỗi báo cáo chỉ cộng CRM cùng mã đúng ngày', async () => {
+    query.snapshots.mockResolvedValue({
+      data: [
+        snapshot('Abraham Kế Toán Bánhàng', 10),
+        snapshot('Thúy Hằng Abraham Bike', 20),
+        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-005', 7), outgoing_calls: 5 },
+        { ...snapshot('__CRM70__:2026-12-05:VP-TLS-006', 9), outgoing_calls: 6 },
+        snapshot('__CRM70__:2026-12-04:VP-TLS-006', 900),
+      ],
+      error: null,
+    });
+    query.employees.mockResolvedValue({
+      data: [
+        { employee_name: 'Huỳnh Tố Vy', sales: 123, net_sales: 123 },
+        { employee_name: 'Nguyễn Thị Thúy Hằng', sales: 456, net_sales: 456 },
+      ],
+      error: null,
+    });
+
+    const reports = await getSaleWorkReport();
+    expect(reports).toHaveLength(2);
+    expect(reports).toContainEqual(expect.objectContaining({
+      accountName: 'Abraham Kế Toán Bánhàng', conversations: 17, outgoingCalls: 7,
+      amis: expect.objectContaining({ sales: 123 }),
+    }));
+    expect(reports).toContainEqual(expect.objectContaining({
+      accountName: 'Thúy Hằng Abraham Bike', conversations: 29, outgoingCalls: 8,
+      amis: expect.objectContaining({ sales: 456 }),
+    }));
+    expect(getSaleWorkDisplayName('Thúy Hằng Abraham Bike')).toBe('Nguyễn Thị Thúy Hằng');
+  });
 });

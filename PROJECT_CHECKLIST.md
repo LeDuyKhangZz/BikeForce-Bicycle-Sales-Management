@@ -1,5 +1,15 @@
 # BikeForce Project Checklist
 
+## 2026-12-05 — Ghép telesale Nguyễn Thị Thúy Hằng (DEC-127)
+
+- [x] Chọn `Hằng Telesale`, lưu khóa `Thúy Hằng Abraham Bike`; hiển thị Nguyễn Thị Thúy Hằng / `VP-TLS-006`.
+- [x] Ghép SaleWork + CRM đúng mã/ngày, AMIS đúng nhân viên; giữ báo cáo Vy độc lập.
+- [x] 62/62 unit liên quan, typecheck, ESLint file sửa và build production pass.
+- [x] Lượt lịch 08:53 ghi 13 tài khoản SaleWork lên Supabase, snapshot cục bộ có Hằng; CRM trả `VP-TLS-006`.
+- [ ] Xác minh ảnh production sau khi deploy và kiểm tra hiển thị thực tế ở 375px.
+- [ ] Theo dõi riêng AMIS tháng: nguồn hiện chưa có dòng Hằng.
+
+
 ## 2026-12-05 — Ghép telesale Huỳnh Tố Vy (DEC-126)
 
 - [x] Chọn `Vy Telesale`, giữ khóa SaleWork cũ; nhãn/AMIS Huỳnh Tố Vy, CRM/mã ảnh `VP-TLS-005`.

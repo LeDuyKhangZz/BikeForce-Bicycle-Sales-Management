@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-127 — Ghép SaleWork Hằng Telesale với CRM VP-TLS-006
+
+- **Date:** 2026-12-05.
+- **Decision:** Thêm tài khoản SaleWork `Thúy Hằng Abraham Bike` (biệt danh chọn `Hằng Telesale`) thành một báo cáo telesale riêng, hiển thị `Nguyễn Thị Thúy Hằng` và mã `VP-TLS-006`. CRM Report 70 ghép đúng mã/ngày; khối AMIS đọc đúng tên nhân viên Hằng khi có dữ liệu tháng. Đồng bộ snapshot ngày và tháng cho tài khoản này.
+- **Reason:** Người dùng xác nhận hai danh tính trên SaleWork và CRM là cùng một nhân viên. Chưa có ánh xạ khiến nguồn Hằng không thành báo cáo hợp nhất.
+- **Alternatives:** Ghép chung vào báo cáo Vy sẽ trộn hai người; suy tên gần đúng có thể ghép sai. Dùng ánh xạ tường minh và giữ hai khóa SaleWork độc lập.
+- **Impact:** Thêm một hàng trong danh sách/ảnh báo cáo telesale. Giữ nguyên báo cáo Vy, schema, quyền và quy tắc cộng số. Dữ liệu thật chỉ xuất hiện sau lượt đồng bộ nguồn thành công.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 05/12/2026.
+
 ## DEC-126 — Báo cáo telesale Huỳnh Tố Vy thay luồng Chị Hương
 
 - **Date:** 2026-12-05.

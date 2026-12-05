@@ -9,7 +9,7 @@ import {
 } from '@/lib/reports/salework-image-accounts';
 
 describe('nền ảnh báo cáo theo tài khoản', () => {
-  it.each(['Nguyễn Ngọc Triết', 'Abraham Kế Toán Bánhàng'])(
+  it.each(['Nguyễn Ngọc Triết', 'Abraham Kế Toán Bánhàng', 'Thúy Hằng Abraham Bike'])(
     'dùng nền tháng 11 cho %s',
     (accountName) => {
       expect(getSaleWorkReportBackgroundPath(accountName)).toBe(NOVEMBER_REPORT_BACKGROUND_PATH);

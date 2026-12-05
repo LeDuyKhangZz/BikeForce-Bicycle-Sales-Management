@@ -68,6 +68,7 @@ type AmisEmployeeMetricRow = {
  */
 export const AMIS_EMPLOYEE_MAP: Record<string, string> = {
   'Abraham Kế Toán Bánhàng': 'Huỳnh Tố Vy',
+  'Thúy Hằng Abraham Bike': 'Nguyễn Thị Thúy Hằng',
   'Hải TeleSale': 'Đặng Thanh Hải',
   'Abraham Nhâm Miền Trung': 'Võ Thanh Nhâm',
   'Nguyễn Nhật Chỉnh': 'Nguyễn Nhật Chỉnh',

@@ -1,5 +1,10 @@
 # BikeForce Worklog
 
+## 2026-12-05 — Báo cáo telesale Nguyễn Thị Thúy Hằng
+
+DEC-127 ghép `Thúy Hằng Abraham Bike` (biệt danh `Hằng Telesale`) với CRM `VP-TLS-006` thành báo cáo riêng mang tên Nguyễn Thị Thúy Hằng. Thêm chọn/chuẩn hóa tài khoản vào worker ngày và tháng, ánh xạ CRM/AMIS, mã và tên trên ảnh. Unit liên quan 62/62, typecheck, ESLint file sửa và build production pass; full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo còn 8 errors/2 warnings ở file ngoài phạm vi. Lượt lịch 08:53 đã lưu 13 tài khoản SaleWork, snapshot cục bộ có Hằng; CRM có mã Hằng. Cần xác minh ảnh production sau deploy. AMIS tháng hiện thiếu dữ liệu Hằng, không lấy số người khác thay thế.
+
+
 ## 2026-12-05 — Báo cáo telesale Huỳnh Tố Vy
 
 Theo yêu cầu/ảnh người dùng, DEC-126 đổi chọn SaleWork sang `Vy Telesale`, khóa cũ `Abraham Kế Toán Bánhàng`, nhãn/AMIS `Huỳnh Tố Vy`, CRM/mã ảnh `VP-TLS-005`. Không còn ghép chị Hương/`CT-QL-003` vào báo cáo hiện tại; không đổi participant tháng lịch sử. Đã thấy 10 test regression đỏ rồi 114/114 liên quan xanh sau sửa; typecheck, ESLint file thay đổi và build production pass. Lint toàn repo còn 8 errors/2 warnings hiện hữu. Render/xem ảnh fixture ở 1080×1920 và rộng 375px xác nhận tên/mã không tràn.

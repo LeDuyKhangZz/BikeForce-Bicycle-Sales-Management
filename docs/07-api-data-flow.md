@@ -1,5 +1,9 @@
 # 07 — API & Data Flow
 
+## 05/12/2026 — Luồng báo cáo telesale Hằng (DEC-127)
+
+Worker chọn `Hằng Telesale`, chuẩn hóa thành khóa snapshot `Thúy Hằng Abraham Bike` cho đồng bộ ngày/tháng. `getSaleWorkReport()` đọc snapshot ngày và cộng CRM `__CRM70__:<ngày VN>:VP-TLS-006` đúng một lần; AMIS tháng lọc `employee_name = Nguyễn Thị Thúy Hằng`. Trang, bản xem trước và ảnh `/api/salework/report-image?account=Th%C3%BAy%20H%E1%BA%B1ng%20Abraham%20Bike` hiển thị tên/mã Hằng; báo cáo Vy giữ khóa và số riêng.
+
 ## 05/12/2026 — Ghép telesale Huỳnh Tố Vy (DEC-126)
 
 Worker chọn `Vy Telesale`, chuẩn hóa về `Abraham Kế Toán Bánhàng` và ghi snapshot như cũ. Khi dựng báo cáo, service nối snapshot CRM `__CRM70__:<ngày VN>:VP-TLS-005`, cộng chỉ số bằng `combineCallMetrics` đúng một lần; phần AMIS dùng `Huỳnh Tố Vy` và tháng hiện tại. Trang SaleWork, danh sách xem trước telesale và renderer dùng nhãn `Huỳnh Tố Vy` / `VP-TLS-005`. URL ảnh vẫn `/api/salework/report-image?account=Abraham%20K%E1%BA%BF%20To%C3%A1n%20B%C3%A1nh%C3%A0ng`; cơ chế xác thực không đổi. Không dùng snapshot CRM hôm trước hoặc mã `CT-QL-003` làm dữ liệu thay thế.

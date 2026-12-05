@@ -1,5 +1,12 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-05 — Nối báo cáo telesale Nguyễn Thị Thúy Hằng (DEC-127)
+
+Đã thêm tài khoản SaleWork `Thúy Hằng Abraham Bike` / biệt danh `Hằng Telesale` vào đồng bộ ngày và tháng, chuẩn hóa khóa để không tạo dòng trùng. CRM ghép đúng `VP-TLS-006` theo ngày Việt Nam; nhãn, mã ảnh và nguồn AMIS tháng là `Nguyễn Thị Thúy Hằng`. Test với đồng thời Vy/Hằng xác nhận hai báo cáo riêng và không ghép CRM khác người/ngày cũ. Kiểm chứng: 62/62 unit liên quan, typecheck, ESLint file sửa, build production pass. Full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo vẫn 8 errors/2 warnings trước task. Lượt lịch 08:53 lưu 13 tài khoản SaleWork lên Supabase; snapshot cục bộ có Hằng và CRM trả mã Hằng.
+
+**Next Exact Steps:** commit/push code và docs, chờ Vercel deployment thành công; gọi ảnh production cho account `Thúy Hằng Abraham Bike`, kiểm tên/mã và số ghép, kiểm ở 375px. Theo dõi AMIS riêng nếu khối tháng còn thiếu; không thay bằng số người khác.
+
+
 ## 2026-12-05 — Nối báo cáo telesale Huỳnh Tố Vy (DEC-126)
 
 Đã đổi alias chọn SaleWork từ `Chị Hương` sang `Vy Telesale`, giữ khóa `Abraham Kế Toán Bánhàng`; nhãn báo cáo/nguồn AMIS là `Huỳnh Tố Vy`, CRM và mã trên ảnh `VP-TLS-005`. Đã bỏ ghép `CT-QL-003`. Không thay participant lương/tổng kết tháng lịch sử. Regression service xác nhận chỉ một báo cáo, chỉ cộng CRM Vy đúng ngày một lần; fixture có số chị Hương/hôm trước để khóa không ghép nhầm. 10 test đỏ trước sửa; sau sửa 114/114 pass, typecheck, ESLint file thay đổi và build production pass. Lint toàn repo còn 8 errors/2 warnings hiện hữu. Ảnh fixture 1080×1920 và 375px đã render/xem đúng tên/mã, không phải báo cáo số liệu thật.

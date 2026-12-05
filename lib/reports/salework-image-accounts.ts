@@ -7,6 +7,7 @@ export const NOVEMBER_REPORT_BACKGROUND_PATH = '/images/anhnen2011.png';
 const NOVEMBER_REPORT_ACCOUNTS: ReadonlySet<string> = new Set([
   ECOMMERCE_REPORT_ACCOUNT,
   'Abraham Kế Toán Bánhàng',
+  'Thúy Hằng Abraham Bike',
 ]);
 
 export function isNovemberReportAccount(accountName: string): boolean {

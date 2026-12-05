@@ -21,11 +21,13 @@ const SALES_SALEWORK_ACCOUNT_MAP: Readonly<Record<string, string>> = {
 const SALEWORK_DISPLAY_NAME_MAP: Readonly<Record<string, string>> = {
   // Giữ nguyên tài khoản SaleWork lịch sử; chỉ đổi người đang sử dụng luồng này.
   'Abraham Kế Toán Bánhàng': 'Huỳnh Tố Vy',
+  'Thúy Hằng Abraham Bike': 'Nguyễn Thị Thúy Hằng',
 };
 
 /** Các tài khoản TeleSale cần xuất báo cáo cuối ngày từ SaleWork. */
 export const TELESALE_SALEWORK_ACCOUNT_NAMES: readonly string[] = [
   'Abraham Kế Toán Bánhàng',
+  'Thúy Hằng Abraham Bike',
   'Cô Lê',
   'Cô Thy',
 ];
@@ -33,6 +35,7 @@ export const TELESALE_SALEWORK_ACCOUNT_NAMES: readonly string[] = [
 /** Tập TeleSale cần snapshot tháng; Cô Lê và Cô Thy chỉ có báo cáo cuối ngày. */
 export const MONTHLY_TELESALE_SALEWORK_ACCOUNT_NAMES: readonly string[] = [
   'Abraham Kế Toán Bánhàng',
+  'Thúy Hằng Abraham Bike',
 ];
 
 /** Tài khoản chỉ dùng số liệu SaleWork, không ghép CRM MISA AMIS. */
@@ -41,11 +44,13 @@ const SALEWORK_ONLY_REPORT_ACCOUNT_NAMES: ReadonlySet<string> = new Set(['Cô L�
 const SALEWORK_ACCOUNT_SELECTION_NAME_MAP: Readonly<Record<string, string>> = {
   // SaleWork đã đổi nhãn tài khoản; giữ khóa snapshot cũ để không tách lịch sử.
   'Abraham Kế Toán Bánhàng': 'Vy Telesale',
+  'Thúy Hằng Abraham Bike': 'Hằng Telesale',
   'Abraham Khải Khánh Hoà': 'Khải MT',
 };
 
 const SALEWORK_ACCOUNT_CANONICAL_NAME_MAP: Readonly<Record<string, string>> = {
   'Vy Telesale': 'Abraham Kế Toán Bánhàng',
+  'Hằng Telesale': 'Thúy Hằng Abraham Bike',
   'Abraham Khải Miền Trung': 'Abraham Khải Khánh Hoà',
   'Khải MT': 'Abraham Khải Khánh Hoà',
 };

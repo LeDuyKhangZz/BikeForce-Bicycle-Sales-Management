@@ -1,5 +1,9 @@
 # 01 — Business Analysis (Phân tích nghiệp vụ)
 
+## Bổ sung 05/12/2026 — Báo cáo telesale Nguyễn Thị Thúy Hằng (DEC-127)
+
+Tài khoản SaleWork `Thúy Hằng Abraham Bike` / biệt danh `Hằng Telesale` và nhân viên CRM `VP-TLS-006` / `Nguyễn Thị Thúy Hằng` là một người. Tạo một báo cáo telesale riêng cho Hằng, không cộng chung với Vy. Số hoạt động ghép SaleWork với CRM đúng ngày/mã một lần; số AMIS tháng chỉ lấy nhân viên Hằng khi nguồn có dòng tương ứng.
+
 ## 05/12/2026 — Báo cáo telesale Huỳnh Tố Vy (DEC-126)
 
 Tài khoản SaleWork `Abraham Kế Toán Bánhàng`, biệt danh `Vy Telesale`, nối với CRM `VP-TLS-005` / `Huỳnh Tố Vy` thành một báo cáo telesale hiện tại. Báo cáo hiển thị tên/mã Vy và chỉ đọc số AMIS của Vy cho khối tháng, không dùng Nguyễn Thị Kim Hương / `CT-QL-003`. Giữ khóa SaleWork/URL hiện có và quy tắc cộng CRM đúng ngày một lần; không sửa danh tính của participant lương/tổng kết tháng lịch sử.

@@ -77,6 +77,8 @@ describe('normalizeSaleWorkAccountName', () => {
     ['  (OFF)   Abraham Khải Hcm  ', 'Abraham Khải Hcm'],
     ['Vy Telesale', 'Abraham Kế Toán Bánhàng'],
     ['(OFF) Vy Telesale', 'Abraham Kế Toán Bánhàng'],
+    ['Hằng Telesale', 'Thúy Hằng Abraham Bike'],
+    ['(OFF) Hằng Telesale', 'Thúy Hằng Abraham Bike'],
     ['Chị Hương', 'Chị Hương'],
     ['Abraham Khải Miền Trung', 'Abraham Khải Khánh Hoà'],
     ['(OFF) Abraham Khải Miền Trung', 'Abraham Khải Khánh Hoà'],
@@ -91,6 +93,10 @@ describe('getSaleWorkAccountSelectionName', () => {
     expect(getSaleWorkAccountSelectionName('Abraham Kế Toán Bánhàng')).toBe(
       'Vy Telesale',
     );
+  });
+
+  it('chọn Hằng Telesale nhưng lưu theo tên tài khoản SaleWork ổn định', () => {
+    expect(getSaleWorkAccountSelectionName('Thúy Hằng Abraham Bike')).toBe('Hằng Telesale');
   });
 
   it('chọn nhãn mới của tài khoản Phan Thành Khải', () => {
@@ -109,6 +115,7 @@ describe('getSaleWorkAccountSelectionName', () => {
 describe('getSaleWorkDisplayName', () => {
   it('đổi nhãn báo cáo telesale sang Huỳnh Tố Vy nhưng giữ nguyên khóa SaleWork', () => {
     expect(getSaleWorkDisplayName('Abraham Kế Toán Bánhàng')).toBe('Huỳnh Tố Vy');
+    expect(getSaleWorkDisplayName('Thúy Hằng Abraham Bike')).toBe('Nguyễn Thị Thúy Hằng');
     expect(getSaleWorkDisplayName('Abraham Khải Hcm')).toBe('Abraham Khải Hcm');
   });
 });
@@ -117,6 +124,7 @@ describe('tài khoản báo cáo TeleSale', () => {
   it('giữ nguyên tài khoản SaleWork kế toán trong tập đồng bộ', () => {
     expect(TELESALE_SALEWORK_ACCOUNT_NAMES).toEqual([
       'Abraham Kế Toán Bánhàng',
+      'Thúy Hằng Abraham Bike',
       'Cô Lê',
       'Cô Thy',
     ]);
@@ -128,11 +136,13 @@ describe('tài khoản báo cáo TeleSale', () => {
     expect(isSaleWorkOnlyReportAccount('Cô Thy')).toBe(true);
     expect(isSaleWorkOnlyReportAccount('Hải TeleSale')).toBe(false);
     expect(isSaleWorkOnlyReportAccount('Abraham Kế Toán Bánhàng')).toBe(false);
+    expect(isSaleWorkOnlyReportAccount('Thúy Hằng Abraham Bike')).toBe(false);
   });
 
   it('không đưa Cô Lê và Cô Thy vào snapshot tháng', () => {
     expect(MONTHLY_TELESALE_SALEWORK_ACCOUNT_NAMES).toEqual([
       'Abraham Kế Toán Bánhàng',
+      'Thúy Hằng Abraham Bike',
     ]);
     expect(MONTHLY_TELESALE_SALEWORK_ACCOUNT_NAMES).not.toContain('Hải TeleSale');
     expect(MONTHLY_TELESALE_SALEWORK_ACCOUNT_NAMES).not.toContain('Cô Lê');
@@ -151,6 +161,11 @@ describe('AMIS_EMPLOYEE_MAP', () => {
   it('ghép luồng SaleWork kế toán với số liệu AMIS và CRM của Huỳnh Tố Vy', () => {
     expect(AMIS_EMPLOYEE_MAP['Abraham Kế Toán Bánhàng']).toBe('Huỳnh Tố Vy');
     expect(getCrmCallEmployeeCode('Abraham Kế Toán Bánhàng')).toBe('VP-TLS-005');
+  });
+
+  it('ghép Hằng Telesale với đúng nhân viên AMIS và CRM VP-TLS-006', () => {
+    expect(AMIS_EMPLOYEE_MAP['Thúy Hằng Abraham Bike']).toBe('Nguyễn Thị Thúy Hằng');
+    expect(getCrmCallEmployeeCode('Thúy Hằng Abraham Bike')).toBe('VP-TLS-006');
   });
 
   it('ghép Hải TeleSale với đúng nhân viên AMIS mới và bỏ nhân viên đã nghỉ', () => {
