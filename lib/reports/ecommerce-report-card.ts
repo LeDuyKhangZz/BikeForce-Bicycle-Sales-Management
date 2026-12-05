@@ -38,13 +38,31 @@ function roundedRect(ctx: EcommerceCanvas2DLike, x: number, y: number, width: nu
 }
 
 function panel(ctx: EcommerceCanvas2DLike, x: number, y: number, width: number, height: number) {
-  ctx.fillStyle = '#ffffff'; roundedRect(ctx, x, y, width, height, 13); ctx.fill();
-  ctx.strokeStyle = '#d5a13b'; ctx.lineWidth = 1; roundedRect(ctx, x + .5, y + .5, width - 1, height - 1, 13); ctx.stroke();
+  ctx.fillStyle = 'rgba(255, 252, 245, 0.97)'; roundedRect(ctx, x, y, width, height, 13); ctx.fill();
+  ctx.strokeStyle = '#c49a5a'; ctx.lineWidth = 1; roundedRect(ctx, x + .5, y + .5, width - 1, height - 1, 13); ctx.stroke();
 }
 
 function sectionTitle(ctx: EcommerceCanvas2DLike, text: string, y: number) {
-  ctx.fillStyle = '#d29a2d'; roundedRect(ctx, 31, y - 5, 31, 4, 2); ctx.fill();
-  ctx.fillStyle = GREEN; ctx.font = '700 18px ReportFont-Bold'; ctx.fillText(text, 72, y + 4);
+  ctx.fillStyle = GREEN; roundedRect(ctx, 31, y - 20, 389, 32, 16); ctx.fill();
+  ctx.fillStyle = '#ffffff'; roundedRect(ctx, 43, y - 21, 365, 5, 2); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 17px ReportFont-Bold'; ctx.fillText(text, 65, y + 2);
+  drawSnowflake(ctx, 47, y - 3, 6);
+}
+
+function drawSnowflake(ctx: EcommerceCanvas2DLike, x: number, y: number, size: number) {
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.beginPath();
+  ctx.moveTo(x - size, y); ctx.lineTo(x + size, y);
+  ctx.moveTo(x, y - size); ctx.lineTo(x, y + size);
+  ctx.moveTo(x - size * .7, y - size * .7); ctx.lineTo(x + size * .7, y + size * .7);
+  ctx.moveTo(x - size * .7, y + size * .7); ctx.lineTo(x + size * .7, y - size * .7);
+  ctx.stroke();
+}
+
+function drawSantaHat(ctx: EcommerceCanvas2DLike) {
+  ctx.fillStyle = RED; ctx.beginPath(); ctx.moveTo(26, 39); ctx.lineTo(36, 13);
+  ctx.lineTo(60, 27); ctx.lineTo(55, 39); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffffff'; roundedRect(ctx, 24, 36, 36, 8, 4); ctx.fill();
+  ctx.beginPath(); ctx.arc(62, 27, 5, 0, Math.PI * 2); ctx.fill();
 }
 
 type MetricIcon = 'orders' | 'revenue' | 'cancelled' | 'returned' | 'late' | 'sales' | 'fees' | 'payout' | 'ads';
@@ -61,7 +79,7 @@ const METRIC_ICONS: Readonly<Record<MetricIcon, IconDefinition>> = {
   ads: faBullhorn,
 };
 
-function drawMetricIcon(ctx: EcommerceCanvas2DLike, icon: MetricIcon, cx: number, cy: number, danger: boolean) {
+function drawMetricIcon(ctx: EcommerceCanvas2DLike, icon: MetricIcon, cx: number, cy: number) {
   const definition = METRIC_ICONS[icon];
   const [width, height, , , pathData] = definition.icon;
   const size = 22;
@@ -69,7 +87,7 @@ function drawMetricIcon(ctx: EcommerceCanvas2DLike, icon: MetricIcon, cx: number
   ctx.save();
   ctx.translate(cx - (width * ratio) / 2, cy - (height * ratio) / 2);
   ctx.scale(ratio, ratio);
-  ctx.fillStyle = danger ? RED : GOLD;
+  ctx.fillStyle = RED;
   const paths = Array.isArray(pathData) ? pathData : [pathData];
   paths.forEach((path) => ctx.fill(new Path2D(path)));
   ctx.restore();
@@ -81,8 +99,8 @@ function metricCard(ctx: EcommerceCanvas2DLike, label: string, value: string, x:
   roundedRect(ctx, x + 0.5, y + 0.5, 231, 58, 10); ctx.stroke();
   ctx.fillStyle = danger ? 'rgba(252,233,229,0.92)' : 'rgba(220,238,219,0.92)';
   ctx.beginPath(); ctx.arc(x + 34, y + 29, 20, 0, Math.PI * 2); ctx.fill();
-  drawMetricIcon(ctx, icon, x + 34, y + 29, danger); ctx.textAlign = 'left'; ctx.fillStyle = GREEN;
-  ctx.font = '400 12px ReportFont'; ctx.fillText(label, x + 70, y + 21); ctx.fillStyle = danger ? RED : GREEN;
+  drawMetricIcon(ctx, icon, x + 34, y + 29); ctx.textAlign = 'left'; ctx.fillStyle = GREEN;
+  ctx.font = '400 12px ReportFont'; ctx.fillText(label, x + 70, y + 21); ctx.fillStyle = RED;
   ctx.font = value.length > 18 ? '700 12px ReportFont-Bold' : '700 20px ReportFont-Bold'; ctx.fillText(value, x + 70, y + 47);
 }
 
@@ -95,12 +113,25 @@ function sourceLogo(ctx: EcommerceCanvas2DLike, sourceName: string, x: number, y
 export function drawEcommerceReportCard(ctx: EcommerceCanvas2DLike, report: EcommerceReportViewModel, backgroundImage?: CanvasImageSource, adFinance?: AdFinanceViewModel): void {
   if (backgroundImage) ctx.drawImage(backgroundImage, 0, 0, WIDTH, HEIGHT);
   else { ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, WIDTH, HEIGHT); }
+  drawSantaHat(ctx);
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = GREEN; ctx.font = '700 27px ReportFont-Bold'; ctx.fillText('BIKEFORCE', 38, 50);
-  ctx.fillStyle = '#8d5706'; ctx.font = '700 16px ReportFont-Bold'; ctx.fillText('Báo cáo Sàn TMĐT', 38, 76);
-  ctx.fillStyle = '#c79228'; ctx.fillRect(198, 70, 45, 2); ctx.fillStyle = GREEN; ctx.font = '700 27px ReportFont-Bold';
+  ctx.fillStyle = RED; roundedRect(ctx, 38, 56, 196, 28, 14); ctx.fill();
+  drawSnowflake(ctx, 50, 70, 5); drawSnowflake(ctx, 223, 70, 5);
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 16px ReportFont-Bold'; ctx.fillText('Báo cáo Sàn TMĐT', 64, 76);
+  ctx.fillStyle = RED; ctx.font = '700 27px ReportFont-Bold';
   ctx.fillText(report.employeeName, 38, 116); ctx.fillStyle = MUTED; ctx.font = '400 13px ReportFont';
-  ctx.fillText(`Dữ liệu ngày ${report.reportDate}`, 38, 141); ctx.fillStyle = '#d6a23b'; ctx.font = '700 17px ReportFont-Bold';
-  ctx.textAlign = 'center'; ctx.fillText('20/11', 471, 55); ctx.font = '400 12px ReportFont'; ctx.fillText('Tri ân Thầy Cô', 471, 74); ctx.textAlign = 'left';
+  ctx.fillText(`Dữ liệu ngày ${report.reportDate}`, 38, 141);
+  ctx.fillStyle = 'rgba(255, 245, 220, 0.96)'; roundedRect(ctx, 416, 31, 95, 113, 12); ctx.fill();
+  ctx.strokeStyle = '#9f6330'; ctx.lineWidth = 1; roundedRect(ctx, 416.5, 31.5, 94, 112, 12); ctx.stroke();
+  const [day, month, year] = report.reportDate.split('/');
+  const reportDay = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  const weekday = Number.isNaN(reportDay.getTime())
+    ? 'Ngày'
+    : new Intl.DateTimeFormat('vi-VN', { weekday: 'long', timeZone: 'UTC' }).format(reportDay);
+  ctx.textAlign = 'center'; ctx.fillStyle = GREEN; ctx.font = '700 14px ReportFont-Bold';
+  ctx.fillText(weekday.charAt(0).toUpperCase() + weekday.slice(1), 464, 60);
+  ctx.fillStyle = RED; ctx.font = '700 23px ReportFont-Bold'; ctx.fillText(`${day ?? ''}/${month ?? ''}`, 464, 94);
+  ctx.fillStyle = GREEN; ctx.font = '700 16px ReportFont-Bold'; ctx.fillText(year ?? '', 464, 121); ctx.textAlign = 'left';
 
   panel(ctx, 17, 158, 506, 268); sectionTitle(ctx, 'Tổng quan báo cáo', 180);
   const overviewIcons: readonly MetricIcon[] = ['orders', 'revenue', 'cancelled', 'returned', 'late'];
@@ -120,7 +151,11 @@ export function drawEcommerceReportCard(ctx: EcommerceCanvas2DLike, report: Ecom
   ];
   financeMetrics.forEach((metric, index) => metricCard(ctx, metric.label, metric.display, 31 + (index % 2) * 247, 475 + Math.floor(index / 2) * 66, financeIcons[index] ?? 'ads'));
 
-  panel(ctx, 17, 637, 506, 245); sectionTitle(ctx, 'Theo nguồn đơn', 659); let sourceY = 680;
+  const sourceRowsHeight = report.sourceGroups.reduce(
+    (height, group) => height + 29 + group.sources.length * 31 + 3, 0,
+  );
+  const sourcePanelHeight = Math.min(245, Math.max(160, 43 + sourceRowsHeight + 18));
+  panel(ctx, 17, 637, 506, sourcePanelHeight); sectionTitle(ctx, 'Theo nguồn đơn', 659); let sourceY = 680;
   report.sourceGroups.forEach((group) => {
     ctx.fillStyle = 'rgba(226,240,225,0.88)'; roundedRect(ctx, 31, sourceY, 478, 24, 7); ctx.fill();
     ctx.fillStyle = '#d5222b'; roundedRect(ctx, 42, sourceY + 4, 25, 16, 2); ctx.fill(); ctx.fillStyle = '#ffef32';
@@ -134,7 +169,7 @@ export function drawEcommerceReportCard(ctx: EcommerceCanvas2DLike, report: Ecom
     }); sourceY += 3;
   });
 
-  ctx.textAlign = 'center'; ctx.fillStyle = GREEN; ctx.font = '700 22px ReportFont-Bold'; ctx.fillText('TRI ÂN THẦY CÔ', WIDTH / 2, 914);
-  ctx.fillStyle = GOLD; ctx.fillRect(122, 924, 120, 1); ctx.fillRect(298, 924, 120, 1); ctx.font = '700 13px ReportFont-Bold'; ctx.fillText('•', WIDTH / 2, 929);
-  ctx.fillStyle = '#8d5706'; ctx.font = '600 11px ReportFont-Bold'; ctx.fillText('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11', WIDTH / 2, 946); ctx.textAlign = 'left';
+  ctx.textAlign = 'center'; ctx.fillStyle = GREEN; ctx.font = '700 11px ReportFont-Bold';
+  ctx.fillText('BIKEFORCE · BÁO CÁO SÀN TMĐT', WIDTH / 2, Math.max(830, 637 + sourcePanelHeight + 28));
+  ctx.textAlign = 'left';
 }

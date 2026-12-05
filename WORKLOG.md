@@ -1,5 +1,11 @@
 # BikeForce Worklog
 
+## 2026-12-05 — Mẫu ảnh Noel ba báo cáo
+
+Theo ảnh tham chiếu người dùng, DEC-128 dùng `noel.png` làm nền cho đúng Vy, Hằng và báo cáo sàn TMĐT Triết. Mẫu telesale giữ số liệu ngày/tháng động và thêm dải đỏ, thanh xanh, tuyết, bảng ngày, icon tất, footer giữa người tuyết/cây thông. Mẫu Triết giữ nội dung đơn hàng/tài chính/nguồn đơn, thay giao diện 20/11 bằng Noel và thu gọn khối nguồn khi ít dòng để lộ nền. Đã dựng/xem ba fixture 1080×1920 và bản thu 375px; test liên quan 18/18, typecheck, ESLint file sửa, build pass. Lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi. Cần đối chiếu ảnh production sau deploy; fixture không phải số liệu thật.
+
+
+
 ## 2026-12-05 — Báo cáo telesale Nguyễn Thị Thúy Hằng
 
 DEC-127 ghép `Thúy Hằng Abraham Bike` (biệt danh `Hằng Telesale`) với CRM `VP-TLS-006` thành báo cáo riêng mang tên Nguyễn Thị Thúy Hằng. Thêm chọn/chuẩn hóa tài khoản vào worker ngày và tháng, ánh xạ CRM/AMIS, mã và tên trên ảnh. Unit liên quan 62/62, typecheck, ESLint file sửa và build production pass; full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo còn 8 errors/2 warnings ở file ngoài phạm vi. Lượt lịch 08:53 đã lưu 13 tài khoản SaleWork, snapshot cục bộ có Hằng; CRM có mã Hằng. Commit `ad7c413` đã push, Vercel success. API production trả ảnh 1080×1920, đã xem đúng tên/mã; 5 hội thoại SaleWork + 9 CRM = 14, 2 cuộc gọi đi CRM. AMIS tháng hiện thiếu dữ liệu Hằng, không lấy số người khác thay thế. Chưa kiểm trong viewport 375px thực tế.

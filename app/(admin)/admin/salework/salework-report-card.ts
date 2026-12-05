@@ -3,7 +3,7 @@ import {
   getSaleWorkDisplayName,
   isSaleWorkOnlyReportAccount,
 } from '@/lib/salework/sales-account-map';
-import { isHalloweenReportAccount, isNovemberReportAccount } from '@/lib/reports/salework-image-accounts';
+import { isChristmasReportAccount, isHalloweenReportAccount, isNovemberReportAccount } from '@/lib/reports/salework-image-accounts';
 
 export const CARD_WIDTH = 540;
 export const CARD_HEIGHT = 960;
@@ -50,6 +50,16 @@ const NOVEMBER_COLORS: Record<keyof typeof DEFAULT_COLORS, string> = {
   bottomBoxBg: '#ffffff',
   bottomBoxText: '#063c35',
   placeholder: '#8b9693',
+};
+
+const CHRISTMAS_COLORS: Record<keyof typeof DEFAULT_COLORS, string> = {
+  ...NOVEMBER_COLORS,
+  background: '#fff8f4',
+  border: '#bbd5ca',
+  accent: '#a31d2d',
+  accentStrong: '#a31d2d',
+  rule: '#a31d2d',
+  tableBorder: '#d8e8df',
 };
 
 export const PLACEHOLDER = '—';
@@ -153,6 +163,50 @@ function fillRoundedBox(
   }
 }
 
+function drawSnowflake(ctx: Canvas2DLike, x: number, y: number, size: number, color: string): void {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x - size, y);
+  ctx.lineTo(x + size, y);
+  ctx.moveTo(x, y - size);
+  ctx.lineTo(x, y + size);
+  ctx.moveTo(x - size * 0.7, y - size * 0.7);
+  ctx.lineTo(x + size * 0.7, y + size * 0.7);
+  ctx.moveTo(x - size * 0.7, y + size * 0.7);
+  ctx.lineTo(x + size * 0.7, y - size * 0.7);
+  ctx.stroke();
+}
+
+function drawSantaHat(ctx: Canvas2DLike): void {
+  ctx.fillStyle = '#c81725';
+  ctx.beginPath();
+  ctx.moveTo(20, 39);
+  ctx.lineTo(30, 13);
+  ctx.lineTo(54, 27);
+  ctx.lineTo(49, 39);
+  ctx.closePath();
+  ctx.fill();
+  fillRoundedBox(ctx, 18, 36, 35, 8, 4, '#ffffff');
+  fillRoundedBox(ctx, 50, 23, 9, 9, 5, '#ffffff');
+}
+
+function drawStocking(ctx: Canvas2DLike, x: number, y: number): void {
+  ctx.fillStyle = '#c81725';
+  ctx.beginPath();
+  ctx.moveTo(x + 3, y);
+  ctx.lineTo(x + 10, y);
+  ctx.lineTo(x + 9, y + 10);
+  ctx.lineTo(x + 14, y + 13);
+  ctx.lineTo(x + 11, y + 18);
+  ctx.lineTo(x + 2, y + 17);
+  ctx.lineTo(x, y + 13);
+  ctx.lineTo(x + 4, y + 10);
+  ctx.closePath();
+  ctx.fill();
+  fillRoundedBox(ctx, x + 1, y - 2, 11, 5, 2, '#ffffff');
+}
+
 /** Vẽ toàn bộ thẻ báo cáo "Báo cáo cuối ngày" cho 1 tài khoản lên context đã cho. */
 export function drawReportCard(
   ctx: Canvas2DLike,
@@ -165,7 +219,8 @@ export function drawReportCard(
   const displayName = getSaleWorkDisplayName(report.accountName);
   const isSaleWorkOnly = isSaleWorkOnlyReportAccount(report.accountName);
   const isNovember = isNovemberReportAccount(report.accountName);
-  const COLORS = isNovember ? NOVEMBER_COLORS : DEFAULT_COLORS;
+  const isChristmas = isChristmasReportAccount(report.accountName);
+  const COLORS = isChristmas ? CHRISTMAS_COLORS : isNovember ? NOVEMBER_COLORS : DEFAULT_COLORS;
 
   if (backgroundImage) {
     ctx.drawImage(backgroundImage, 0, 0, w, h);
@@ -175,12 +230,22 @@ export function drawReportCard(
   }
 
   ctx.textBaseline = 'alphabetic';
+  if (isChristmas) drawSantaHat(ctx);
   ctx.fillStyle = COLORS.brand;
   ctx.font = '700 29px ReportFont-Bold';
   ctx.fillText('BIKEFORCE', PAD, 50);
-  ctx.fillStyle = COLORS.accent;
-  ctx.font = '700 17px ReportFont-Bold';
-  ctx.fillText('Báo cáo cuối ngày', PAD, 75);
+  if (isChristmas) {
+    fillRoundedBox(ctx, PAD, 56, 230, 29, 14, '#bc1726');
+    drawSnowflake(ctx, 45, 70, 6, '#ffffff');
+    drawSnowflake(ctx, 244, 70, 6, '#ffffff');
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 17px ReportFont-Bold';
+    ctx.fillText('Báo cáo cuối ngày', 62, 76);
+  } else {
+    ctx.fillStyle = COLORS.accent;
+    ctx.font = '700 17px ReportFont-Bold';
+    ctx.fillText('Báo cáo cuối ngày', PAD, 75);
+  }
 
   const maxNameWidth = 335;
   let nameFontSize = 30;
@@ -189,6 +254,7 @@ export function drawReportCard(
     nameFontSize -= 1;
     ctx.font = `700 ${nameFontSize}px ReportFont-Bold`;
   }
+  ctx.fillStyle = isChristmas ? '#b71726' : COLORS.accent;
   ctx.fillText(displayName, PAD, 126);
 
   ctx.fillStyle = COLORS.brand;
@@ -204,7 +270,12 @@ export function drawReportCard(
   ctx.lineTo(360, 174);
   ctx.stroke();
 
-  fillRoundedBox(ctx, 414, 32, 96, 116, 12, 'rgba(255, 247, 227, 0.93)', COLORS.border);
+  fillRoundedBox(ctx, 414, 32, 96, 116, 12,
+    isChristmas ? 'rgba(255, 245, 220, 0.96)' : 'rgba(255, 247, 227, 0.93)',
+    isChristmas ? '#9f6330' : COLORS.border);
+  if (isChristmas) {
+    fillRoundedBox(ctx, 420, 38, 84, 104, 9, 'rgba(255, 250, 234, 0.65)', '#bb8d54');
+  }
   const dateParts = getVietnameseDateLabel(new Date()).split(', ');
   ctx.textAlign = 'center';
   ctx.fillStyle = COLORS.textDark;
@@ -229,10 +300,18 @@ export function drawReportCard(
   if (!isSaleWorkOnly) {
   fillRoundedBox(ctx, 20, 205, 500, 200, 16, COLORS.cream, COLORS.border);
   fillRoundedBox(ctx, 34, 190, 330, 36, 18, COLORS.orangeBoxBg);
+  if (isChristmas) {
+    fillRoundedBox(ctx, 43, 188, 312, 5, 3, '#f6fbf8');
+    drawSnowflake(ctx, 50, 207, 6, '#ffffff');
+  }
   ctx.fillStyle = COLORS.orangeBoxText;
   ctx.font = '700 16px ReportFont-Bold';
-  ctx.fillText('Tình trạng thực hiện trong tháng', 54, 214);
+  ctx.fillText('Tình trạng thực hiện trong tháng', isChristmas ? 68 : 54, 214);
   fillRoundedBox(ctx, tableX + 14, tableTop, tableW - 28, tableH, 10, COLORS.creamStrong, COLORS.tableBorder);
+  if (isChristmas) {
+    ctx.fillStyle = '#e9f1e6';
+    ctx.fillRect(tableX + 14, tableTop, tableW - 28, headerH);
+  }
 
   ctx.fillStyle = COLORS.textMuted;
   ctx.font = '400 10px ReportFont';
@@ -330,18 +409,26 @@ export function drawReportCard(
 
   fillRoundedBox(ctx, boxX, boxTop, boxW, isSaleWorkOnly ? 350 : 344, 16, COLORS.cream, COLORS.border);
   fillRoundedBox(ctx, 58, boxTop - 18, 350, 40, 20, COLORS.orangeBoxBg);
+  if (isChristmas) {
+    fillRoundedBox(ctx, 69, boxTop - 20, 326, 6, 3, '#f6fbf8');
+    drawSnowflake(ctx, 75, boxTop + 1, 7, '#ffffff');
+  }
   ctx.fillStyle = COLORS.orangeBoxText;
   ctx.font = '700 17px ReportFont-Bold';
-  ctx.fillText('Tình trạng thực hiện trong ngày', 84, boxTop + 8);
+  ctx.fillText('Tình trạng thực hiện trong ngày', isChristmas ? 94 : 84, boxTop + 8);
 
   let itemY = boxTop + 48;
   lineItems.forEach((item, index) => {
     if (index % 2 === 0) {
-      ctx.fillStyle = isNovember ? '#f1f7f1' : 'rgba(255, 238, 243, 0.72)';
+      ctx.fillStyle = isNovember || isChristmas ? '#f1f7f1' : 'rgba(255, 238, 243, 0.72)';
       ctx.fillRect(boxX + 18, itemY - 22, boxW - 36, lineH);
     }
-    ctx.fillStyle = COLORS.accentStrong;
-    ctx.fillRect(boxX + 29, itemY - 8, 7, 7);
+    if (isChristmas) {
+      drawStocking(ctx, boxX + 26, itemY - 13);
+    } else {
+      ctx.fillStyle = COLORS.accentStrong;
+      ctx.fillRect(boxX + 29, itemY - 8, 7, 7);
+    }
     ctx.fillStyle = COLORS.textDark;
     ctx.font = '400 13px ReportFont';
     ctx.fillText(item.label, boxX + 52, itemY);
@@ -386,7 +473,19 @@ export function drawReportCard(
 
   ctx.textAlign = 'center';
   ctx.fillStyle = COLORS.accentStrong;
-  if (isNovember) {
+  if (isChristmas) {
+    ctx.fillStyle = COLORS.brand;
+    ctx.font = '700 11px ReportFont-Bold';
+    ctx.fillText('BIKEFORCE · BÁO CÁO HOẠT ĐỘNG TELESALE', w / 2, 855);
+    ctx.strokeStyle = COLORS.brand;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(111, 851);
+    ctx.lineTo(132, 851);
+    ctx.moveTo(408, 851);
+    ctx.lineTo(429, 851);
+    ctx.stroke();
+  } else if (isNovember) {
     ctx.fillStyle = COLORS.brand;
     ctx.font = '700 29px ReportFont-Bold';
     ctx.fillText('TRI ÂN THẦY CÔ', w / 2, 858);
@@ -407,15 +506,17 @@ export function drawReportCard(
     ctx.fillText('20/10', w / 2, 885);
   }
 
-  ctx.strokeStyle = COLORS.rule;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(184, 900);
-  ctx.lineTo(356, 900);
-  ctx.stroke();
+  if (!isChristmas) {
+    ctx.strokeStyle = COLORS.rule;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(184, 900);
+    ctx.lineTo(356, 900);
+    ctx.stroke();
 
-  ctx.fillStyle = COLORS.textMuted;
-  ctx.font = '600 11px ReportFont-Bold';
-  ctx.fillText('BIKEFORCE · BÁO CÁO HOẠT ĐỘNG TELESALE', w / 2, 930);
+    ctx.fillStyle = COLORS.textMuted;
+    ctx.font = '600 11px ReportFont-Bold';
+    ctx.fillText('BIKEFORCE · BÁO CÁO HOẠT ĐỘNG TELESALE', w / 2, 930);
+  }
   ctx.textAlign = 'left';
 }

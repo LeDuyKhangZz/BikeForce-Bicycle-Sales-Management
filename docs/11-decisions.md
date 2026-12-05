@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-128 — Mẫu ảnh Noel cho Vy, Hằng và sàn TMĐT Triết
+
+- **Date:** 2026-12-05.
+- **Decision:** Dùng ảnh `noel.png` do người dùng vừa tải làm nền 9:16 cho đúng ba báo cáo: SaleWork `Abraham Kế Toán Bánhàng` (Vy), `Thúy Hằng Abraham Bike` (Hằng) và sàn TMĐT `Nguyễn Ngọc Triết`. Vẽ các khối chữ, ngày và số liệu động theo phong cách ảnh tham chiếu: đỏ/xanh Noel, dải tiêu đề, tuyết, mũ, bảng ngày, biểu tượng tất và footer phù hợp. Các account khác giữ nền/nhãn cũ.
+- **Reason:** Nền 20/11 và lời chúc cũ không phù hợp báo cáo tháng 12; ảnh mẫu người dùng cung cấp chỉ rõ ba người cần áp dụng.
+- **Alternatives:** Dùng nguyên ảnh tham chiếu làm báo cáo tĩnh sẽ khóa tên/số liệu; đổi nền cho mọi tài khoản sẽ vượt phạm vi. Giữ renderer động và chọn nền theo ba khóa tường minh.
+- **Impact:** Ảnh API và ảnh xuất trên web dùng cùng đường chọn nền. Báo cáo Triết vẫn giữ các khối số liệu sàn; Vy/Hằng vẫn đọc dữ liệu SaleWork/CRM/AMIS hiện hữu. Không đổi schema/quyền/nguồn đồng bộ.
+- **Status:** APPROVED — yêu cầu trực tiếp và ảnh tham chiếu của người dùng ngày 05/12/2026.
+
 ## DEC-127 — Ghép SaleWork Hằng Telesale với CRM VP-TLS-006
 
 - **Date:** 2026-12-05.

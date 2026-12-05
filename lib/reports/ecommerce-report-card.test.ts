@@ -82,8 +82,9 @@ describe('ảnh báo cáo Sàn TMĐT', () => {
     ]));
     expect(texts).not.toContain('Đơn từ Ads');
     expect(texts).not.toContain('GMV Ads');
-    expect(texts).toContain('TRI ÂN THẦY CÔ');
-    expect(texts).toContain('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11');
+    expect(texts).toContain('BIKEFORCE · BÁO CÁO SÀN TMĐT');
+    expect(texts).not.toContain('TRI ÂN THẦY CÔ');
+    expect(texts).not.toContain('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11');
     expect(texts).not.toContain('HAPPY HALLOWEEN · 31/10');
   });
 

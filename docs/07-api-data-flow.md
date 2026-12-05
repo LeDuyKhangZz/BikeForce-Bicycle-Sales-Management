@@ -1,5 +1,9 @@
 # 07 — API & Data Flow
 
+## 05/12/2026 — Chọn nền ảnh Noel (DEC-128)
+
+`getSaleWorkReportBackgroundPath()` chọn `/images/christmas-report-background.png` đúng ba khóa SaleWork Vy, Hằng và account sàn TMĐT Triết. Route `/api/salework/report-image` và nút xuất ảnh trên web cùng dùng selector này. Renderer telesale và renderer Triết vẽ dữ liệu động trên nền Noel, không đọc số từ ảnh mẫu; các nguồn SaleWork/CRM/AMIS/Pancake/Ads và cơ chế xác thực giữ nguyên.
+
 ## 05/12/2026 — Luồng báo cáo telesale Hằng (DEC-127)
 
 Worker chọn `Hằng Telesale`, chuẩn hóa thành khóa snapshot `Thúy Hằng Abraham Bike` cho đồng bộ ngày/tháng. `getSaleWorkReport()` đọc snapshot ngày và cộng CRM `__CRM70__:<ngày VN>:VP-TLS-006` đúng một lần; AMIS tháng lọc `employee_name = Nguyễn Thị Thúy Hằng`. Trang, bản xem trước và ảnh `/api/salework/report-image?account=Th%C3%BAy%20H%E1%BA%B1ng%20Abraham%20Bike` hiển thị tên/mã Hằng; báo cáo Vy giữ khóa và số riêng.

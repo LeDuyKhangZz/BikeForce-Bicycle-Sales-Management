@@ -1,30 +1,36 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  CHRISTMAS_REPORT_BACKGROUND_PATH,
   DEFAULT_REPORT_BACKGROUND_PATH,
   getSaleWorkReportBackgroundPath,
   HALLOWEEN_REPORT_BACKGROUND_PATH,
+  isChristmasReportAccount,
   isHalloweenReportAccount,
-  NOVEMBER_REPORT_BACKGROUND_PATH,
 } from '@/lib/reports/salework-image-accounts';
 
 describe('nền ảnh báo cáo theo tài khoản', () => {
-  it.each(['Nguyễn Ngọc Triết', 'Abraham Kế Toán Bánhàng', 'Thúy Hằng Abraham Bike'])(
-    'dùng nền tháng 11 cho %s',
+  it.each(['Abraham Kế Toán Bánhàng', 'Thúy Hằng Abraham Bike', 'Nguyễn Ngọc Triết'])(
+    'dùng nền Noel cho %s',
     (accountName) => {
-      expect(getSaleWorkReportBackgroundPath(accountName)).toBe(NOVEMBER_REPORT_BACKGROUND_PATH);
-      expect(isHalloweenReportAccount(accountName)).toBe(false);
+      expect(getSaleWorkReportBackgroundPath(accountName)).toBe(CHRISTMAS_REPORT_BACKGROUND_PATH);
+      expect(isChristmasReportAccount(accountName)).toBe(true);
     },
   );
 
-  it('giữ nền Halloween cho Hải TeleSale', () => {
-    const accountName = 'Hải TeleSale';
-    expect(getSaleWorkReportBackgroundPath(accountName)).toBe(HALLOWEEN_REPORT_BACKGROUND_PATH);
-    expect(isHalloweenReportAccount(accountName)).toBe(true);
+  it('giữ nền cũ cho tài khoản SaleWork-only ngoài phạm vi', () => {
+    expect(getSaleWorkReportBackgroundPath('Cô Lê')).toBe(DEFAULT_REPORT_BACKGROUND_PATH);
+    expect(isChristmasReportAccount('Cô Lê')).toBe(false);
   });
 
-  it('giữ nền hiện tại cho tài khoản khác', () => {
-    expect(getSaleWorkReportBackgroundPath('Cô Lê')).toBe(DEFAULT_REPORT_BACKGROUND_PATH);
-    expect(isHalloweenReportAccount('Cô Lê')).toBe(false);
+  it('giữ nền mặc định cho tài khoản Sales khác', () => {
+    expect(getSaleWorkReportBackgroundPath('Abraham San Miền Trung')).toBe(DEFAULT_REPORT_BACKGROUND_PATH);
+    expect(isChristmasReportAccount('Abraham San Miền Trung')).toBe(false);
+  });
+
+  it('giữ nền Halloween cho Hải', () => {
+    expect(isHalloweenReportAccount('Hải TeleSale')).toBe(true);
+    expect(HALLOWEEN_REPORT_BACKGROUND_PATH).not.toBe(CHRISTMAS_REPORT_BACKGROUND_PATH);
+    expect(getSaleWorkReportBackgroundPath('Hải TeleSale')).toBe(HALLOWEEN_REPORT_BACKGROUND_PATH);
   });
 });

@@ -1,5 +1,9 @@
 # 05 — UI/UX Design
 
+## 05/12/2026 — Mẫu Noel cho Vy, Hằng, Triết (DEC-128)
+
+Ba ảnh 9:16 dùng `public/images/christmas-report-background.png` lấy từ `noel.png` người dùng tải. Trên nền tuyết có tên/mã hoặc tên sàn, dải tiêu đề đỏ, thanh mục xanh, ngày trong bảng sáng và chữ số đỏ. Mũ/tuyết/tất chỉ là trang trí; tên, ngày, chỉ số và nguồn đơn vẫn vẽ từ dữ liệu. Ảnh Vy/Hằng dùng bố cục telesale; ảnh Triết giữ các khối tổng quan, tài chính, nguồn đơn phù hợp dữ liệu sàn. Các báo cáo khác giữ nền cũ.
+
 ## 05/12/2026 — Báo cáo telesale Nguyễn Thị Thúy Hằng (DEC-127)
 
 Danh sách, bản xem trước và ảnh 9:16 thêm dòng riêng cho `Nguyễn Thị Thúy Hằng`, mã `VP-TLS-006`, dùng mẫu telesale hiện có. Tài khoản SaleWork `Thúy Hằng Abraham Bike` không hiển thị thay tên nhân viên. Không đổi cấu trúc giao diện hoặc báo cáo Vy.

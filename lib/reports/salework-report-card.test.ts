@@ -51,7 +51,7 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
     expect(getTelesaleCode('Giao - Kế Toán bán hàng')).toBe('—');
   });
 
-  it('hiển thị lời chúc Halloween thay cho 20/10 với Hải TeleSale', () => {
+  it('giữ lời chúc Halloween với Hải TeleSale', () => {
       const accountName = 'Hải TeleSale';
       const { context, texts } = recordingContext();
 
@@ -87,8 +87,10 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
     expect(renderedTexts).toContain('Mã telesale: VP-TLS-005');
     expect(renderedTexts).not.toContain('Nguyễn Thị Kim Hương');
     expect(renderedTexts).not.toContain('Mã telesale: CT-QL-003');
-    expect(renderedTexts).toContain('TRI ÂN THẦY CÔ');
-    expect(renderedTexts).toContain('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11');
+    expect(renderedTexts).toContain('BIKEFORCE · BÁO CÁO HOẠT ĐỘNG TELESALE');
+    expect(renderedTexts).not.toContain('NOEL AN LÀNH');
+    expect(renderedTexts).not.toContain('TRI ÂN THẦY CÔ');
+    expect(renderedTexts).not.toContain('CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11');
     expect(renderedTexts).not.toContain('PHỤ NỮ VIỆT NAM');
     expect(renderedTexts).not.toContain('HAPPY HALLOWEEN');
   });
@@ -104,6 +106,9 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
     const renderedTexts = texts.map((call) => call.text);
     expect(renderedTexts).toContain('Nguyễn Thị Thúy Hằng');
     expect(renderedTexts).toContain('Mã telesale: VP-TLS-006');
+    expect(renderedTexts).toContain('BIKEFORCE · BÁO CÁO HOẠT ĐỘNG TELESALE');
+    expect(renderedTexts).not.toContain('NOEL AN LÀNH');
+    expect(renderedTexts).not.toContain('TRI ÂN THẦY CÔ');
     expect(renderedTexts).not.toContain('Huỳnh Tố Vy');
     expect(renderedTexts).not.toContain('Mã telesale: VP-TLS-005');
   });
@@ -202,6 +207,7 @@ describe('drawReportCard — bảng tình trạng tháng của SaleWork', () => 
     expect(renderedTexts).toContain('75');
     expect(renderedTexts).toContain('1.38 phút');
     expect(renderedTexts).not.toContain('Tình trạng thực hiện trong tháng');
+    expect(renderedTexts).toContain('PHỤ NỮ VIỆT NAM');
     expect(renderedTexts).not.toContain('Số liệu MISA tính đến —');
     expect(renderedTexts).not.toContain('SL ĐH đã ghi  —');
     expect(renderedTexts.some((text) => text.startsWith('Mã telesale:'))).toBe(false);

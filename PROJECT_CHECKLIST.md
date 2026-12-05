@@ -1,5 +1,15 @@
 # BikeForce Project Checklist
 
+## 2026-12-05 — Mẫu Noel cho Vy, Hằng và Triết (DEC-128)
+
+- [x] Dùng `noel.png` đã tải làm asset trong repo; chỉ Vy/Hằng/Triết nhận nền Noel.
+- [x] Đổi dải tiêu đề, bảng ngày, thanh mục, màu và họa tiết Noel; giữ chữ/số động theo dữ liệu từng báo cáo.
+- [x] Dựng/xem ba fixture 1080×1920 và bản thu 375px; tên Vy/Hằng và khối sàn Triết đọc được, không bị đồ trang trí che.
+- [x] 18/18 unit liên quan, typecheck, ESLint file sửa và build production pass; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi.
+- [ ] Xác nhận ba ảnh thật qua API production sau deploy.
+
+
+
 ## 2026-12-05 — Ghép telesale Nguyễn Thị Thúy Hằng (DEC-127)
 
 - [x] Chọn `Hằng Telesale`, lưu khóa `Thúy Hằng Abraham Bike`; hiển thị Nguyễn Thị Thúy Hằng / `VP-TLS-006`.

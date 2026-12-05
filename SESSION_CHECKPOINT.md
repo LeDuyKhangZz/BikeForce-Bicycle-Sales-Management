@@ -1,5 +1,15 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-05 — Mẫu ảnh Noel Vy/Hằng/Triết (DEC-128)
+
+Đã thêm `public/images/christmas-report-background.png` từ `C:\Users\Acer\Downloads\noel.png`. `getSaleWorkReportBackgroundPath` chọn ảnh này cho đúng ba account: `Abraham Kế Toán Bánhàng`, `Thúy Hằng Abraham Bike`, `Nguyễn Ngọc Triết`. Renderer telesale và sàn TMĐT giữ toàn bộ nguồn số động, thay họa tiết cũ bằng thiết kế Noel theo ảnh người dùng. Các account khác giữ nền cũ. Đã dựng/xem ba fixture 1080×1920 trong `tmp/noel-*-preview.png`, không commit fixture. 18/18 unit liên quan, typecheck, ESLint file sửa, build production pass.
+
+Đã kiểm thêm bản thu 375px: tên và chỉ số của cả ba ảnh vẫn đọc được. Lint toàn repo còn 8 lỗi/2 cảnh báo ở các file ngoài phạm vi.
+
+**Next Exact Steps:** commit/push riêng source, asset và docs DEC-128; chờ Vercel success, gọi API ảnh thật cho Vy/Hằng/Triết bằng key hiện hữu (không in key), kiểm tên và số động. Giữ nguyên các sửa đổi có sẵn của người dùng trong WORKLOG/CHECKPOINT/CHECKLIST và các script AMIS ngoài task.
+
+
+
 ## 2026-12-05 — Nối báo cáo telesale Nguyễn Thị Thúy Hằng (DEC-127)
 
 Đã thêm tài khoản SaleWork `Thúy Hằng Abraham Bike` / biệt danh `Hằng Telesale` vào đồng bộ ngày và tháng, chuẩn hóa khóa để không tạo dòng trùng. CRM ghép đúng `VP-TLS-006` theo ngày Việt Nam; nhãn, mã ảnh và nguồn AMIS tháng là `Nguyễn Thị Thúy Hằng`. Test với đồng thời Vy/Hằng xác nhận hai báo cáo riêng và không ghép CRM khác người/ngày cũ. Kiểm chứng: 62/62 unit liên quan, typecheck, ESLint file sửa, build production pass. Full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo vẫn 8 errors/2 warnings trước task. Lượt lịch 08:53 lưu 13 tài khoản SaleWork lên Supabase; snapshot cục bộ có Hằng và CRM trả mã Hằng.
