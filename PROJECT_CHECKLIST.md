@@ -6,8 +6,7 @@
 - [x] Đổi dải tiêu đề, bảng ngày, thanh mục, màu và họa tiết Noel; giữ chữ/số động theo dữ liệu từng báo cáo.
 - [x] Dựng/xem ba fixture 1080×1920 và bản thu 375px; tên Vy/Hằng và khối sàn Triết đọc được, không bị đồ trang trí che.
 - [x] 18/18 unit liên quan, typecheck, ESLint file sửa và build production pass; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi.
-- [ ] Xác nhận ba ảnh thật qua API production sau deploy.
-
+- [x] Xác nhận ba ảnh thật qua API production sau deploy: HTTP 200, PNG 1080×1920, đúng tên/mã và ngày; đã sửa lỗi ngày dài ở ảnh Triết.
 
 
 ## 2026-12-05 — Ghép telesale Nguyễn Thị Thúy Hằng (DEC-127)

@@ -6,8 +6,9 @@
 
 Đã kiểm thêm bản thu 375px: tên và chỉ số của cả ba ảnh vẫn đọc được. Lint toàn repo còn 8 lỗi/2 cảnh báo ở các file ngoài phạm vi.
 
-**Next Exact Steps:** commit/push riêng source, asset và docs DEC-128; chờ Vercel success, gọi API ảnh thật cho Vy/Hằng/Triết bằng key hiện hữu (không in key), kiểm tên và số động. Giữ nguyên các sửa đổi có sẵn của người dùng trong WORKLOG/CHECKPOINT/CHECKLIST và các script AMIS ngoài task.
+Commit `cba3409` thêm mẫu, `f9d94f2` sửa ô ngày Triết; cả hai đã push và Vercel success. API production trả HTTP 200 cho cả ba ảnh PNG 1080×1920. Đã xem ảnh thật: Vy/Hằng đúng tên/mã và số riêng; Triết đúng thứ/ngày/năm, giữ tổng quan, tài chính và nguồn đơn thực tế. Lỗi ngày dài của view model được tái hiện bằng test và đã sửa. Không dùng key trong URL/log.
 
+**Next Exact Steps:** nếu người dùng muốn tinh chỉnh hình, bắt đầu từ ba ảnh production ở `tmp/noel-production-{vy,hang,triet}.png`. Giữ nguyên các sửa đổi có sẵn của người dùng trong WORKLOG/CHECKPOINT/CHECKLIST và các script AMIS ngoài task.
 
 
 ## 2026-12-05 — Nối báo cáo telesale Nguyễn Thị Thúy Hằng (DEC-127)
