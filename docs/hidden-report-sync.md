@@ -4,22 +4,13 @@
 
 Theo ảnh/xác nhận người dùng, chọn biệt danh `Vy Telesale` và giữ khóa `Abraham Kế Toán Bánhàng`; báo cáo đọc CRM `VP-TLS-005`, hiển thị Huỳnh Tố Vy. Script lịch dùng source trong workspace nên nhận mapping mới từ lượt khởi động tiếp theo, web cần deploy riêng. Refresh CRM-only thành công; worker cuộc gọi trả HTTP 200/ghi 1 nhân viên ngày 05/12, chưa có mã Vy. Lượt thử SaleWork có quyền mạng gặp HTTP 403 và `boot-verify-failed-after-3-attempts`, rồi timeout 90 giây chờ Tổng quan; đây là lỗi phiên/nguồn, chưa tới bước chọn tài khoản. Không tuyên bố số liệu Vy đã đầy đủ. Không thay lịch hoặc cấu hình cảnh báo; lượt thử thủ công tắt Telegram.
 
+**Cập nhật sau lượt lịch 08:41–08:42:** SaleWork ghi đủ 12 tài khoản, CRM ghi 2 nhân viên có `VP-TLS-005`; lỗi tổng còn lại chỉ ở AMIS/công nợ. Commit `f78fcd4` đã push/deploy thành công và API ảnh production đã trả ảnh thật đúng Huỳnh Tố Vy/mã CRM/số ngày ghép hai nguồn. Không cần đăng nhập lại chỉ dựa trên lỗi lượt thử trước đó. Phần AMIS tháng vẫn thiếu, tiếp tục theo dõi riêng.
+
 ## Chẩn đoán 05/12/2026 lúc 08:20 (ISSUE-065)
 
 Task chính vẫn bật và lặp `PT10M`; task `SaleWork Daily Sync` cũ tắt, SaleWork hiện được gọi từ `reports:sync`. Lượt tự chạy 08:16:22–08:20:07 đã bấm Tổng hợp nhưng timeout 60 giây chờ `table tbody tr`, không có xác nhận ghi Supabase. Log thành công gần nhất là lượt 23:11–23:13 ngày 04/12: 11 tài khoản và Polymind 2/2 HTTP 200, snapshot cục bộ cập nhật 23:12:57. Chị Hương không có trong dropdown nên bị bỏ qua. AMIS lỗi Chọn tham số, CRM báo phiên hết hạn. Chưa có cơ sở xác nhận dữ liệu hôm nay đã cập nhật.
 
 Ngày 04/12 có 27/32 lượt log ghi thành công SaleWork; các lượt còn lại có timeout hoặc lỗi tiến trình. Wrapper chỉ ghi stdout/stderr sau khi process kết thúc, nên một dòng START chưa kèm END không chứng minh riêng SaleWork bị treo. Đọc snapshot cục bộ cần đối chiếu log ghi Supabase vì file được tạo trước lệnh upsert. Chưa đọc lại production DB/ảnh; không khởi chạy thêm sync hoặc thay đổi cấu hình trong lượt kiểm tra này. Lượt lịch kế tiếp theo Scheduler là 08:21:26 ngày 05/12; đối chiếu log kết thúc trước khi xác nhận phục hồi.
-
-**DEC-090 kiểm chứng thật:** TaskPT10M đã áp dụng. Wrapper -NoTelegram kết thúc12:00:22 exit0/stderr rỗng, Chrome AMIS đóng; harvestCRM lượt tiếp theo tựmở cùngprofile và đóng lại sau exit0. Không cần deploywebsite.
-
-**Kiểm chứng cuối 2026-09-14:** Wrapper -NoTelegram 11:52:54–11:53:25 exit 0, stderr rỗng; AMIS và SaleWork hoàn tất. Lượt Scheduled Task tự chạy kế tiếp chưa quan sát.
-
-**Cập nhật ISSUE-053:** SaleWork đã chạy thật exit 0, ghi đủ 8 tài khoản sau khi chờ Tổng hợp tải hoàn tất (tối đa 180s) và hai lượt bảng đầy đủ/ổn định. Giữ thao tác cũ; script chờ session WebSocket trước mở thống kê. Kiểm tra wrapper dùng -NoTelegram; lượt lịch cần theo dõi riêng.
-
-**2026-09-14 — ISSUE-053:** Script SaleWork chờ loading và reload một lần nếu kẹt trước chọn tài khoản; không force click. AMIS tự tạo cache công nợ tháng hiện tại VN trong harvest ngày. Kiểm tra thật: ACT tháng 09 + push thành công, SaleWork vẫn lỗi nguồn HTTP 500/403/e.reduce sau retry; task toàn chuỗi chưa xác nhận thành công.
-
-Task `BikeForce - Auto Sync Reports` chạy mỗi 10 phút (DEC-090) với logic trong
-`scripts/sync-all-reports.bat` → `npm.cmd run reports:sync`.
 
 ## Action mới
 

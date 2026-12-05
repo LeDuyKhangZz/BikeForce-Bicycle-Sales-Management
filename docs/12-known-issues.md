@@ -12,6 +12,7 @@
 - **Fix:** DEC-126 đã sửa alias, nhãn, mã CRM/ảnh và nguồn AMIS trong báo cáo telesale; giữ khóa lịch sử. Refresh CRM-only thành công, chạy Report 70 HTTP 200/ghi 1 dòng nhưng chưa có mã Vy hôm nay. Giữ OPEN vì SaleWork thật còn timeout/xác thực, chưa xác nhận ghi Vy.
 - **Verification:** quan sát trực tiếp Scheduled Task và log 05/12, đối chiếu file snapshot/source; chưa đọc lại DB/ảnh production. Ngày 04/12 có 27/32 lượt log ghi SaleWork. Typecheck pass; unit liên quan 89 passed/1 failed (mã CRM kỳ vọng cũ), lint 8 errors/2 warnings, build lỗi tải Inter; không coi các kiểm tra source là bằng chứng nguồn đã phục hồi.
 - **Verification sau DEC-126:** 10 test đỏ trước sửa; 114/114 liên quan pass sau sửa, typecheck/ESLint file thay đổi/build production pass. Ảnh fixture 375px đúng tên/mã. Lượt SaleWork có mạng lỗi HTTP 403 rồi timeout 90 giây chờ Tổng quan; chưa đóng issue từ kết quả test.
+- **Nghiệm thu phần mapping:** lượt lịch 08:41–08:42 ngày 05/12 ghi đủ 12 tài khoản SaleWork và 2 dòng CRM có mã Vy. `f78fcd4` push/deploy thành công; API ảnh production 200/image/png và ảnh thật đúng nhãn/mã/số ghép hai nguồn. Phần thiếu tài khoản đã giải quyết; giữ OPEN để theo dõi lỗi nguồn chập chờn. AMIS/công nợ còn lỗi độc lập, không coi đó là lỗi SaleWork/CRM của lượt này.
 
 ## ISSUE-054 — AMIS bỏ chọn nhân viên khi checkbox đã bật sẵn
 

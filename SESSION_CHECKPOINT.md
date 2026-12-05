@@ -6,7 +6,9 @@
 
 Đã làm mới phiên CRM bằng `amis-harvest.ts --crm-only` (không Telegram) và chạy `fetch_call_statistics.py`: HTTP 200, ghi 1 nhân viên; nguồn chưa trả `VP-TLS-005` ngày 05/12. Sync SaleWork thử trong sandbox bị chặn mạng; lượt có quyền mạng vẫn gặp HTTP 403/boot-verify-failed rồi timeout chờ Tổng quan 90 giây, chưa xác nhận snapshot Vy. Không đọc trực tiếp DB bằng service role hoặc sửa schema/quyền. ISSUE-065 giữ mở cho phần lỗi nguồn.
 
-**Next Exact Steps:** kiểm tra phiên SaleWork của profile đồng bộ và lượt lịch kế tiếp; sau khi nguồn hoạt động, xác nhận log ghi đủ 12 tài khoản và snapshot `Abraham Kế Toán Bánhàng`. Chờ/đối chiếu CRM `VP-TLS-005` đúng ngày. Triển khai commit mapping lên web để `/admin/report-previews`, `/admin/salework` và URL ảnh hiện tên/mã Vy. Chưa được dùng ảnh fixture để gửi như báo cáo thật.
+**Kết quả cuối:** commit `f78fcd4` đã push `origin/main`, Vercel báo deployment success. Lượt lịch 08:41:28–08:42:07 ghi đủ 12 tài khoản SaleWork và 2 dòng CRM, có đúng `VP-TLS-005` / Huỳnh Tố Vy. API ảnh production gọi bằng header key hiện hữu trả 200/image/png; đã mở ảnh thật và xác nhận tên/mã mới, số ngày bằng SaleWork cộng CRM đúng một lần. Ảnh thật lưu cục bộ tại `tmp/bao-cao-huynh-to-vy-2026-12-05.png`, không commit. Khối tháng AMIS vẫn `—`; lỗi tổng của task chỉ còn AMIS `Dòng tổng công nợ không đủ cột (0)`.
+
+**Next Exact Steps:** phần nối telesale Vy đã hoàn tất và lên production. Theo dõi ổn định SaleWork qua các lượt sau; kiểm tra riêng AMIS/công nợ để bổ sung số tháng, không lấy số Kim Hương thay cho Vy. ISSUE-065 giữ phần vận hành mở, không coi lỗi AMIS là thất bại của snapshot SaleWork/CRM đã ghi.
 
 ## 2026-12-05 — Kiểm tra sức khỏe đồng bộ SaleWork (ISSUE-065)
 

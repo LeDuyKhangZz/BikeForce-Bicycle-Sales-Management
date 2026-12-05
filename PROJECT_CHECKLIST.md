@@ -7,8 +7,9 @@
 - [x] 10 regression đỏ trước sửa; 114/114 pass sau sửa, typecheck/ESLint riêng file/build production pass.
 - [x] Kiểm tra ảnh fixture 1080×1920 và 375px; cập nhật quyết định/nghiệp vụ/data flow/UI/testing.
 - [x] Làm mới phiên CRM và chạy lấy dữ liệu hôm nay: HTTP 200, 1 dòng, chưa có mã Vy.
-- [ ] Xác nhận sync SaleWork thật có Vy sau lỗi HTTP 403/xác thực; đối chiếu CRM Vy đúng ngày.
-- [ ] Push/deploy mapping và kiểm tra báo cáo production; không coi ảnh fixture là số liệu thật.
+- [x] Lượt lịch 08:41–08:42 ghi đủ 12 tài khoản SaleWork và 2 dòng CRM, có đúng mã Vy hôm nay.
+- [x] Push `f78fcd4`, Vercel deployment success; API ảnh production 200/image/png, đã xem ảnh thật đúng tên/mã/số ghép.
+- [ ] Theo dõi độ ổn định nguồn và xử lý riêng AMIS/công nợ; số tháng của Vy đang thiếu (`—`).
 
 ## 2026-12-05 — Kiểm tra vận hành SaleWork (ISSUE-065)
 
