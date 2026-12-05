@@ -2,7 +2,7 @@
 
 ## 05/12/2026 — Hồi quy báo cáo telesale Hằng (DEC-127)
 
-Kiểm alias `Hằng Telesale`/`(OFF)`, khóa snapshot, ánh xạ CRM/AMIS, tên/mã trên ảnh. Test service dùng đồng thời snapshot Vy/Hằng và CRM hai mã cùng ngày, CRM Hằng ngày cũ; xác nhận đúng hai báo cáo, mỗi người chỉ nhận số của mình. Nhóm 5 file liên quan 62/62 pass; typecheck, ESLint file sửa và build pass. Full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo 8 errors/2 warnings hiện hữu. Kiểm tra thêm ảnh production sau triển khai.
+Kiểm alias `Hằng Telesale`/`(OFF)`, khóa snapshot, ánh xạ CRM/AMIS, tên/mã trên ảnh. Test service dùng đồng thời snapshot Vy/Hằng và CRM hai mã cùng ngày, CRM Hằng ngày cũ; xác nhận đúng hai báo cáo, mỗi người chỉ nhận số của mình. Nhóm 5 file liên quan 62/62 pass; typecheck, ESLint file sửa và build pass. Full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo 8 errors/2 warnings hiện hữu. Sau deploy, API production có đúng account Hằng, ảnh 1080×1920 hiển thị tên/mã và số ghép đúng. Chưa kiểm viewport 375px trên trình duyệt thật.
 
 ## 05/12/2026 — Hồi quy ghép telesale Vy (DEC-126)
 

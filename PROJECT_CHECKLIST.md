@@ -6,9 +6,9 @@
 - [x] Ghép SaleWork + CRM đúng mã/ngày, AMIS đúng nhân viên; giữ báo cáo Vy độc lập.
 - [x] 62/62 unit liên quan, typecheck, ESLint file sửa và build production pass.
 - [x] Lượt lịch 08:53 ghi 13 tài khoản SaleWork lên Supabase, snapshot cục bộ có Hằng; CRM trả `VP-TLS-006`.
-- [ ] Xác minh ảnh production sau khi deploy và kiểm tra hiển thị thực tế ở 375px.
+- [x] Push `ad7c413`, Vercel success; API production có Hằng và ảnh 1080×1920 hiển thị đúng tên/mã, 14 hội thoại, 2 cuộc gọi đi.
+- [ ] Kiểm tra hiển thị ảnh trong viewport/trình duyệt thật ở 375px.
 - [ ] Theo dõi riêng AMIS tháng: nguồn hiện chưa có dòng Hằng.
-
 
 ## 2026-12-05 — Ghép telesale Huỳnh Tố Vy (DEC-126)
 

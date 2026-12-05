@@ -4,8 +4,9 @@
 
 Đã thêm tài khoản SaleWork `Thúy Hằng Abraham Bike` / biệt danh `Hằng Telesale` vào đồng bộ ngày và tháng, chuẩn hóa khóa để không tạo dòng trùng. CRM ghép đúng `VP-TLS-006` theo ngày Việt Nam; nhãn, mã ảnh và nguồn AMIS tháng là `Nguyễn Thị Thúy Hằng`. Test với đồng thời Vy/Hằng xác nhận hai báo cáo riêng và không ghép CRM khác người/ngày cũ. Kiểm chứng: 62/62 unit liên quan, typecheck, ESLint file sửa, build production pass. Full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo vẫn 8 errors/2 warnings trước task. Lượt lịch 08:53 lưu 13 tài khoản SaleWork lên Supabase; snapshot cục bộ có Hằng và CRM trả mã Hằng.
 
-**Next Exact Steps:** commit/push code và docs, chờ Vercel deployment thành công; gọi ảnh production cho account `Thúy Hằng Abraham Bike`, kiểm tên/mã và số ghép, kiểm ở 375px. Theo dõi AMIS riêng nếu khối tháng còn thiếu; không thay bằng số người khác.
+**Kết quả production:** commit `ad7c413` đã push và Vercel deployment success. API liệt kê `Thúy Hằng Abraham Bike`, trả PNG 1080×1920; ảnh đã xem đúng Nguyễn Thị Thúy Hằng / `VP-TLS-006`, 14 hội thoại (= 5 SaleWork + 9 CRM), 2 cuộc gọi đi CRM. Ảnh thật cục bộ ở `tmp/bao-cao-nguyen-thi-thuy-hang-2026-12-05.png`, không commit. Khối tháng AMIS vẫn `—`; ảnh đang dùng mẫu nền 20/11 hiện hữu.
 
+**Next Exact Steps:** kiểm ảnh trong viewport/trình duyệt thật 375px; theo dõi AMIS riêng để bổ sung số tháng cho Hằng khi nguồn có dữ liệu. Không lấy số của Vy hay nhân viên khác thay thế.
 
 ## 2026-12-05 — Nối báo cáo telesale Huỳnh Tố Vy (DEC-126)
 

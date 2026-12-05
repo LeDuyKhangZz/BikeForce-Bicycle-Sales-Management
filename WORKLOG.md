@@ -2,8 +2,7 @@
 
 ## 2026-12-05 — Báo cáo telesale Nguyễn Thị Thúy Hằng
 
-DEC-127 ghép `Thúy Hằng Abraham Bike` (biệt danh `Hằng Telesale`) với CRM `VP-TLS-006` thành báo cáo riêng mang tên Nguyễn Thị Thúy Hằng. Thêm chọn/chuẩn hóa tài khoản vào worker ngày và tháng, ánh xạ CRM/AMIS, mã và tên trên ảnh. Unit liên quan 62/62, typecheck, ESLint file sửa và build production pass; full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo còn 8 errors/2 warnings ở file ngoài phạm vi. Lượt lịch 08:53 đã lưu 13 tài khoản SaleWork, snapshot cục bộ có Hằng; CRM có mã Hằng. Cần xác minh ảnh production sau deploy. AMIS tháng hiện thiếu dữ liệu Hằng, không lấy số người khác thay thế.
-
+DEC-127 ghép `Thúy Hằng Abraham Bike` (biệt danh `Hằng Telesale`) với CRM `VP-TLS-006` thành báo cáo riêng mang tên Nguyễn Thị Thúy Hằng. Thêm chọn/chuẩn hóa tài khoản vào worker ngày và tháng, ánh xạ CRM/AMIS, mã và tên trên ảnh. Unit liên quan 62/62, typecheck, ESLint file sửa và build production pass; full unit 1060 pass/7 fail ở nav, lương/công tác phí ngoài phạm vi; lint toàn repo còn 8 errors/2 warnings ở file ngoài phạm vi. Lượt lịch 08:53 đã lưu 13 tài khoản SaleWork, snapshot cục bộ có Hằng; CRM có mã Hằng. Commit `ad7c413` đã push, Vercel success. API production trả ảnh 1080×1920, đã xem đúng tên/mã; 5 hội thoại SaleWork + 9 CRM = 14, 2 cuộc gọi đi CRM. AMIS tháng hiện thiếu dữ liệu Hằng, không lấy số người khác thay thế. Chưa kiểm trong viewport 375px thực tế.
 
 ## 2026-12-05 — Báo cáo telesale Huỳnh Tố Vy
 
