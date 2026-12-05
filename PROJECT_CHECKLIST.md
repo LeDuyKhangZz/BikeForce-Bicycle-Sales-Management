@@ -1,5 +1,13 @@
 # BikeForce Project Checklist
 
+## 2026-12-05 — Cộng ba cột CRM cho telesale Vy/Hằng (DEC-129)
+
+- [x] Hội thoại + `QuantityOfCall`, cuộc gọi đã gọi + `QuantityOfCalled`, thời gian + `TotalCallTime` đúng mã/ngày.
+- [x] Tin nhắn gửi/nhận và cuộc gọi đến giữ nguyên SaleWork; snapshot cũ không được hiểu nhầm thời gian gọi đi.
+- [x] 13/13 unit TS, 4/4 unittest Python, typecheck, ESLint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi.
+- [x] Kiểm ảnh production sau lượt tự đồng bộ 11:12: Vy 26 hội thoại/15 gọi đi/13.47 phút, Hằng 36/20/16.19 phút; khớp từng phép cộng và giữ ba dòng SaleWork.
+
+
 ## 2026-12-05 — Mẫu Noel cho Vy, Hằng và Triết (DEC-128)
 
 - [x] Dùng `noel.png` đã tải làm asset trong repo; chỉ Vy/Hằng/Triết nhận nền Noel.

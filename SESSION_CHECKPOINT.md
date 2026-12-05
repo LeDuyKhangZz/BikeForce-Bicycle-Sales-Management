@@ -1,5 +1,12 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-05 — Telesale Vy/Hằng cộng đúng ba cột CRM (DEC-129)
+
+Người dùng chốt sáu dòng ngày: CRM chỉ cộng `QuantityOfCall` vào hội thoại, `QuantityOfCalled` vào gọi đi, `TotalCallTime` vào thời gian. Tin nhắn gửi/nhận và gọi đến giữ SaleWork. Code/worker đã sửa; snapshot CRM mới có prefix `CRM_TOTAL:` để tránh coi snapshot cũ chứa thời gian gọi đi là tổng thời gian. Test 13/13 TS và 4/4 Python, typecheck, ESLint file sửa, build pass; lint toàn repo 8 lỗi/2 cảnh báo cũ. Commit `56c5fa6` push, Vercel success. Lượt lịch 11:12 ghi thành công SaleWork và CRM; tác vụ tổng exit 1 do nhánh AMIS khác. API production HTTP 200, đã xem hai ảnh: Vy 14+12=26 hội thoại, 3+12=15 gọi đi, 3.20 phút+627 giây=13.47 phút; Hằng 14+22=36, 5+15=20, 3.30 phút+769 giây=16.19 phút. Tin nhắn và gọi đến giữ nguyên SaleWork.
+
+**Next Exact Steps:** nếu cần xử lý tác vụ tổng exit 1, kiểm riêng lỗi AMIS “Dòng tổng công nợ không đủ cột (0)” trong log; luồng CRM/SaleWork của DEC-129 đã được kiểm chứng. Không stage các sửa đổi người dùng đã có trong ba file này.
+
+
 ## 2026-12-05 — Mẫu ảnh Noel Vy/Hằng/Triết (DEC-128)
 
 Đã thêm `public/images/christmas-report-background.png` từ `C:\Users\Acer\Downloads\noel.png`. `getSaleWorkReportBackgroundPath` chọn ảnh này cho đúng ba account: `Abraham Kế Toán Bánhàng`, `Thúy Hằng Abraham Bike`, `Nguyễn Ngọc Triết`. Renderer telesale và sàn TMĐT giữ toàn bộ nguồn số động, thay họa tiết cũ bằng thiết kế Noel theo ảnh người dùng. Các account khác giữ nền cũ. Đã dựng/xem ba fixture 1080×1920 trong `tmp/noel-*-preview.png`, không commit fixture. 18/18 unit liên quan, typecheck, ESLint file sửa, build production pass.

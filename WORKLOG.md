@@ -1,5 +1,10 @@
 # BikeForce Worklog
 
+## 2026-12-05 — Quy tắc cộng CRM Report 70 của Vy/Hằng
+
+DEC-129 xác nhận sáu dòng SaleWork ngày: chỉ hội thoại + `QuantityOfCall`, gọi đi + `QuantityOfCalled`, thời gian + `TotalCallTime`; hai dòng tin nhắn và cuộc gọi đến không cộng CRM. Sửa renderer data ở `combineCallMetrics`, chuyển snapshot Python sang `CRM_TOTAL:<giây>`, bỏ thời gian gọi đi cũ khỏi phép cộng khi chưa sync lại. 13/13 unit TS, 4/4 unittest Python, typecheck, ESLint file sửa và build pass; full lint còn 8 lỗi/2 cảnh báo ngoài phạm vi. Commit code `56c5fa6` đã push, Vercel success. Lượt tự đồng bộ 11:12 ghi thành công 13 tài khoản SaleWork và 2 dòng CRM; tác vụ tổng vẫn exit 1 ở nhánh AMIS khác. Ảnh production đã xem: Vy hội thoại 14+12=26, gọi đi 3+12=15, thời gian 3.20 phút+627 giây=13.47 phút; Hằng 14+22=36, 5+15=20, 3.30 phút+769 giây=16.19 phút. Hai dòng tin nhắn và cuộc gọi đến khớp SaleWork gốc.
+
+
 ## 2026-12-05 — Mẫu ảnh Noel ba báo cáo
 
 Theo ảnh tham chiếu người dùng, DEC-128 dùng `noel.png` làm nền cho đúng Vy, Hằng và báo cáo sàn TMĐT Triết. Mẫu telesale giữ số liệu ngày/tháng động và thêm dải đỏ, thanh xanh, tuyết, bảng ngày, icon tất, footer giữa người tuyết/cây thông. Mẫu Triết giữ nội dung đơn hàng/tài chính/nguồn đơn, thay giao diện 20/11 bằng Noel và thu gọn khối nguồn khi ít dòng để lộ nền. Đã dựng/xem ba fixture 1080×1920 và bản thu 375px; test liên quan 18/18, typecheck, ESLint file sửa, build pass. Lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi. Commit `cba3409` và `f9d94f2` đã push, Vercel success. Ba ảnh production trả HTTP 200 và đã xem; ô ngày Triết ban đầu tràn do `formatVietnamDate()` gồm thứ trong tuần, đã sửa parser và test hồi quy trước khi kiểm lại production.

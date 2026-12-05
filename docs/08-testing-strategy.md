@@ -2,7 +2,7 @@
 
 ## 05/12/2026 — Hồi quy ba phép cộng CRM telesale (DEC-129)
 
-Unit `combineCallMetrics` kiểm chỉ cộng tổng lượng, SL đã gọi và tổng thời gian; cuộc gọi đến không đổi dù CRM có giá trị. Service test hai mã/ngày Vy/Hằng, tin nhắn giữ SaleWork, không lấy ngày/mã khác, và không nhầm thời gian snapshot cũ với `TotalCallTime`. Python test cột `TotalCallTime` và payload đánh dấu `CRM_TOTAL:`. Kiểm ảnh API sau khi worker sync snapshot mới.
+Unit `combineCallMetrics` kiểm chỉ cộng tổng lượng, SL đã gọi và tổng thời gian; cuộc gọi đến không đổi dù CRM có giá trị. Service test hai mã/ngày Vy/Hằng, tin nhắn giữ SaleWork, không lấy ngày/mã khác, và không nhầm thời gian snapshot cũ với `TotalCallTime`. Python test cột `TotalCallTime` và payload đánh dấu `CRM_TOTAL:`. Sau lượt worker 11:12, ảnh API production của Vy/Hằng trả HTTP 200 và ba phép cộng đều khớp SaleWork gốc + CRM cùng ngày.
 
 ## 05/12/2026 — Mẫu ảnh Noel ba báo cáo (DEC-128)
 
