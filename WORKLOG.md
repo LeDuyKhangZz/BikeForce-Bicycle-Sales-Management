@@ -4343,3 +4343,5 @@ Kiểm chứng: 19/19 unit route/view model/canvas pass, typecheck, ESLint file 
 ## 2026-12-06 — ISSUE-068: sửa số hạng 1–3 trên ảnh Hạt Dẻ
 
 Người dùng thấy nét huy chương giống số 8 chồng với số hạng. Đã bỏ nét huy chương/vương miện ở ô hạng, căn giữa số 1–3 như các hàng còn lại, giữ vòng tròn màu vàng/bạc/đồng (DEC-132). Test hồi quy đỏ trước sửa, sau sửa canvas 5/5 pass; đã xem PNG mẫu 1080×1810 đủ 10 hàng. Typecheck, lint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài task.
+
+Commit `8abf146` đã push. POST production trả 200 `image/png`; ảnh kiểm tra đã xem có số 1/2/3 đúng tâm, đủ 10 chi nhánh và tổng 905.000 VND/17 giao dịch. Workflow JSON trong Downloads giữ nguyên vì không cần đổi cấu hình n8n.

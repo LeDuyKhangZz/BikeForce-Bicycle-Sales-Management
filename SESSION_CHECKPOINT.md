@@ -4,7 +4,9 @@
 
 Đã sửa renderer GET/POST: số 1/2/3 ở giữa vòng tròn vàng/bạc/đồng, bỏ nét huy chương/vương miện bị giống số 8. Test hồi quy fail trước sửa, sau sửa canvas 5/5 pass; PNG 10 hàng đã xem. Typecheck, lint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo khác.
 
-**Next Exact Steps:** push commit lên `main`, đợi deployment Vercel Ready, chạy lại node HTTP Request POST trong n8n và xác nhận ảnh mới hiển thị hạng 1–3 đúng; không cần sửa file workflow JSON.
+Commit `8abf146` đã push lên `main`; POST production sau deploy trả 200 `image/png`, ảnh đã xem có hạng 1–3 rõ, đủ 10 hàng và tổng 905.000 VND/17 giao dịch theo payload kiểm tra. Ảnh n8n thật trước sửa đã chứng minh luồng POST hoạt động với 10 chi nhánh.
+
+**Next Exact Steps:** người dùng chạy lại node HTTP Request POST trong n8n để xem ảnh mới theo dữ liệu thời điểm đó; không cần sửa file workflow JSON. Lint toàn repo còn 8 lỗi/2 cảnh báo cũ ngoài phạm vi.
 
 ## 2026-12-05 — Telesale Vy/Hằng cộng đúng ba cột CRM (DEC-129)
 

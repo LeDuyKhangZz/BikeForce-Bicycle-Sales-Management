@@ -2454,25 +2454,27 @@ Full unit 778/778, typecheck/lint sạch và production build 29 route thành c�
 ## ISSUE-067 — API ảnh Hạt Dẻ chỉ đọc snapshot chi nhánh cũ
 
 - **Severity:** P1.
-- **Status:** IN_PROGRESS — code và test local đã sửa, chờ deploy/kiểm ảnh Production.
+- **Status:** CLOSED — POST production đã nhận payload 10 chi nhánh và trả PNG đúng tổng/ngày giờ.
 - **Module:** `app/api/hatde/board/image`, `lib/hatde`.
 - **Description:** n8n đã tổng hợp 10 chi nhánh CUKCUK/Website Gustino nhưng ảnh GET hiện lấy snapshot cũ, thường chỉ có sáu chi nhánh.
 - **Expected:** n8n gửi JSON trực tiếp, ảnh có đủ 10 chi nhánh và tổng/tỷ lệ đúng payload, không phụ thuộc DB.
 - **Actual:** route ban đầu chỉ có GET và truy vấn `hatde_snapshots`/`hatde_branch_snapshots`; mapping cũ không biết các mã Website mới.
 - **Root Cause:** API ảnh ban đầu được thiết kế cho snapshot lưu DB, không có hợp đồng POST ảnh trực tiếp.
 - **Fix:** DEC-131: POST riêng, Zod kiểm đủ/không trùng 10 mã, mapping n8n độc lập, view model sắp xếp và canvas kéo dài; GET giữ nguyên.
-- **Verification:** unit route/view model/canvas và kiểm PNG local 1080×1810 đã xác nhận đủ 10 hàng, tổng nằm dưới hàng cuối. Chưa kiểm Vercel Production.
+- **Verification:** unit route/view model/canvas và PNG local 1080×1810 xác nhận đủ 10 hàng. Ảnh n8n thật của người dùng có 10 chi nhánh, tổng 905.000 VND/17 giao dịch; POST production tiếp tục trả 200 `image/png` với 10 mã và tổng đúng sau deploy `8abf146`.
 
 **Cập nhật local 06/12:** `next start` POST với JSON đủ 10 mã trả 200 `image/png` (1080×1810), đã xem ảnh; production build và typecheck pass. Full lint còn 8 lỗi/2 cảnh báo ngoài task. GitHub push/Vercel Production chưa xác nhận.
+
+**Cập nhật production 06/12:** n8n đã gửi POST và ảnh thực tế có 10 chi nhánh, tổng 905.000 VND/17 giao dịch theo ảnh người dùng. Sau commit `8abf146`, POST production trả 200 `image/png` và ảnh kiểm tra vẫn đủ 10 hàng/tổng đúng.
 
 ## ISSUE-068 — Huy chương che số hạng 1–3 trên ảnh Hạt Dẻ
 
 - **Severity:** P2.
-- **Status:** IN_PROGRESS — đã sửa và kiểm tra local; chờ xác nhận ảnh production.
+- **Status:** CLOSED — đã xem ảnh POST production sau deploy.
 - **Module:** `lib/hatde/board-image.ts`, GET/POST `/api/hatde/board/image`.
 - **Description:** Ô xếp hạng ba chi nhánh đầu trên ảnh n8n có hình giống số 8, chồng với số 1/2/3.
 - **Expected:** Số 1, 2, 3 hiển thị rõ ở giữa vòng tròn màu vàng/bạc/đồng, giống các hạng sau.
 - **Actual:** Nét huy chương và số được vẽ ở hai vị trí trong cùng ô, gây chồng nét và lệch tâm.
 - **Root Cause:** `drawBranch` vẽ SVG huy chương rồi đẩy số hạng đầu xuống thêm 23px; vương miện còn nằm trên ô hạng 1.
 - **Fix:** DEC-132: bỏ nét huy chương/vương miện trong ô hạng, đặt số của mọi hạng tại cùng tọa độ tâm, giữ nền vàng/bạc/đồng.
-- **Verification:** regression test tái hiện trước khi sửa và 5/5 test canvas pass sau sửa; ảnh mẫu 10 hàng đã xem, hạng 1–3 rõ; typecheck, lint file sửa và build pass. Chờ production.
+- **Verification:** regression test tái hiện trước khi sửa và 5/5 test canvas pass sau sửa; ảnh mẫu 10 hàng và ảnh POST production đều cho hạng 1–3 rõ. Typecheck, lint file sửa và build pass; POST production trả 200 `image/png` với đủ 10 hàng, tổng 905.000 VND/17 giao dịch.

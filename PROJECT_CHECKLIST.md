@@ -5,7 +5,7 @@
 - [x] Hạng 1–3 dùng số đặt giữa vòng tròn vàng/bạc/đồng, không chồng huy chương.
 - [x] Test hồi quy tái hiện lỗi trước sửa; canvas 5/5 pass và đã xem PNG 10 hàng.
 - [x] Typecheck, lint file sửa, build pass; lint toàn repo còn 8 lỗi/2 cảnh báo cũ.
-- [ ] Push, chờ Vercel Ready và xem ảnh POST production mới từ n8n.
+- [x] Commit `8abf146` đã push; POST production trả 200 PNG và ảnh kiểm tra có hạng 1–3 rõ, đủ 10 hàng.
 
 ## 2026-12-05 — Cộng ba cột CRM cho telesale Vy/Hằng (DEC-129)
 
@@ -1880,4 +1880,4 @@ Kiểm chứng ban đầu: 7/7 test tích hợp HTTP giả lập đạt. Chưa x
 - [x] Canvas 1080×1810 cho 10 hàng; đã xem ảnh local đủ hàng, khung tổng, huy chương và màu tăng/giảm/không đổi.
 - [x] 19/19 test liên quan, typecheck, ESLint file sửa và production build pass; HTTP local trả 200 PNG.
 - [ ] Push GitHub: Git Credential Manager chưa có phiên xác thực cho remote này.
-- [ ] Deploy đúng Vercel Production BikeForce và smoke với payload n8n thật; CLI hiện đăng nhập scope khác.
+- [x] n8n thực tế đã trả ảnh 10 chi nhánh/tổng 905.000 VND/17 giao dịch; POST production sau deploy `8abf146` trả 200 PNG và tổng đúng.
