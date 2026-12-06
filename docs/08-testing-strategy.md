@@ -1677,6 +1677,6 @@ Unit `lib/amis/optional-debt-age-sync.test.ts` kiểm tra lỗi “Dòng tổng 
 
 ## 2026-12-06 — Hồi quy POST ảnh Hạt Dẻ (ISSUE-067)
 
-Route test kiểm tra auth GET/POST, POST đủ 10 hàng kể cả 0, tổng/tỷ lệ theo n8n, không gọi client Supabase; các lỗi JSON, mã B001, thiếu và trùng mã trả 400. View model test thứ tự doanh thu/tên tiếng Việt/giá trị 0. Canvas test PNG 1080×1810 có hàng cuối và khung tổng không bị cắt. Cần smoke HTTP trên Vercel sau deploy bằng payload n8n thật, kiểm `image/png` và xem PNG; chưa coi unit test là bằng chứng Production đã cập nhật.
+Route test kiểm tra auth GET/POST, POST đủ 9 hàng kể cả 0, tổng/tỷ lệ theo n8n, không gọi client Supabase; các lỗi JSON, mã B001, mã cũ `tong_hop_lotte`, thiếu và trùng mã trả 400. View model test thứ tự doanh thu/tên tiếng Việt/giá trị 0. Canvas test PNG 1080×1690 có hàng cuối và khung tổng không bị cắt. Cần smoke HTTP trên Vercel sau deploy bằng payload n8n thật, kiểm `image/png` và xem PNG; chưa coi unit test là bằng chứng Production đã cập nhật (DEC-133).
 
 **Kết quả local:** 19/19 test route/view model/canvas pass; typecheck và ESLint các file sửa pass; production build pass khi có quyền tải Inter. HTTP POST qua `next start` trả 200 `image/png`, ảnh 1080×1810 đã xem thấy đủ 10 hàng và khung tổng. Full lint repo còn 8 lỗi/2 cảnh báo ở file khác.

@@ -1165,4 +1165,4 @@ Lượt đồng bộ ngày lấy phiên CRM/Kế toán và cache công nợ đú
 
 ## 2026-12-06 — n8n tạo ảnh bảng thi đua Hạt Dẻ (DEC-131)
 
-n8n tổng hợp 10 chi nhánh → POST JSON kèm `x-api-key` tới `/api/hatde/board/image` → route kiểm tra đầy đủ mã/không trùng → tạo PNG 1080px rộng với chiều cao theo số hàng → trả binary cho n8n. Route không đọc hoặc ghi Supabase. GET cùng URL tiếp tục lấy snapshot lưu DB theo luồng cũ.
+n8n tổng hợp 9 chi nhánh chính thức, không có `tong_hop_lotte` → POST JSON kèm `x-api-key` tới `/api/hatde/board/image` → route kiểm tra đầy đủ mã/không trùng → tạo PNG 1080px rộng với chiều cao theo số hàng → trả binary cho n8n. Route không đọc hoặc ghi Supabase. GET cùng URL tiếp tục lấy snapshot lưu DB theo luồng cũ (DEC-133).

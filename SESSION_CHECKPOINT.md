@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-06 — ISSUE-069 — POST ảnh Hạt Dẻ 9 chi nhánh
+
+n8n hiện gửi 9 mã nhưng schema cũ đòi `tong_hop_lotte` và báo 400. Đã sửa danh mục/mapping chỉ còn 9 mã, thông báo số lượng lấy từ danh sách cấu hình (DEC-133). Không đổi JSON, GET, DB hoặc renderer. Test 9 mã đỏ trước sửa, sau sửa 19/19 pass; typecheck, lint file sửa, build pass. Local POST trả 200 PNG 1080×1690, đã xem đủ 9 hàng và tổng; mã cũ trả 400.
+
+**Next Exact Steps:** commit/push `main`, chờ Vercel Ready; gọi POST production với payload 9 mã thực từ n8n, xác nhận 200 PNG đủ 9 hàng và đóng ISSUE-069. Nếu n8n còn dùng execution cũ, chạy lại node để có payload mới.
+
 ## 2026-12-06 — ISSUE-068 — Số hạng 1–3 ảnh Hạt Dẻ
 
 Đã sửa renderer GET/POST: số 1/2/3 ở giữa vòng tròn vàng/bạc/đồng, bỏ nét huy chương/vương miện bị giống số 8. Test hồi quy fail trước sửa, sau sửa canvas 5/5 pass; PNG 10 hàng đã xem. Typecheck, lint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo khác.

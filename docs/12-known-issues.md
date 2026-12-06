@@ -2478,3 +2478,15 @@ Full unit 778/778, typecheck/lint sạch và production build 29 route thành c�
 - **Root Cause:** `drawBranch` vẽ SVG huy chương rồi đẩy số hạng đầu xuống thêm 23px; vương miện còn nằm trên ô hạng 1.
 - **Fix:** DEC-132: bỏ nét huy chương/vương miện trong ô hạng, đặt số của mọi hạng tại cùng tọa độ tâm, giữ nền vàng/bạc/đồng.
 - **Verification:** regression test tái hiện trước khi sửa và 5/5 test canvas pass sau sửa; ảnh mẫu 10 hàng và ảnh POST production đều cho hạng 1–3 rõ. Typecheck, lint file sửa và build pass; POST production trả 200 `image/png` với đủ 10 hàng, tổng 905.000 VND/17 giao dịch.
+
+## ISSUE-069 — POST ảnh Hạt Dẻ từ chối payload 9 chi nhánh
+
+- **Severity:** P1.
+- **Status:** IN_PROGRESS — đã sửa và kiểm tra local; chờ production.
+- **Module:** `lib/hatde/board-branches.ts`, `lib/validation/hatde-board-image.ts`, POST `/api/hatde/board/image`.
+- **Description:** n8n gửi 9 chi nhánh chính thức nhưng API trả HTTP 400, báo thiếu `tong_hop_lotte` và yêu cầu 10 chi nhánh.
+- **Expected:** Nhận đủ 9 mã chính thức, kể cả hàng 0 VND; từ chối mã cũ, thiếu/trùng mã và xuất PNG theo JSON n8n.
+- **Actual:** Schema vẫn có 10 mã và thông báo lỗi ghi cứng số 10.
+- **Root Cause:** Danh mục POST và thông báo validation chưa cập nhật theo cấu hình 9 chi nhánh mới.
+- **Fix:** DEC-133: bỏ `tong_hop_lotte` khỏi danh mục/mapping, lấy số hàng và thông báo từ danh sách cấu hình; giữ nguyên GET và renderer động.
+- **Verification:** test hồi quy 9 mã fail trước sửa, sau sửa 19/19 test liên quan pass; local `next start` POST 9 mã trả 200 `image/png` 1080×1690, mã cũ trả 400; đã xem PNG đủ 9 hàng và khung tổng. Typecheck, lint file sửa và build pass. Chờ production.

@@ -47,7 +47,7 @@ function request(apiKey: string | null = API_KEY) {
 const branchCodes = [
   'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', '405_pham_van_dong',
   'passio_dong_den', '333_nguyen_thi_thap', '77_oik_q11',
-  '157_duong_so_1', 'bep_trung_tam', 'tong_hop_lotte',
+  '157_duong_so_1', 'bep_trung_tam',
 ];
 
 function postBody() {
@@ -184,12 +184,12 @@ describe('POST /api/hatde/board/image', () => {
     mocks.createCanvas.mockReturnValue({ getContext: () => ({}), toBuffer: mocks.toBuffer });
   });
 
-  it('render đủ 10 chi nhánh từ JSON, kể cả doanh thu 0, không đọc hoặc ghi DB', async () => {
+  it('render đủ 9 chi nhánh từ JSON, kể cả doanh thu 0, không đọc hoặc ghi DB', async () => {
     const response = await POST(postRequest(postBody()));
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('image/png');
     expect(response.headers.get('cache-control')).toBe('private, no-store');
-    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1810);
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1690);
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.getLatest).not.toHaveBeenCalled();
     const viewModel = mocks.draw.mock.calls[0]?.[1];
@@ -198,7 +198,7 @@ describe('POST /api/hatde/board/image', () => {
       totalRevenueDisplay: '531.000 VND',
       totalTransactionsDisplay: '9',
     });
-    expect(viewModel.branches).toHaveLength(10);
+    expect(viewModel.branches).toHaveLength(9);
     expect(viewModel.branches[0]).toMatchObject({
       rank: 1,
       code: 'lotte_2310',
@@ -207,7 +207,7 @@ describe('POST /api/hatde/board/image', () => {
       vsYesterday: { display: '-95,5%', direction: 'DOWN' },
       vsLastWeek: { display: '+100%', direction: 'UP' },
     });
-    expect(viewModel.branches.filter((branch: { revenueDisplay: string }) => branch.revenueDisplay === '0 VND')).toHaveLength(9);
+    expect(viewModel.branches.filter((branch: { revenueDisplay: string }) => branch.revenueDisplay === '0 VND')).toHaveLength(8);
   });
 
   it.each([null, 'wrong-key'])('chặn POST khi x-api-key thiếu hoặc sai: %s', async (key) => {
@@ -230,13 +230,13 @@ describe('POST /api/hatde/board/image', () => {
   it('báo cụ thể mã chi nhánh thiếu và trùng', async () => {
     const body = postBody();
     body.p_branches = body.p_branches.map((branch, index) =>
-      index === 9 ? { ...branch, branch_code: 'lotte_2310' } : branch);
+      index === 8 ? { ...branch, branch_code: 'lotte_2310' } : branch);
     const response = await POST(postRequest(body));
     expect(response.status).toBe(400);
     const result = await response.json();
     expect(result.details).toEqual(expect.arrayContaining([
       expect.objectContaining({ message: 'Mã chi nhánh bị trùng: lotte_2310.' }),
-      expect.objectContaining({ message: 'Thiếu mã chi nhánh: tong_hop_lotte.' }),
+      expect.objectContaining({ message: 'Thiếu mã chi nhánh: bep_trung_tam.' }),
     ]));
     expect(mocks.draw).not.toHaveBeenCalled();
   });
@@ -247,8 +247,8 @@ describe('POST /api/hatde/board/image', () => {
     const missingResponse = await POST(postRequest(missing));
     expect(missingResponse.status).toBe(400);
     expect((await missingResponse.json()).details).toEqual(expect.arrayContaining([
-      expect.objectContaining({ message: 'Phải có đủ 10 chi nhánh.' }),
-      expect.objectContaining({ message: 'Thiếu mã chi nhánh: tong_hop_lotte.' }),
+      expect.objectContaining({ message: 'Phải có đủ 9 chi nhánh.' }),
+      expect.objectContaining({ message: 'Thiếu mã chi nhánh: bep_trung_tam.' }),
     ]));
 
     const invalid = postBody();
@@ -257,6 +257,15 @@ describe('POST /api/hatde/board/image', () => {
     const invalidResponse = await POST(postRequest(invalid));
     expect(invalidResponse.status).toBe(400);
     expect((await invalidResponse.json()).details).toEqual(expect.arrayContaining([
+      expect.objectContaining({ message: 'Mã chi nhánh không hợp lệ.' }),
+    ]));
+
+    const removedBranch = postBody();
+    removedBranch.p_branches = removedBranch.p_branches.map((branch, index) =>
+      index === 0 ? { ...branch, branch_code: 'tong_hop_lotte' } : branch);
+    const removedResponse = await POST(postRequest(removedBranch));
+    expect(removedResponse.status).toBe(400);
+    expect((await removedResponse.json()).details).toEqual(expect.arrayContaining([
       expect.objectContaining({ message: 'Mã chi nhánh không hợp lệ.' }),
     ]));
     expect(mocks.draw).not.toHaveBeenCalled();

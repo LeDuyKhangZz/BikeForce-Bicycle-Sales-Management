@@ -9,7 +9,6 @@ export const HATDE_BOARD_BRANCH_CODES = [
   '77_oik_q11',
   '157_duong_so_1',
   'bep_trung_tam',
-  'tong_hop_lotte',
 ] as const;
 
 export type HatdeBoardBranchCode = typeof HATDE_BOARD_BRANCH_CODES[number];
@@ -24,5 +23,4 @@ export const HATDE_BOARD_BRANCH_NAMES = {
   '77_oik_q11': '77 OIK Q11',
   '157_duong_so_1': '157 ĐƯỜNG SỐ 1',
   bep_trung_tam: 'BẾP TRUNG TÂM',
-  tong_hop_lotte: 'TỔNG HỢP LOTTE',
 } satisfies Record<HatdeBoardBranchCode, string>;

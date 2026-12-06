@@ -1,5 +1,12 @@
 # BikeForce Project Checklist
 
+## 2026-12-06 — ISSUE-069 — Ảnh Hạt Dẻ dùng 9 chi nhánh
+
+- [x] Bỏ `tong_hop_lotte`; danh mục POST còn đúng 9 mã, thông báo số lượng lấy từ cấu hình.
+- [x] Test hồi quy fail trước sửa; sau sửa 19/19 test liên quan, typecheck, lint file sửa và build pass.
+- [x] `next start` POST 9 mã trả 200 PNG 1080×1690, đã xem đủ 9 hàng và tổng; mã cũ trả 400.
+- [ ] Push `main`, đợi Vercel triển khai và kiểm POST production bằng payload 9 mã.
+
 ## 2026-12-06 — ISSUE-068 — Số hạng ảnh Hạt Dẻ
 
 - [x] Hạng 1–3 dùng số đặt giữa vòng tròn vàng/bạc/đồng, không chồng huy chương.

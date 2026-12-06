@@ -3131,3 +3131,12 @@ schema hoặc RLS để có thể bật lại mà không mất dữ liệu. Tổ
 - **Alternatives:** sửa hình huy chương để giữ cả biểu tượng và số bị loại vì diện tích ô hạng nhỏ trên ảnh thu trong n8n; chỉ dùng màu và số rõ ràng dễ đọc hơn.
 - **Impact:** chỉ đổi phần vẽ ô thứ hạng trên canvas dùng chung GET/POST; không đổi dữ liệu, API, kích thước ảnh, nguồn doanh thu hoặc module khác.
 - **Status:** APPROVED theo phản hồi người dùng ngày 06/12/2026.
+
+## DEC-133 — Ảnh bảng thi đua Hạt Dẻ nhận đúng 9 chi nhánh
+
+- **Date:** 2026-12-06.
+- **Decision:** Danh mục POST `/api/hatde/board/image` gồm 9 `branch_code` chính thức; bỏ `tong_hop_lotte` khỏi mapping, enum và mã bắt buộc. Số lượng yêu cầu và thông báo validation lấy từ `HATDE_BOARD_BRANCH_CODES.length`. Giữ nguyên JSON `p_*`, xác thực, ảnh, GET và nguyên tắc POST dựng trực tiếp từ n8n.
+- **Reason:** n8n hiện gửi đúng 9 chi nhánh, nhưng hợp đồng 10 mã của DEC-131 trả HTTP 400 vì thiếu `tong_hop_lotte`; mã tổng hợp này không phải chi nhánh cần xếp hạng.
+- **Alternatives:** tạo thêm dòng `tong_hop_lotte` giả trong n8n bị loại vì làm sai danh sách bảng thi đua; bỏ validation số lượng bị loại vì dễ xuất ảnh thiếu chi nhánh mà không báo lỗi.
+- **Impact:** cập nhật phần số lượng/danh mục của DEC-131; ảnh POST 9 hàng cao 1080×1690, giữ thứ tự doanh thu và cả hàng 0 VND. Không đổi database, migration, RPC, webhook snapshot hoặc các module Website khác.
+- **Status:** APPROVED theo yêu cầu trực tiếp của người dùng; chờ kiểm chứng production.

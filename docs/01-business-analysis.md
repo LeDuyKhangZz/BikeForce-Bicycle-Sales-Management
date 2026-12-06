@@ -982,4 +982,4 @@ Ngày chăm sóc hiệu lực kết hợp ngày ghé thăm MISA, phiếu chăm s
 
 ## 2026-12-06 — Ảnh bảng thi đua Hạt Dẻ từ n8n (DEC-131)
 
-n8n gửi trực tiếp một thời điểm báo cáo, tổng doanh thu, tổng giao dịch và đúng 10 chi nhánh gồm 7 nguồn CUKCUK cùng 3 nguồn Website Gustino. Ảnh dùng `branch_code` nghiệp vụ để đặt tên, giữ cả chi nhánh doanh thu 0, xếp theo doanh thu giảm dần và đánh số hạng theo thứ tự ảnh. Tổng và tỷ lệ so sánh là số n8n cung cấp; ảnh không tính lại hoặc ghi dữ liệu. Luồng GET đọc snapshot cũ vẫn được giữ để tương thích.
+n8n gửi trực tiếp một thời điểm báo cáo, tổng doanh thu, tổng giao dịch và đúng 9 chi nhánh theo danh mục `HATDE_BOARD_BRANCH_CODES` (DEC-133). Không nhận `tong_hop_lotte` trong ảnh bảng thi đua. Ảnh dùng `branch_code` nghiệp vụ để đặt tên, giữ cả chi nhánh doanh thu 0, xếp theo doanh thu giảm dần và đánh số hạng theo thứ tự ảnh. Tổng và tỷ lệ so sánh là số n8n cung cấp; ảnh không tính lại hoặc ghi dữ liệu. Luồng GET đọc snapshot cũ vẫn được giữ để tương thích.

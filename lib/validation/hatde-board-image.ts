@@ -17,7 +17,10 @@ export const hatdeBoardImageSchema = z.object({
   p_report_time: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/, 'Giờ báo cáo phải có dạng HH:mm.'),
   p_total_revenue: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
   p_total_transactions: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
-  p_branches: z.array(branchSchema).length(HATDE_BOARD_BRANCH_CODES.length, 'Phải có đủ 10 chi nhánh.'),
+  p_branches: z.array(branchSchema).length(
+    HATDE_BOARD_BRANCH_CODES.length,
+    `Phải có đủ ${HATDE_BOARD_BRANCH_CODES.length} chi nhánh.`,
+  ),
 }).superRefine((input, context) => {
   const seen = new Set<string>();
   for (const [index, branch] of input.p_branches.entries()) {
