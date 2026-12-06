@@ -952,3 +952,7 @@ Route `GET /api/hatde/board/image` không dùng cookie Admin. Middleware chỉ m
 ## 16/11/2026 — Quyền chăm sóc SaleWork
 
 RPC ghi mới chỉ cấp EXECUTE cho service_role; anon/authenticated, kể cả Admin, không gọi được. Service role vẫn không SELECT/DML care_logs trực tiếp. Helper đọc security-definer kiểm tra Admin hoặc Sales active có log của mình/khách canonical được giao; Sales khác và inactive không nhận ngày chăm. View security-invoker giữ RLS snapshot gốc. Không nới policy bảng và không cấp Sales quyền đọc toàn bộ identity links. RLS local bằng JWT thật đã kiểm các ranh giới này.
+
+## 2026-12-06 — Xác thực POST ảnh Hạt Dẻ (DEC-131)
+
+POST dùng cùng `HATDE_BOARD_IMAGE_API_KEY` qua header `x-api-key` và so sánh timing-safe như GET. Thiếu cấu hình trả 503; key thiếu/sai trả 401 trước khi parse JSON. POST không tạo Supabase client, không truy vấn/ghi bảng và không thay đổi middleware, RLS hoặc quyền database. Không đưa key vào URL hoặc client bundle.

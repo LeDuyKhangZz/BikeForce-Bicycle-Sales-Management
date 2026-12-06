@@ -979,3 +979,7 @@ Võ Thanh Nhâm dùng tài khoản SaleWork `Abraham Nhâm Miền Trung`. Tài k
 ## 16/11/2026 — Nguồn ngày chăm sóc SaleWork (DEC-124)
 
 Ngày chăm sóc hiệu lực kết hợp ngày ghé thăm MISA, phiếu chăm sóc đã được duyệt và thời điểm tin nhắn gửi từ tài khoản sale trong hội thoại Zalo riêng đã liên kết đúng khách. Tin khách gửi đến không tự chứng minh sale đã chăm. Giữ ngưỡng cảnh báo 30 ngày hiện hữu. Không suy đoán định danh, không coi tài khoản dùng chung là bằng chứng về người gõ tin cụ thể. Mục tiêu đối soát 95% còn chờ đo thực tế.
+
+## 2026-12-06 — Ảnh bảng thi đua Hạt Dẻ từ n8n (DEC-131)
+
+n8n gửi trực tiếp một thời điểm báo cáo, tổng doanh thu, tổng giao dịch và đúng 10 chi nhánh gồm 7 nguồn CUKCUK cùng 3 nguồn Website Gustino. Ảnh dùng `branch_code` nghiệp vụ để đặt tên, giữ cả chi nhánh doanh thu 0, xếp theo doanh thu giảm dần và đánh số hạng theo thứ tự ảnh. Tổng và tỷ lệ so sánh là số n8n cung cấp; ảnh không tính lại hoặc ghi dữ liệu. Luồng GET đọc snapshot cũ vẫn được giữ để tương thích.

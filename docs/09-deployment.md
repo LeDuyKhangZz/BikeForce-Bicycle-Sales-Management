@@ -1327,3 +1327,9 @@ Sau migration bảng tài chính, áp tiếp `20261026100000_pancake_image_finan
 ## 16/11/2026 — Cập nhật: cho phép push web trước migration khi cờ chăm sóc tắt
 
 Bản web có compatibility gate mặc định false. Khi SALEWORK_CARE_SYNC_ENABLED chưa true, mọi query khách vẫn dùng misa_report119_customers, last_visit_date và cơ chế phiếu đã duyệt cũ. Vì vậy có thể push code theo yêu cầu hiện tại mà không áp migration production. Chỉ bật biến trên môi trường web và worker sau khi migration mới đã có và đối soát phù hợp. Không bật biến chỉ để làm build xanh.
+
+## 2026-12-06 — Deploy POST ảnh bảng thi đua Hạt Dẻ (DEC-131)
+
+Không có migration hoặc biến môi trường mới. Giữ `HATDE_BOARD_IMAGE_API_KEY` trên Vercel Production, deploy commit web rồi cho n8n POST JSON trực tiếp tới URL cũ; header `x-api-key`, `Content-Type: application/json`, response binary `image/png`. GET tiếp tục phục vụ caller cũ. Sau deploy, gửi payload đủ 10 mã và kiểm ảnh 1080×1810 cùng tổng/tỷ lệ; không dùng webhook snapshot DB cũ để tạo ảnh mới. Nếu chưa push GitHub được vì credential, Vercel chưa thể nhận bản sửa từ nhánh main.
+
+**Trạng thái truy cập 06/12:** Vercel CLI local đăng nhập `nguyenphust9` trong scope `phu2`, nhưng scope này không tìm thấy deployment tại domain Production BikeForce đã ghi trong tài liệu; project `bikeforce-bicycle` trong scope đó có domain khác. Không deploy nhầm project. Cần đăng nhập scope sở hữu Production hoặc cho deployment GitHub nhận commit sau khi GitHub credential hoạt động, rồi smoke endpoint bằng payload thật.

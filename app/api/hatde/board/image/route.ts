@@ -3,9 +3,11 @@ import path from 'node:path';
 import { NextResponse } from 'next/server';
 
 import { drawHatdeBoardImage, getHatdeBoardImageHeight, HATDE_BOARD_IMAGE_WIDTH } from '@/lib/hatde/board-image';
-import { buildHatdeSnapshotViewModel } from '@/lib/hatde/view-model';
+import { buildHatdeBoardViewModel } from '@/lib/hatde/board-view-model';
+import { buildHatdeSnapshotViewModel, type HatdeBoardViewModel } from '@/lib/hatde/view-model';
 import { hasValidWebhookToken } from '@/lib/security/webhook-token';
 import { createReportAutomationClient } from '@/lib/supabase/admin';
+import { hatdeBoardImageSchema } from '@/lib/validation/hatde-board-image';
 import { getLatestHatdeSnapshot } from '@/services/hatde';
 
 export const runtime = 'nodejs';
@@ -29,7 +31,7 @@ function ensureFontsRegistered() {
   fontsRegistered = true;
 }
 
-export async function GET(request: Request) {
+function authenticate(request: Request): NextResponse | null {
   const expectedApiKey = process.env.HATDE_BOARD_IMAGE_API_KEY;
   if (expectedApiKey === undefined || expectedApiKey.trim() === '') {
     return NextResponse.json({ error: 'Dịch vụ xuất ảnh Hạt Dẻ chưa được cấu hình.' }, { status: 503 });
@@ -38,15 +40,12 @@ export async function GET(request: Request) {
   if (!hasValidWebhookToken(request.headers.get('x-api-key'), expectedApiKey)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  return null;
+}
 
-  const report = await getLatestHatdeSnapshot(createReportAutomationClient());
-  if (report === null) {
-    return NextResponse.json({ error: 'Chưa có dữ liệu Hạt Dẻ để xuất ảnh.' }, { status: 404 });
-  }
-
+async function renderImage(viewModel: HatdeBoardViewModel): Promise<NextResponse> {
   ensureFontsRegistered();
   const background = await loadImage(path.join(process.cwd(), 'public/images/nenhatde.png'));
-  const viewModel = buildHatdeSnapshotViewModel(report);
   const canvas = createCanvas(HATDE_BOARD_IMAGE_WIDTH, getHatdeBoardImageHeight(viewModel.branches.length));
   const context = canvas.getContext('2d');
   drawHatdeBoardImage(context, viewModel, background);
@@ -59,4 +58,37 @@ export async function GET(request: Request) {
       'Cache-Control': 'private, no-store',
     },
   });
+}
+
+export async function GET(request: Request) {
+  const authError = authenticate(request);
+  if (authError !== null) return authError;
+  const report = await getLatestHatdeSnapshot(createReportAutomationClient());
+  if (report === null) {
+    return NextResponse.json({ error: 'Chưa có dữ liệu Hạt Dẻ để xuất ảnh.' }, { status: 404 });
+  }
+  return renderImage(buildHatdeSnapshotViewModel(report));
+}
+
+export async function POST(request: Request) {
+  const authError = authenticate(request);
+  if (authError !== null) return authError;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Body phải là JSON hợp lệ.' }, { status: 400 });
+  }
+
+  const parsed = hatdeBoardImageSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({
+      error: 'Dữ liệu bảng thi đua không hợp lệ.',
+      fieldErrors: parsed.error.flatten().fieldErrors,
+      details: parsed.error.issues.map((issue) => ({ path: issue.path.join('.'), message: issue.message })),
+    }, { status: 400 });
+  }
+
+  return renderImage(buildHatdeBoardViewModel(parsed.data));
 }

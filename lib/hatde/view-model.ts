@@ -29,7 +29,12 @@ export type HatdeSnapshotViewModel = {
   branches: HatdeBranchViewModel[];
 };
 
-function comparison(value: number): HatdeComparisonViewModel {
+export type HatdeBoardViewModel = Pick<
+  HatdeSnapshotViewModel,
+  'reportDateDisplay' | 'reportTime' | 'totalRevenueDisplay' | 'totalTransactionsDisplay' | 'branches'
+>;
+
+export function createHatdeComparison(value: number): HatdeComparisonViewModel {
   return {
     value,
     display: formatHatdeComparison(value),
@@ -56,8 +61,8 @@ export function buildHatdeSnapshotViewModel(report: HatdeSnapshot): HatdeSnapsho
         name: getHatdeBranchName(branch.branch_code),
         revenueDisplay: formatHatdeRevenue(branch.revenue),
         transactionsDisplay: formatHatdeTransactions(branch.transactions),
-        vsYesterday: comparison(branch.vs_yesterday),
-        vsLastWeek: comparison(branch.vs_last_week),
+        vsYesterday: createHatdeComparison(branch.vs_yesterday),
+        vsLastWeek: createHatdeComparison(branch.vs_last_week),
       };
     }),
   };

@@ -3113,3 +3113,12 @@ schema hoặc RLS để có thể bật lại mà không mất dữ liệu. Tổ
 - **Alternatives:** để tuổi nợ chặn mọi dữ liệu AMIS bị loại vì làm mất số báo cáo chính; điền số tháng 11 vào ảnh tháng 12 bị loại vì sai kỳ; bỏ kiểm tra cấu trúc tuổi nợ bị loại vì có thể ghi số sai.
 - **Impact:** chỉ đổi thứ tự/cách xử lý lỗi của worker local; không đổi schema, RLS, công thức KPI hoặc API ảnh. Lỗi phụ vẫn được ghi log để xử lý riêng (ISSUE-066).
 - **Status:** APPROVED — yêu cầu khôi phục chỉ số ảnh ngày 05/12; chờ xác nhận số liệu tháng 12 sau lượt đồng bộ thực tế.
+
+## DEC-131 — Ảnh bảng thi đua Hạt Dẻ nhận trực tiếp 10 chi nhánh từ n8n
+
+- **Date:** 2026-12-06.
+- **Decision:** Bổ sung POST `/api/hatde/board/image` dùng `x-api-key` hiện hữu, validate payload `p_*` đúng 10 `branch_code` nghiệp vụ và render PNG trực tiếp. Sắp xếp doanh thu giảm dần, giữ tổng doanh thu/tổng giao dịch/ngày giờ/tỷ lệ do n8n cung cấp; không đọc hoặc ghi DB. Mapping ảnh tách khỏi danh mục snapshot/RPC cũ. GET giữ để tương thích.
+- **Reason:** n8n mới tổng hợp 7 chi nhánh CUKCUK và 3 Website Gustino, trong khi snapshot lưu DB/ảnh GET cũ chỉ có danh mục tối đa tám mã và thường hiển thị sáu hàng. Mã B001/B002 của CUKCUK không phải tên chi nhánh cần in.
+- **Alternatives:** mở rộng bảng/RPC bị loại vì yêu cầu ảnh không cần lưu dữ liệu; tiếp tục GET snapshot cũ bị loại vì không bảo đảm đủ 10 chi nhánh mới; tính lại tổng/tỷ lệ bị loại vì n8n đã là nguồn số liệu của ảnh.
+- **Impact:** thêm schema/view model riêng cho POST và chiều cao canvas 1810px với 10 hàng; không đổi schema, migration, webhook ghi snapshot, RLS hoặc module Website khác. Điều chỉnh badge trung tính và huy chương top 3 trên canvas dùng chung với GET.
+- **Status:** APPROVED theo yêu cầu người dùng; chờ deploy và kiểm ảnh Production.

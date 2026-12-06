@@ -985,3 +985,7 @@ RPC rà soát qualify cột sort theo migration `20261106150000_fix_customer_ide
 ## 2026-12-05 — Phụ thuộc đồng bộ AMIS tháng (DEC-130)
 
 `scripts/amis-sync/amis-harvest.ts` lấy dữ liệu công nợ nhân viên vào cache `receivable-employee-summary.json`. `syncDebtAgeDashboard` dùng báo cáo tuổi nợ riêng; lỗi bước này trả cảnh báo, không làm mất cache hoặc chặn làm mới phiên AMIS. `scripts/reports-sync.ts` gọi `push_amis.py` để cập nhật `amis_employee_metrics` trước khi gọi Dashboard Report 26. Ảnh `/api/reports/[id]/share-image` chỉ hiện khối MISA khi đọc được dòng `amis_employee_metrics` khớp `profiles.amis_employee_name` và `period_month`; không dùng snapshot kỳ cũ để lấp chỗ trống.
+
+## `POST /api/hatde/board/image` — payload ảnh n8n (DEC-131)
+
+Auth: `x-api-key: <HATDE_BOARD_IMAGE_API_KEY>`. Body JSON gồm `p_report_date` (YYYY-MM-DD), `p_report_time` (HH:mm), `p_total_revenue`, `p_total_transactions`, `p_branches` đúng 10 mã trong `lib/hatde/board-branches.ts`; mỗi dòng có `branch_code`, `revenue`, `transactions`, `vs_yesterday`, `vs_last_week`. Thiếu/trùng/mã lạ/giá trị sai trả HTTP 400 JSON `error`, `fieldErrors`, `details` theo path; key sai trả 401, thiếu key server trả 503. Thành công trả HTTP 200 `image/png`, `Cache-Control: private, no-store`; ảnh sắp xếp doanh thu giảm dần, giữ tổng/tỷ lệ n8n, không gọi DB. GET cùng path tiếp tục đọc snapshot mới nhất như trước.

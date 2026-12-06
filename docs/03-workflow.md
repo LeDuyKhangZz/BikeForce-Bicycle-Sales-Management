@@ -1162,3 +1162,7 @@ Trong lượt 09:00/17:00, worker Việt Nam gọi thêm `analytics/sale` với 
 ## 2026-12-05 — AMIS tháng và báo cáo Dashboard phụ (DEC-130)
 
 Lượt đồng bộ ngày lấy phiên CRM/Kế toán và cache công nợ đúng tháng, sau đó đẩy chỉ số nhân viên vào `amis_employee_metrics`. Báo cáo tuổi nợ và Dashboard Report 26 là các nguồn Dashboard độc lập: lỗi DOM/API của chúng phải ghi cảnh báo riêng, không chặn `push_amis.py` hoặc làm ảnh Sales mất khối “Tình trạng thực hiện”. Không lấy số tháng trước thay cho tháng hiện tại.
+
+## 2026-12-06 — n8n tạo ảnh bảng thi đua Hạt Dẻ (DEC-131)
+
+n8n tổng hợp 10 chi nhánh → POST JSON kèm `x-api-key` tới `/api/hatde/board/image` → route kiểm tra đầy đủ mã/không trùng → tạo PNG 1080px rộng với chiều cao theo số hàng → trả binary cho n8n. Route không đọc hoặc ghi Supabase. GET cùng URL tiếp tục lấy snapshot lưu DB theo luồng cũ.

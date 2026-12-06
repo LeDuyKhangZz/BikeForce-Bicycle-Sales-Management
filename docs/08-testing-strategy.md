@@ -1674,3 +1674,9 @@ Bổ sung hai unit test chứng minh count/list không chạm view/cột mới k
 Unit `lib/amis/optional-debt-age-sync.test.ts` kiểm tra lỗi “Dòng tổng công nợ không đủ cột (0)” trở thành kết quả lỗi riêng, không ném xuyên qua luồng AMIS; kiểm tra nhánh thành công. Đối chiếu log Scheduled Task sau sửa phải thấy `push_amis.py` chạy cho kỳ `2026-12`, có dòng nhân viên Tô Kim Sang, rồi xuất lại ảnh 05/12 để thấy khối “Tình trạng thực hiện”. Không coi test unit hoặc build là bằng chứng số liệu production đã cập nhật.
 
 **Kiểm chứng vận hành sau sửa:** Scheduled Task 20:51:28–20:53:14 ngày 05/12/2026 chạy `push_amis.py` cho kỳ 12/2026, danh sách đã đẩy có Tô Kim Sang, lỗi tuổi nợ chuyển thành cảnh báo và wrapper exit 0. Chưa kiểm tra lại PNG sau lượt này.
+
+## 2026-12-06 — Hồi quy POST ảnh Hạt Dẻ (ISSUE-067)
+
+Route test kiểm tra auth GET/POST, POST đủ 10 hàng kể cả 0, tổng/tỷ lệ theo n8n, không gọi client Supabase; các lỗi JSON, mã B001, thiếu và trùng mã trả 400. View model test thứ tự doanh thu/tên tiếng Việt/giá trị 0. Canvas test PNG 1080×1810 có hàng cuối và khung tổng không bị cắt. Cần smoke HTTP trên Vercel sau deploy bằng payload n8n thật, kiểm `image/png` và xem PNG; chưa coi unit test là bằng chứng Production đã cập nhật.
+
+**Kết quả local:** 19/19 test route/view model/canvas pass; typecheck và ESLint các file sửa pass; production build pass khi có quyền tải Inter. HTTP POST qua `next start` trả 200 `image/png`, ảnh 1080×1810 đã xem thấy đủ 10 hàng và khung tổng. Full lint repo còn 8 lỗi/2 cảnh báo ở file khác.

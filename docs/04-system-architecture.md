@@ -758,3 +758,7 @@ Power Automate Desktop chỉ đọc và làm sạch số dư Shopee thành số 
 ## 16/11/2026 — Worker chăm sóc SaleWork
 
 CLI điều phối login/headless Chrome; `services/salework-care-source.ts` đọc endpoint được giới hạn và phân trang; `lib/salework/care-events.ts` chuẩn hóa/rút bằng chứng; `services/salework-care-sync.ts` nhận Supabase client để gọi RPC. UI và count/filter đọc cùng view chịu RLS. Worker không truyền token hay nội dung chat sang client và không dùng client service role đọc bảng nghiệp vụ.
+
+## 2026-12-06 — Ảnh Hạt Dẻ trực tiếp từ n8n (DEC-131)
+
+POST `/api/hatde/board/image` là route Node.js chỉ xác thực key, validate Zod và đưa payload qua `lib/hatde/board-view-model.ts` vào canvas hiện hữu. Mapping ảnh ở `lib/hatde/board-branches.ts` tách khỏi danh mục snapshot trong database, nên không mở rộng RPC/schema cũ. GET giữ nguyên đường đọc snapshot hiện hữu; POST không gọi Supabase.

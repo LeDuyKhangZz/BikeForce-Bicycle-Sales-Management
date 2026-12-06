@@ -1,6 +1,6 @@
 import { Path2D, type Image, type SKRSContext2D } from '@napi-rs/canvas';
 
-import type { HatdeBranchViewModel, HatdeSnapshotViewModel } from '@/lib/hatde/view-model';
+import type { HatdeBoardViewModel, HatdeBranchViewModel } from '@/lib/hatde/view-model';
 
 export const HATDE_BOARD_IMAGE_WIDTH = 1080;
 export const HATDE_BOARD_IMAGE_HEIGHT = 1450;
@@ -20,6 +20,9 @@ type Palette = {
   deepInk: string;
   gold: string;
   paleGreen: string;
+  neutral: string;
+  neutralBorder: string;
+  softNeutral: string;
   red: string;
   softRed: string;
   softGreen: string;
@@ -33,6 +36,9 @@ const COLORS: Palette = {
   deepInk: '#083f48',
   gold: '#d99b00',
   paleGreen: '#d8f4ca',
+  neutral: '#475569',
+  neutralBorder: '#cbd5e1',
+  softNeutral: '#f1f5f9',
   red: '#b91c1c',
   softRed: '#fee2e2',
   softGreen: '#dcfce7',
@@ -83,7 +89,7 @@ function drawSvgIcon(ctx: SKRSContext2D, pathData: string, x: number, y: number,
 
 function drawTrendArrow(ctx: SKRSContext2D, x: number, y: number, direction: 'UP' | 'DOWN' | 'UNCHANGED') {
   const path = direction === 'UP' ? SVG_PATHS.arrowUp : direction === 'DOWN' ? SVG_PATHS.arrowDown : SVG_PATHS.minus;
-  const color = direction === 'UP' ? COLORS.darkGreen : direction === 'DOWN' ? COLORS.red : COLORS.deepInk;
+  const color = direction === 'UP' ? COLORS.darkGreen : direction === 'DOWN' ? COLORS.red : COLORS.neutral;
   drawSvgIcon(ctx, path, x, y, 28, color);
 }
 
@@ -91,14 +97,14 @@ function drawComparison(ctx: SKRSContext2D, x: number, y: number, width: number,
   const comparison = branch[key];
   const isUp = comparison.direction === 'UP';
   const isDown = comparison.direction === 'DOWN';
-  ctx.fillStyle = isUp ? COLORS.softGreen : isDown ? COLORS.softRed : COLORS.paleGreen;
-  ctx.strokeStyle = isUp ? '#4ade80' : isDown ? '#fca5a5' : COLORS.border;
+  ctx.fillStyle = isUp ? COLORS.softGreen : isDown ? COLORS.softRed : COLORS.softNeutral;
+  ctx.strokeStyle = isUp ? '#4ade80' : isDown ? '#fca5a5' : COLORS.neutralBorder;
   ctx.lineWidth = 1.5;
   roundedRect(ctx, x, y, width, 62, 18);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = isUp ? COLORS.darkGreen : isDown ? COLORS.red : COLORS.deepInk;
+  ctx.fillStyle = isUp ? COLORS.darkGreen : isDown ? COLORS.red : COLORS.neutral;
   drawTrendArrow(ctx, x + 17, y + 17, comparison.direction);
   ctx.font = '700 23px HatdeFont';
   ctx.textAlign = 'center';
@@ -144,11 +150,14 @@ function drawBranch(ctx: SKRSContext2D, branch: HatdeBranchViewModel, index: num
   ctx.arc(88, y + height / 2, 38, 0, Math.PI * 2);
   ctx.fill();
   if (branch.rank === 1) drawSvgIcon(ctx, SVG_PATHS.crown, 69, y - 3, 38, COLORS.gold, true);
+  if (branch.rank <= 3) {
+    drawSvgIcon(ctx, SVG_PATHS.medal, 73, y + 18, 30, COLORS.white);
+  }
   ctx.fillStyle = branch.rank === 2 || branch.rank >= 4 ? COLORS.darkGreen : COLORS.white;
-  ctx.font = '700 38px HatdeFont';
+  ctx.font = branch.rank <= 3 ? '700 29px HatdeFont' : '700 38px HatdeFont';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(branch.rank), 88, y + height / 2 + 2);
+  ctx.fillText(String(branch.rank), 88, y + height / 2 + (branch.rank <= 3 ? 23 : 2));
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
@@ -172,7 +181,7 @@ function drawBranch(ctx: SKRSContext2D, branch: HatdeBranchViewModel, index: num
   drawComparison(ctx, 872, y + 23, 158, branch, 'vsLastWeek');
 }
 
-function drawTotals(ctx: SKRSContext2D, report: HatdeSnapshotViewModel, y: number = TOTALS_BASE_Y) {
+function drawTotals(ctx: SKRSContext2D, report: HatdeBoardViewModel, y: number = TOTALS_BASE_Y) {
   const x = 26;
   const width = 1028;
   const height = 98;
@@ -212,7 +221,7 @@ function drawTotals(ctx: SKRSContext2D, report: HatdeSnapshotViewModel, y: numbe
   ctx.fillText(`${report.totalTransactionsDisplay} giao dịch`, x + 690, y + 68);
 }
 
-export function drawHatdeBoardImage(ctx: SKRSContext2D, report: HatdeSnapshotViewModel, background: Image) {
+export function drawHatdeBoardImage(ctx: SKRSContext2D, report: HatdeBoardViewModel, background: Image) {
   const extra = Math.max(0, report.branches.length - BASE_ROWS) * ROW_STEP;
   if (extra > 0) {
     const scaleY = background.height / HATDE_BOARD_IMAGE_HEIGHT;
@@ -264,8 +273,9 @@ export function drawHatdeBoardImage(ctx: SKRSContext2D, report: HatdeSnapshotVie
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText('Cập nhật', 805, 49);
-  ctx.font = '700 18px HatdeFont';
-  ctx.fillText(`${report.reportTime} · ${report.reportDateDisplay}`, 805, 75);
+  const timestamp = `${report.reportTime} · ${report.reportDateDisplay}`;
+  ctx.font = `700 ${fitText(ctx, timestamp, 235, 18, 14, 'HatdeFont')}px HatdeFont`;
+  ctx.fillText(timestamp, 805, 75);
 
   drawTableHeader(ctx);
   report.branches.forEach((branch, index) => drawBranch(ctx, branch, index));

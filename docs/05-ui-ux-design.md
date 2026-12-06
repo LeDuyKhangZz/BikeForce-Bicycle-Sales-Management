@@ -1589,3 +1589,7 @@ Theo y?u c?u ng??i d?ng, `/admin/ecommerce` b? bi?u ?? ?T? tr?ng doanh thu theo 
 ## 16/11/2026 — Ngày chăm sóc hiệu lực
 
 Nhãn khách hàng đổi thành “Chăm sóc gần nhất”; nội dung lấy ngày chăm sóc hiệu lực, vẫn giữ ngày ghé thăm MISA trong dữ liệu riêng. Số đếm cảnh báo, bộ lọc và popup dùng cùng `last_care_date`, tránh khách vừa nhắn qua Zalo vẫn xuất hiện ở danh sách chưa chăm. E2E đã kiểm tra 375px/1440px/Zalo: popup đúng một khách cần chăm, không cuộn ngang và nút mở cao ít nhất 44px.
+
+## 2026-12-06 — PNG bảng thi đua Hạt Dẻ 10 chi nhánh (DEC-131)
+
+Giữ nền `nenhatde.png`, palette xanh và bố cục bảng hiện hữu. Canvas 1080×1450 cho tối đa 7 hàng, thêm 120px cho mỗi hàng tiếp theo; 10 chi nhánh cho ảnh 1080×1810, khung tổng vẫn dưới hàng cuối. Ba hạng đầu có huy chương vàng/bạc/đồng; tỷ lệ dương xanh, âm đỏ, bằng 0 xám trung tính. Ngày/giờ nằm gọn trong ô cập nhật; tên chi nhánh dài co cỡ chữ trước khi chạm cột giao dịch.

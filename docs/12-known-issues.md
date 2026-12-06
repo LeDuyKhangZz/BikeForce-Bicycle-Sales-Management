@@ -2450,3 +2450,17 @@ Full unit 778/778, typecheck/lint sạch và production build 29 route thành c�
 - **Root Cause:** bước tuổi nợ phụ được `await` trực tiếp trong harvester; Dashboard Report 26 cũng đứng trước `push_amis.py` trong chuỗi chính.
 - **Fix:** cô lập lỗi tuổi nợ thành cảnh báo, cho harvester tiếp tục; chuyển `push_amis.py` lên trước Dashboard Report 26 và để Dashboard lỗi riêng.
 - **Verification:** unit hồi quy bước tuổi nợ 2/2, typecheck, ESLint file sửa và build pass. Lượt Scheduled Task 20:51–20:53 ngày 05/12 đẩy AMIS kỳ 12/2026 thành công, có Tô Kim Sang trong danh sách, Dashboard Report 26 cũng thành công và tác vụ exit 0. Lỗi tuổi nợ còn cảnh báo nhưng không chặn. Chưa xem ảnh production mới.
+
+## ISSUE-067 — API ảnh Hạt Dẻ chỉ đọc snapshot chi nhánh cũ
+
+- **Severity:** P1.
+- **Status:** IN_PROGRESS — code và test local đã sửa, chờ deploy/kiểm ảnh Production.
+- **Module:** `app/api/hatde/board/image`, `lib/hatde`.
+- **Description:** n8n đã tổng hợp 10 chi nhánh CUKCUK/Website Gustino nhưng ảnh GET hiện lấy snapshot cũ, thường chỉ có sáu chi nhánh.
+- **Expected:** n8n gửi JSON trực tiếp, ảnh có đủ 10 chi nhánh và tổng/tỷ lệ đúng payload, không phụ thuộc DB.
+- **Actual:** route ban đầu chỉ có GET và truy vấn `hatde_snapshots`/`hatde_branch_snapshots`; mapping cũ không biết các mã Website mới.
+- **Root Cause:** API ảnh ban đầu được thiết kế cho snapshot lưu DB, không có hợp đồng POST ảnh trực tiếp.
+- **Fix:** DEC-131: POST riêng, Zod kiểm đủ/không trùng 10 mã, mapping n8n độc lập, view model sắp xếp và canvas kéo dài; GET giữ nguyên.
+- **Verification:** unit route/view model/canvas và kiểm PNG local 1080×1810 đã xác nhận đủ 10 hàng, tổng nằm dưới hàng cuối. Chưa kiểm Vercel Production.
+
+**Cập nhật local 06/12:** `next start` POST với JSON đủ 10 mã trả 200 `image/png` (1080×1810), đã xem ảnh; production build và typecheck pass. Full lint còn 8 lỗi/2 cảnh báo ngoài task. GitHub push/Vercel Production chưa xác nhận.

@@ -16,14 +16,14 @@ vi.mock('@napi-rs/canvas', () => ({
 }));
 vi.mock('@/lib/hatde/board-image', () => ({
   drawHatdeBoardImage: mocks.draw,
-  getHatdeBoardImageHeight: (count: number) => 1320 + Math.max(0, count - 6) * 130,
-  HATDE_BOARD_IMAGE_HEIGHT: 1320,
+  getHatdeBoardImageHeight: (count: number) => 1450 + Math.max(0, count - 7) * 120,
+  HATDE_BOARD_IMAGE_HEIGHT: 1450,
   HATDE_BOARD_IMAGE_WIDTH: 1080,
 }));
 vi.mock('@/lib/supabase/admin', () => ({ createReportAutomationClient: mocks.createClient }));
 vi.mock('@/services/hatde', () => ({ getLatestHatdeSnapshot: mocks.getLatest }));
 
-import { GET } from './route';
+import { GET, POST } from './route';
 
 const API_KEY = 'hatde-image-test-key';
 const report = {
@@ -42,6 +42,36 @@ function request(apiKey: string | null = API_KEY) {
   const headers = new Headers();
   if (apiKey !== null) headers.set('x-api-key', apiKey);
   return new Request('http://localhost/api/hatde/board/image', { headers });
+}
+
+const branchCodes = [
+  'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', '405_pham_van_dong',
+  'passio_dong_den', '333_nguyen_thi_thap', '77_oik_q11',
+  '157_duong_so_1', 'bep_trung_tam', 'tong_hop_lotte',
+];
+
+function postBody() {
+  return {
+    p_report_date: '2026-12-06',
+    p_report_time: '11:07',
+    p_total_revenue: 531_000,
+    p_total_transactions: 9,
+    p_branches: branchCodes.map((branch_code, index) => ({
+      branch_code,
+      revenue: index === 0 ? 52_000 : 0,
+      transactions: index === 0 ? 2 : 0,
+      vs_yesterday: index === 0 ? -95.5 : 0,
+      vs_last_week: index === 0 ? 100 : 0,
+    })),
+  };
+}
+
+function postRequest(body: unknown, apiKey: string | null = API_KEY) {
+  const headers = new Headers({ 'content-type': 'application/json' });
+  if (apiKey !== null) headers.set('x-api-key', apiKey);
+  return new Request('http://localhost/api/hatde/board/image', {
+    method: 'POST', headers, body: JSON.stringify(body),
+  });
 }
 
 describe('GET /api/hatde/board/image', () => {
@@ -81,7 +111,7 @@ describe('GET /api/hatde/board/image', () => {
     expect(response.headers.get('content-type')).toBe('image/png');
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     expect(response.headers.get('content-disposition')).toContain('bang-thi-dua-hat-de.png');
-    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1320);
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1450);
     expect(mocks.draw).toHaveBeenCalledOnce();
     expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([137, 80, 78, 71]));
   });
@@ -142,5 +172,93 @@ describe('GET /api/hatde/board/image', () => {
     expect(response.status).toBe(200);
     expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1450);
     expect(mocks.draw).toHaveBeenCalledOnce();
+  });
+});
+
+describe('POST /api/hatde/board/image', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubEnv('HATDE_BOARD_IMAGE_API_KEY', API_KEY);
+    mocks.loadImage.mockResolvedValue({});
+    mocks.toBuffer.mockReturnValue(Buffer.from([137, 80, 78, 71]));
+    mocks.createCanvas.mockReturnValue({ getContext: () => ({}), toBuffer: mocks.toBuffer });
+  });
+
+  it('render đủ 10 chi nhánh từ JSON, kể cả doanh thu 0, không đọc hoặc ghi DB', async () => {
+    const response = await POST(postRequest(postBody()));
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('image/png');
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1810);
+    expect(mocks.createClient).not.toHaveBeenCalled();
+    expect(mocks.getLatest).not.toHaveBeenCalled();
+    const viewModel = mocks.draw.mock.calls[0]?.[1];
+    expect(viewModel).toMatchObject({
+      reportTime: '11:07',
+      totalRevenueDisplay: '531.000 VND',
+      totalTransactionsDisplay: '9',
+    });
+    expect(viewModel.branches).toHaveLength(10);
+    expect(viewModel.branches[0]).toMatchObject({
+      rank: 1,
+      code: 'lotte_2310',
+      name: 'LOTTE 23/10',
+      revenueDisplay: '52.000 VND',
+      vsYesterday: { display: '-95,5%', direction: 'DOWN' },
+      vsLastWeek: { display: '+100%', direction: 'UP' },
+    });
+    expect(viewModel.branches.filter((branch: { revenueDisplay: string }) => branch.revenueDisplay === '0 VND')).toHaveLength(9);
+  });
+
+  it.each([null, 'wrong-key'])('chặn POST khi x-api-key thiếu hoặc sai: %s', async (key) => {
+    const response = await POST(postRequest(postBody(), key));
+    expect(response.status).toBe(401);
+    expect(mocks.draw).not.toHaveBeenCalled();
+    expect(mocks.createClient).not.toHaveBeenCalled();
+  });
+
+  it('báo lỗi JSON không hợp lệ', async () => {
+    const response = await POST(new Request('http://localhost/api/hatde/board/image', {
+      method: 'POST',
+      headers: { 'x-api-key': API_KEY, 'content-type': 'application/json' },
+      body: '{',
+    }));
+    expect(response.status).toBe(400);
+    expect((await response.json()).error).toContain('JSON');
+  });
+
+  it('báo cụ thể mã chi nhánh thiếu và trùng', async () => {
+    const body = postBody();
+    body.p_branches = body.p_branches.map((branch, index) =>
+      index === 9 ? { ...branch, branch_code: 'lotte_2310' } : branch);
+    const response = await POST(postRequest(body));
+    expect(response.status).toBe(400);
+    const result = await response.json();
+    expect(result.details).toEqual(expect.arrayContaining([
+      expect.objectContaining({ message: 'Mã chi nhánh bị trùng: lotte_2310.' }),
+      expect.objectContaining({ message: 'Thiếu mã chi nhánh: tong_hop_lotte.' }),
+    ]));
+    expect(mocks.draw).not.toHaveBeenCalled();
+  });
+
+  it('từ chối danh sách thiếu một chi nhánh và mã CUKCUK B001', async () => {
+    const missing = postBody();
+    missing.p_branches.pop();
+    const missingResponse = await POST(postRequest(missing));
+    expect(missingResponse.status).toBe(400);
+    expect((await missingResponse.json()).details).toEqual(expect.arrayContaining([
+      expect.objectContaining({ message: 'Phải có đủ 10 chi nhánh.' }),
+      expect.objectContaining({ message: 'Thiếu mã chi nhánh: tong_hop_lotte.' }),
+    ]));
+
+    const invalid = postBody();
+    invalid.p_branches = invalid.p_branches.map((branch, index) =>
+      index === 0 ? { ...branch, branch_code: 'B001' } : branch);
+    const invalidResponse = await POST(postRequest(invalid));
+    expect(invalidResponse.status).toBe(400);
+    expect((await invalidResponse.json()).details).toEqual(expect.arrayContaining([
+      expect.objectContaining({ message: 'Mã chi nhánh không hợp lệ.' }),
+    ]));
+    expect(mocks.draw).not.toHaveBeenCalled();
   });
 });

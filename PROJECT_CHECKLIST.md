@@ -1856,3 +1856,12 @@ Kiểm chứng ban đầu: 7/7 test tích hợp HTTP giả lập đạt. Chưa x
 - [x] Lượt lịch 20:51–20:53 ghi AMIS kỳ 12/2026 thành công, có Tô Kim Sang; tác vụ exit 0.
 - [ ] Xuất lại ảnh 05/12 và kiểm tra trực quan khối MISA trên ảnh production.
 - [ ] Xử lý riêng parser/selector báo cáo tuổi nợ khi có DOM nguồn chính xác.
+
+## 2026-12-06 — POST ảnh bảng thi đua Hạt Dẻ 10 chi nhánh (ISSUE-067 / DEC-131)
+
+- [x] Tách mapping 10 `branch_code` n8n khỏi danh mục snapshot DB; GET cũ vẫn hoạt động.
+- [x] POST validate đủ/không trùng 10 mã, không đọc/ghi DB, giữ tổng và tỷ lệ n8n, trả PNG.
+- [x] Canvas 1080×1810 cho 10 hàng; đã xem ảnh local đủ hàng, khung tổng, huy chương và màu tăng/giảm/không đổi.
+- [x] 19/19 test liên quan, typecheck, ESLint file sửa và production build pass; HTTP local trả 200 PNG.
+- [ ] Push GitHub: Git Credential Manager chưa có phiên xác thực cho remote này.
+- [ ] Deploy đúng Vercel Production BikeForce và smoke với payload n8n thật; CLI hiện đăng nhập scope khác.
