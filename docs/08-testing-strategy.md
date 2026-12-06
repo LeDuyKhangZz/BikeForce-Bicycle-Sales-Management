@@ -1668,3 +1668,9 @@ Unit liên quan 60/60 pass: chiều gửi, tin hệ thống/nhóm, timestamp g�
 ## 16/11/2026 — Regression triển khai trước migration
 
 Bổ sung hai unit test chứng minh count/list không chạm view/cột mới khi cờ chăm sóc false và vẫn loại khách có phiếu đã duyệt. Unit liên quan hiện 62/62 pass; RLS local 13/13 pass. Bộ test local chủ động bật cờ để tiếp tục bao phủ nhánh mới. Lượt E2E rerun bị chặn ở build vì logs/auto-sync.lock đang khóa, không được ghi là pass cho lượt đó; bộ E2E trước thay đổi cờ là 3/3 pass.
+
+## 2026-12-05 — Hồi quy lỗi tuổi nợ chặn AMIS (ISSUE-066)
+
+Unit `lib/amis/optional-debt-age-sync.test.ts` kiểm tra lỗi “Dòng tổng công nợ không đủ cột (0)” trở thành kết quả lỗi riêng, không ném xuyên qua luồng AMIS; kiểm tra nhánh thành công. Đối chiếu log Scheduled Task sau sửa phải thấy `push_amis.py` chạy cho kỳ `2026-12`, có dòng nhân viên Tô Kim Sang, rồi xuất lại ảnh 05/12 để thấy khối “Tình trạng thực hiện”. Không coi test unit hoặc build là bằng chứng số liệu production đã cập nhật.
+
+**Kiểm chứng vận hành sau sửa:** Scheduled Task 20:51:28–20:53:14 ngày 05/12/2026 chạy `push_amis.py` cho kỳ 12/2026, danh sách đã đẩy có Tô Kim Sang, lỗi tuổi nợ chuyển thành cảnh báo và wrapper exit 0. Chưa kiểm tra lại PNG sau lượt này.

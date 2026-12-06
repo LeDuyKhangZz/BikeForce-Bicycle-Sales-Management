@@ -3184,3 +3184,11 @@ Ki?m ch?ng: `npm run build`, `npm run typecheck`, lint ri?ng `features/admin-eco
 Build cuối của bản có compatibility gate: `npm run build -- --webpack` exit 0; typecheck, 62 unit và 13 RLS pass. E2E rerun bị chặn ở bước build Turbopack bởi file auto-sync.lock, không phải kết quả 3/3 mới.
 
 **Push hiện bị chặn bởi xác thực GitHub:** HTTPS không lấy được password, SSH không có publickey hợp lệ; gh/token môi trường không có. Remote main đã xác minh vẫn edcd638. Các commit chăm sóc còn ở local. Next Exact Step: người dùng chạy git push origin main trong terminal tương tác để hoàn tất GitHub login; hoặc sau khi đăng nhập lại yêu cầu agent push. Đây là lỗi credential đã thực sự xảy ra, không phải hạn chế chung của agent.
+
+## 2026-12-05 — Khối MISA ảnh Tô Kim Sang thiếu (ISSUE-066 / DEC-130)
+
+Nguyên nhân đã đối chiếu code và log: ảnh 05/12 hỏi AMIS kỳ `2026-12-01`; `amis-harvest.ts` lấy được 8 dòng công nợ nhưng bước tuổi nợ phụ lỗi 0 cột, làm cả AMIS exit 1 trước `push_amis.py`. Đã sửa lỗi phụ thành cảnh báo, chuyển `push_amis.py` trước Dashboard Report 26; lỗi Dashboard cũng không chặn số nhân viên. Unit 2/2, typecheck, ESLint file sửa và build pass. Full lint 8 lỗi/2 cảnh báo cũ ngoài phạm vi.
+
+**Next Exact Steps:** đọc `logs/auto-sync.log` sau lượt Scheduled Task kế tiếp; xác nhận có `DAY SO LIEU AMIS -> BIKEFORCE | Ky: 12/2026` và tên Tô Kim Sang trong danh sách đã đẩy. Sau đó xuất lại ảnh 05/12 bằng phiên Admin/Sales chịu RLS để nhìn khối “Tình trạng thực hiện”. Nếu lượt đẩy vẫn lỗi, xem `push_amis.py`/Report 26 riêng; không dùng số tháng 11 thay tháng 12. Parser báo cáo tuổi nợ vẫn cần kiểm tra DOM nguồn ở `scripts/amis-sync/debt-age-dashboard-sync.ts`. Không stage các sửa đổi có sẵn của người dùng trong WORKLOG/CHECKPOINT/CHECKLIST.
+
+**Cập nhật kiểm chứng:** lượt lịch 20:51–20:53 đã ghi AMIS kỳ 12/2026 thành công, có Tô Kim Sang; lỗi tuổi nợ chỉ cảnh báo, tác vụ exit 0. Next Exact Step còn lại: xuất lại ảnh 05/12 của Sang và xác nhận trực quan khối MISA. Không coi ảnh cũ được tạo trước 20:53 là kết quả sau sửa.

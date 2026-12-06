@@ -24,6 +24,7 @@ import { config } from 'dotenv';
 import { actReportParametersFromBody } from '../../lib/amis/act-report-parameters';
 import { isJwtSessionUsable } from '../../lib/amis/jwt-session';
 import { ensureSelected } from '../../lib/amis/ensure-selected';
+import { runOptionalDebtAgeSync } from '../../lib/amis/optional-debt-age-sync';
 import { formatVietnamShortDate, getVietnamCurrentMonth, getVietnamMonthRange } from '../../lib/date';
 import { sendTelegramAlert } from './telegram-alert';
 import { scrapeReceivableEmployeeSummaries } from './receivable-report-scraper';
@@ -295,7 +296,10 @@ async function harvestAct(ctx: BrowserContext, page: Page, got: Harvested): Prom
     console.log(
       `   -> Da lay ${receivableSummaries.length} dong tong cong no rieng cho thang ${reportMonth}.`,
     );
-    await syncDebtAgeDashboard(page);
+    const debtAgeResult = await runOptionalDebtAgeSync(() => syncDebtAgeDashboard(page));
+    if (!debtAgeResult.ok) {
+      console.warn(`   -> Không đồng bộ được tuổi nợ; tiếp tục AMIS theo nhân viên: ${debtAgeResult.message}`);
+    }
   } else {
     // Tu dong bam nut "Xem bao cao" trong popup "Chon tham so" neu no xuat hien.
     // Playwright thao tac tren DOM, khong bi anh huong boi viec cua so hien

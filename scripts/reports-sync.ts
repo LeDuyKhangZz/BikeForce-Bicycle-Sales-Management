@@ -32,8 +32,10 @@ async function main(): Promise<void> {
       name: 'AMIS',
       run: async () => {
         await runTsx('scripts/amis-sync/amis-harvest.ts');
-        await runTsx('scripts/amis-sync/sync-dashboard-report26.ts');
         await run(python, ['scripts/amis-sync/push_amis.py']);
+        await runTsx('scripts/amis-sync/sync-dashboard-report26.ts').catch((error: unknown) => {
+          console.warn(`Dashboard Report 26 không đồng bộ được; số liệu nhân viên đã được đẩy: ${error instanceof Error ? error.message : String(error)}`);
+        });
         await run(python, ['scripts/amis-sync/fetch_report119.py', '--snapshot-only']);
       },
     },

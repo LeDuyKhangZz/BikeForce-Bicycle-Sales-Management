@@ -1847,3 +1847,12 @@ Kiểm chứng ban đầu: 7/7 test tích hợp HTTP giả lập đạt. Chưa x
 - [x] Build bản có chốt tương thích: `npm run build -- --webpack` exit 0.
 
 - [ ] Push origin/main: đã thử thực tế, đang chặn bởi GitHub credential; remote vẫn edcd638.
+
+## 2026-12-05 — Khôi phục khối MISA trên ảnh Tô Kim Sang (ISSUE-066 / DEC-130)
+
+- [x] Xác định ảnh 05/12 thiếu khối vì không có dòng `amis_employee_metrics` tháng 12; log harvester đã đọc 8 dòng công nợ nhưng lỗi tuổi nợ 0 cột trước khi `push_amis.py` chạy.
+- [x] Cô lập lỗi tuổi nợ và đưa bước đẩy số nhân viên lên trước Dashboard Report 26; không thay số liệu, schema hoặc quyền.
+- [x] Unit hồi quy 2/2, typecheck, ESLint file sửa và build production pass.
+- [x] Lượt lịch 20:51–20:53 ghi AMIS kỳ 12/2026 thành công, có Tô Kim Sang; tác vụ exit 0.
+- [ ] Xuất lại ảnh 05/12 và kiểm tra trực quan khối MISA trên ảnh production.
+- [ ] Xử lý riêng parser/selector báo cáo tuổi nợ khi có DOM nguồn chính xác.

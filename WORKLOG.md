@@ -4320,3 +4320,9 @@ Người dùng yêu cầu push code, chưa xác nhận migration hoặc backfill
 Kiểm tra cuối trước push: `npm run build -- --webpack` exit 0 sau khi cho phép tải font; đủ 44 trang static được tạo. Turbopack vẫn vướng file khóa auto-sync của tiến trình khác nên không ghi pass cho lượt Turbopack. Không thay đổi cấu hình compiler của dự án.
 
 Push theo yêu cầu đã chạy nhưng chưa thành công: lượt đầu kẹt ở Git Credential Manager, đã ngắt; lượt không tương tác báo không lấy được password. Không có GitHub CLI/token môi trường; SSH hiện có bị từ chối publickey. Đã kiểm tra remote chỉ đọc, main vẫn ở edcd638. Cần người dùng đăng nhập GitHub qua terminal/Git Credential Manager để push. Không ghi trạng thái push thành công.
+
+## 2026-12-05 — ISSUE-066: tuổi nợ chặn ảnh MISA tháng 12
+
+Ảnh Tô Kim Sang ngày 05/12 không có khối “Tình trạng thực hiện”; ảnh 28/11 có vì dòng AMIS tháng 11 tồn tại. Route ảnh tìm `amis_employee_metrics` theo `profiles.amis_employee_name` và `period_month=2026-12-01`, bỏ cả khối khi kết quả null. Log thực tế 20:21/20:31 ghi đã đọc 8 dòng công nợ tháng 12, nhưng `syncDebtAgeDashboard` lỗi “Dòng tổng công nợ không đủ cột (0)” làm harvester exit 1; `reports-sync.ts` chưa gọi `push_amis.py`. Đã tách lỗi tuổi nợ thành cảnh báo và ưu tiên đẩy số nhân viên trước Dashboard Report 26 (DEC-130). Unit hồi quy 2/2, typecheck, lint file sửa, build pass; full lint còn 8 lỗi/2 cảnh báo cũ ngoài phạm vi. Chưa xác nhận dữ liệu cloud/ảnh mới sau lượt chạy lịch.
+
+**Xác nhận sau sửa:** Scheduled Task 20:51:28–20:53:14 ngày 05/12/2026 chạy bằng source mới: `push_amis.py` ghi kỳ 12/2026, đủ 14 nhân viên từ CRM Report 119, Dashboard doanh số và công nợ đều OK; danh sách đã đẩy có Tô Kim Sang. Dashboard Report 26 tháng 12 cũng ghi thành công 3 dòng. Lỗi tuổi nợ 0 cột chỉ còn dòng cảnh báo; tác vụ kết thúc exit 0. Chưa mở lại ảnh production bằng phiên Sales/Admin để xác nhận hình hiển thị.

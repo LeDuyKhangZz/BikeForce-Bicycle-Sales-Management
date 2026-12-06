@@ -1158,3 +1158,7 @@ Trong lượt 09:00/17:00, worker Việt Nam gọi thêm `analytics/sale` với 
 ## 16/11/2026 — Chăm sóc SaleWork
 
 Đăng nhập bằng cấu hình hiện hữu → tài khoản khớp cấu hình Sales → hội thoại riêng có tương tác trong khoảng ngày → phân trang lịch sử → chỉ tin gửi đi hợp lệ → RPC chống trùng → ngày chăm sóc hiệu lực cho khách đã duyệt định danh. Nguồn thiếu/không khớp được báo riêng, không tự liên kết. Lịch `salework:sync` chỉ chạy thêm bước này khi `SALEWORK_CARE_SYNC_ENABLED=true`; dry-run không ghi DB. Chi tiết: `docs/salework-care-sync.md`.
+
+## 2026-12-05 — AMIS tháng và báo cáo Dashboard phụ (DEC-130)
+
+Lượt đồng bộ ngày lấy phiên CRM/Kế toán và cache công nợ đúng tháng, sau đó đẩy chỉ số nhân viên vào `amis_employee_metrics`. Báo cáo tuổi nợ và Dashboard Report 26 là các nguồn Dashboard độc lập: lỗi DOM/API của chúng phải ghi cảnh báo riêng, không chặn `push_amis.py` hoặc làm ảnh Sales mất khối “Tình trạng thực hiện”. Không lấy số tháng trước thay cho tháng hiện tại.

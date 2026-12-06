@@ -981,3 +981,7 @@ RPC rà soát qualify cột sort theo migration `20261106150000_fix_customer_ide
 ## 16/11/2026 — Luồng chăm sóc SaleWork
 
 `GET /api/account/getAll` → `POST /api/conversation` theo account/cursor → `POST /api/message/filter` theo conversation/timestamp. Worker chỉ gọi ba endpoint đọc, không gửi tin và không gọi đánh dấu đã đọc. Sau khi đọc đủ phạm vi, gửi batch tối đa 500 sự kiện metadata vào RPC ghi; không lưu nội dung chat. API giao diện là phụ thuộc chưa có hợp đồng công khai: schema/cursor lỗi thì dừng, không nhận định lượt đồng bộ đã đủ. View mới phục vụ chung count/filter/danh sách.
+
+## 2026-12-05 — Phụ thuộc đồng bộ AMIS tháng (DEC-130)
+
+`scripts/amis-sync/amis-harvest.ts` lấy dữ liệu công nợ nhân viên vào cache `receivable-employee-summary.json`. `syncDebtAgeDashboard` dùng báo cáo tuổi nợ riêng; lỗi bước này trả cảnh báo, không làm mất cache hoặc chặn làm mới phiên AMIS. `scripts/reports-sync.ts` gọi `push_amis.py` để cập nhật `amis_employee_metrics` trước khi gọi Dashboard Report 26. Ảnh `/api/reports/[id]/share-image` chỉ hiện khối MISA khi đọc được dòng `amis_employee_metrics` khớp `profiles.amis_employee_name` và `period_month`; không dùng snapshot kỳ cũ để lấp chỗ trống.

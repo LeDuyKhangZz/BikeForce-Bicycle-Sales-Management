@@ -3104,3 +3104,12 @@ schema hoặc RLS để có thể bật lại mà không mất dữ liệu. Tổ
 - **Alternatives:** Chỉ sửa RPC sẽ vẫn vướng CHECK bảng; bỏ allowlist làm mất kiểm soát mã. Bảng danh mục `hatde_branches` với FK và lookup động được đề xuất cho bước sau, chưa triển khai trong bản sửa này.
 - **Impact:** Migration tiến tới `20261120030000_hatde_oik_q11_branch.sql`; đổi giới hạn DEC-115 từ sáu lên tám mã hợp lệ, không yêu cầu đủ tám dòng. Không đổi cột/chữ ký RPC/RLS/quyền. Cần deploy mapping website trước khi workflow ghi mã mới. Định nghĩa cloud cần đối chiếu vì người dùng cho biết Bếp trung tâm đã chạy được.
 - **Status:** APPROVED về bản sửa theo yêu cầu người dùng; đã kiểm thử local, chưa áp production.
+
+## DEC-130 — Đồng bộ AMIS theo nhân viên không phụ thuộc báo cáo Dashboard phụ
+
+- **Date:** 2026-12-05.
+- **Decision:** Sau khi đọc dữ liệu CRM/Kế toán, lỗi báo cáo tuổi nợ chỉ ghi cảnh báo và không làm `amis-harvest.ts` thất bại. Luồng ngày chạy `push_amis.py` trước Dashboard Report 26; lỗi Dashboard Report 26 được báo riêng và không hủy số nhân viên đã cập nhật.
+- **Reason:** ngày 05/12 đã có 8 dòng công nợ tháng 12 nhưng bước tuổi nợ lỗi DOM 0 cột khiến harvester thoát mã 1, ảnh Sales không có toàn bộ khối MISA.
+- **Alternatives:** để tuổi nợ chặn mọi dữ liệu AMIS bị loại vì làm mất số báo cáo chính; điền số tháng 11 vào ảnh tháng 12 bị loại vì sai kỳ; bỏ kiểm tra cấu trúc tuổi nợ bị loại vì có thể ghi số sai.
+- **Impact:** chỉ đổi thứ tự/cách xử lý lỗi của worker local; không đổi schema, RLS, công thức KPI hoặc API ảnh. Lỗi phụ vẫn được ghi log để xử lý riêng (ISSUE-066).
+- **Status:** APPROVED — yêu cầu khôi phục chỉ số ảnh ngày 05/12; chờ xác nhận số liệu tháng 12 sau lượt đồng bộ thực tế.

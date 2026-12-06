@@ -2438,3 +2438,15 @@ Full unit 778/778, typecheck/lint sạch và production build 29 route thành c�
 - **Root Cause:** Danh mục hardcode lệch giữa DB và ứng dụng. Payload sáu dòng không vượt giới hạn 1–6, tổng bằng 0 và so sánh -100 không phải nguyên nhân. Cloud có thể khác repository vì người dùng cho biết năm chi nhánh cũ đã chạy được.
 - **Fix:** DEC-125; migration thay CHECK/RPC, danh mục tám mã cũ/mới, mapping ứng dụng mới; kèm SQL đọc schema và test rollback. Không sửa migration cũ hoặc nới quyền.
 - **Verification:** Tái hiện lỗi trước sửa trên local; sau sửa 16 integration/RLS + 42 unit pass, gồm route ảnh với view model thật nhận mã mới. Test SQL chính xác payload trả snapshot với sáu dòng/tổng 0 rồi rollback. Main/Production vẫn `130c7f0` trước lượt push thất bại vì thiếu credential; chưa xác nhận schema/n8n production hoặc deploy bản sửa.
+
+## ISSUE-066 — Lỗi tuổi nợ chặn đồng bộ chỉ số AMIS tháng
+
+- **Severity:** P1.
+- **Status:** IN_PROGRESS — lượt đồng bộ thực tế đã thành công, chờ kiểm tra ảnh mới.
+- **Module:** `scripts/amis-sync/amis-harvest.ts`, `scripts/reports-sync.ts`, ảnh báo cáo Sales.
+- **Description:** Ảnh ngày 05/12 của Tô Kim Sang thiếu toàn bộ khối “Tình trạng thực hiện” dù ảnh 28/11 từng có.
+- **Expected:** lỗi ở báo cáo tuổi nợ hoặc Dashboard Report 26 không ngăn cập nhật `amis_employee_metrics` tháng 12.
+- **Actual:** log 05/12 ghi đã lấy 8 dòng tổng công nợ tháng 12, sau đó `syncDebtAgeDashboard` lỗi “Dòng tổng công nợ không đủ cột (0)”; `amis-harvest.ts` thoát mã 1, `reports-sync.ts` không chạy `push_amis.py`. Ảnh không tìm thấy dòng AMIS tháng 12 nên bỏ cả khối.
+- **Root Cause:** bước tuổi nợ phụ được `await` trực tiếp trong harvester; Dashboard Report 26 cũng đứng trước `push_amis.py` trong chuỗi chính.
+- **Fix:** cô lập lỗi tuổi nợ thành cảnh báo, cho harvester tiếp tục; chuyển `push_amis.py` lên trước Dashboard Report 26 và để Dashboard lỗi riêng.
+- **Verification:** unit hồi quy bước tuổi nợ 2/2, typecheck, ESLint file sửa và build pass. Lượt Scheduled Task 20:51–20:53 ngày 05/12 đẩy AMIS kỳ 12/2026 thành công, có Tô Kim Sang trong danh sách, Dashboard Report 26 cũng thành công và tác vụ exit 0. Lỗi tuổi nợ còn cảnh báo nhưng không chặn. Chưa xem ảnh production mới.
