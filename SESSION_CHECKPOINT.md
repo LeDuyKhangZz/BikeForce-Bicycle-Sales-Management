@@ -6,7 +6,6 @@ Người dùng chốt sáu dòng ngày: CRM chỉ cộng `QuantityOfCall` vào h
 
 **Next Exact Steps:** nếu cần xử lý tác vụ tổng exit 1, kiểm riêng lỗi AMIS “Dòng tổng công nợ không đủ cột (0)” trong log; luồng CRM/SaleWork của DEC-129 đã được kiểm chứng. Không stage các sửa đổi người dùng đã có trong ba file này.
 
-
 ## 2026-12-05 — Mẫu ảnh Noel Vy/Hằng/Triết (DEC-128)
 
 Đã thêm `public/images/christmas-report-background.png` từ `C:\Users\Acer\Downloads\noel.png`. `getSaleWorkReportBackgroundPath` chọn ảnh này cho đúng ba account: `Abraham Kế Toán Bánhàng`, `Thúy Hằng Abraham Bike`, `Nguyễn Ngọc Triết`. Renderer telesale và sàn TMĐT giữ toàn bộ nguồn số động, thay họa tiết cũ bằng thiết kế Noel theo ảnh người dùng. Các account khác giữ nền cũ. Đã dựng/xem ba fixture 1080×1920 trong `tmp/noel-*-preview.png`, không commit fixture. 18/18 unit liên quan, typecheck, ESLint file sửa, build production pass.
@@ -53,6 +52,16 @@ Chỉ quan sát lịch tự chạy và đọc log/source/snapshot, không khởi
 Người dùng báo thêm lỗi Vercel `Snapshot Hạt Dẻ chứa mã chi nhánh không hợp lệ`. Xác nhận GitHub main và deployment Production thành công còn ở `130c7f0`, chưa có mapping `77_oik_q11`. Bổ sung regression gọi route ảnh với view model thật và payload sáu mã; response 200/image/png. Đã commit bản sửa `969727f`; push thất bại vì Git thiếu credential (`Cannot prompt because user interactivity has been disabled` / `unable to get password from user`). Đây là lỗi xác thực Git, không phải automatic approval review từ chối. Vercel chưa nhận bản sửa. Không chạy lại SQL production. Máy local không có `HATDE_BOARD_IMAGE_API_KEY` để smoke ảnh production có xác thực.
 
 **Next Exact Steps:** đăng nhập GitHub trên máy rồi chạy `git push origin main`; đợi deployment Production chứa `969727f` thành công, chạy lại bước lấy ảnh trong n8n và xác nhận 77 OIK Q11. Nếu RPC vẫn báo 400 thì đối chiếu cloud bằng `scripts/inspect-hatde-schema.sql` trước khi áp SQL; không tự chạy lại migration khi chưa biết người dùng đã áp chưa. Generate types --linked sau khi xác nhận rollout DB theo quy trình repo. Thiết kế bảng danh mục động chỉ là đề xuất cho bước sau.
+
+## 2026-11-19 — SaleWork trên ảnh Nguyễn Nhật Chỉnh
+
+Lần ghi thành công cuối trước ảnh là 23:52 ngày 18/11 (12 tài khoản). Lượt 00:01 ngày 19/11 bấm Tổng hợp rồi timeout 60 giây chờ hàng bảng, không ghi dữ liệu. Mapping Nguyễn Nhật Chỉnh đã có; service loại snapshot khác ngày Việt Nam theo ISSUE-056 nên ảnh hiện `—`. Log không có lượt mới giữa 00:05 và 19:00; chưa xác minh nguyên nhân khoảng trống hoặc bảng không xuất hiện đầu ngày.
+
+Trong lúc kiểm tra, Scheduled Task tự chạy lúc 19:00 và ghi thành công 12 tài khoản SaleWork khoảng 19:02. Snapshot cục bộ Nguyễn Nhật Chỉnh: 37 hội thoại, 500 tin gửi, 51 tin nhận, 1 gọi đến, 1 gọi đi, `1.93 phút`. Tác vụ tổng exit 1 lúc 19:03 do AMIS/CRM: phiên CRM hết hạn và timeout tham số Kế toán. Chưa kiểm tra ảnh production sau khi xuất lại; không sửa source/config/lịch/schema hoặc chạy thêm sync.
+
+Kiểm chứng: 248/248 unit liên quan và typecheck pass. Lint còn 8 lỗi/2 cảnh báo hiện hữu; build thất bại do không tải được Inter từ Google Fonts. Đọc metadata Supabase bằng service-role bị automatic approval review từ chối theo AGENTS.md; không thử lại bằng đường khác, kết quả đồng bộ dựa trên log worker và snapshot cục bộ, chưa đọc lại database.
+
+**Next Exact Steps:** xuất lại ảnh ngày 19/11; nếu còn `—`, kiểm tra request ảnh/log server bằng phiên Admin/Sales chịu RLS. Kiểm tra lại đăng nhập profile AMIS trước khi chạy harvester cho phần AMIS/CRM. Nếu SaleWork tái diễn timeout, quan sát bảng/bộ lọc ngày sau Tổng hợp; không đổi số thiếu thành 0 hoặc dùng snapshot hôm trước.
 
 ## 2026-11-16 — MISA Account chưa trả token trên Production
 

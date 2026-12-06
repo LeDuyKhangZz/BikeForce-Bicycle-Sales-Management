@@ -4,7 +4,6 @@
 
 DEC-129 xác nhận sáu dòng SaleWork ngày: chỉ hội thoại + `QuantityOfCall`, gọi đi + `QuantityOfCalled`, thời gian + `TotalCallTime`; hai dòng tin nhắn và cuộc gọi đến không cộng CRM. Sửa renderer data ở `combineCallMetrics`, chuyển snapshot Python sang `CRM_TOTAL:<giây>`, bỏ thời gian gọi đi cũ khỏi phép cộng khi chưa sync lại. 13/13 unit TS, 4/4 unittest Python, typecheck, ESLint file sửa và build pass; full lint còn 8 lỗi/2 cảnh báo ngoài phạm vi. Commit code `56c5fa6` đã push, Vercel success. Lượt tự đồng bộ 11:12 ghi thành công 13 tài khoản SaleWork và 2 dòng CRM; tác vụ tổng vẫn exit 1 ở nhánh AMIS khác. Ảnh production đã xem: Vy hội thoại 14+12=26, gọi đi 3+12=15, thời gian 3.20 phút+627 giây=13.47 phút; Hằng 14+22=36, 5+15=20, 3.30 phút+769 giây=16.19 phút. Hai dòng tin nhắn và cuộc gọi đến khớp SaleWork gốc.
 
-
 ## 2026-12-05 — Mẫu ảnh Noel ba báo cáo
 
 Theo ảnh tham chiếu người dùng, DEC-128 dùng `noel.png` làm nền cho đúng Vy, Hằng và báo cáo sàn TMĐT Triết. Mẫu telesale giữ số liệu ngày/tháng động và thêm dải đỏ, thanh xanh, tuyết, bảng ngày, icon tất, footer giữa người tuyết/cây thông. Mẫu Triết giữ nội dung đơn hàng/tài chính/nguồn đơn, thay giao diện 20/11 bằng Noel và thu gọn khối nguồn khi ít dòng để lộ nền. Đã dựng/xem ba fixture 1080×1920 và bản thu 375px; test liên quan 18/18, typecheck, ESLint file sửa, build pass. Lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi. Commit `cba3409` và `f9d94f2` đã push, Vercel success. Ba ảnh production trả HTTP 200 và đã xem; ô ngày Triết ban đầu tràn do `formatVietnamDate()` gồm thứ trong tuần, đã sửa parser và test hồi quy trước khi kiểm lại production.
@@ -37,6 +36,14 @@ DEC-125 / ISSUE-064: migration tiến tới bổ sung hai mã, giữ mã lịch 
 Tái hiện unit Zod và lỗi `P0001` local trước sửa; sau migration 16 integration/RLS và 42 unit liên quan pass. Test quyền dùng JWT thật Admin/Sales/anon, giữ forced RLS và chặn DML trực tiếp worker. Build exit 0 với 44 trang static sau khi cho phép tải font; typecheck/ESLint riêng file thay đổi exit 0. Lint toàn repo còn 8 lỗi/2 cảnh báo ngoài thay đổi. Generate types local bằng Supabase CLI và so sánh hai bảng/RPC Hạt Dẻ: không đổi shape, không sửa file generated.
 
 Sau khi người dùng báo exception mã chi nhánh ở Vercel, xác nhận GitHub main/Production đang ở `130c7f0`, thiếu mapping mới. Thêm test xuyên route ảnh/view model thật với sáu mã có `77_oik_q11`, xác nhận 200/image/png; commit bản sửa `969727f`. Push đã chạy và thất bại do Git thiếu credential (`Cannot prompt because user interactivity has been disabled` / `unable to get password from user`); cần người dùng đăng nhập GitHub rồi `git push origin main`. Không có GitHub CLI/token hoặc Vercel CLI auth sẵn dùng. Vercel chưa nhận bản sửa; không chạy lại SQL production. Chưa smoke ảnh production do local không có image API key.
+
+## 2026-11-19 — Chẩn đoán SaleWork hiện dấu gạch trên ảnh báo cáo
+
+Đối chiếu mapping, service, route ảnh và log: Nguyễn Nhật Chỉnh đã được ánh xạ. Lượt 23:52 ngày 18/11 ghi đủ 12 tài khoản; lượt 00:01 ngày 19/11 không thấy hàng bảng sau Tổng hợp trong 60 giây nên không ghi. Service lọc đúng ngày Việt Nam theo ISSUE-056, thiếu snapshot hôm nay trả `null` và ảnh hiển thị `—`. Không có log lượt mới từ 00:05 đến 19:00; chưa kết luận máy tắt/ngủ hoặc lỗi lịch khi chưa có bằng chứng.
+
+Quan sát Scheduled Task đang chạy, không khởi chạy thêm: lượt 19:00 tự ghi đủ 12 tài khoản SaleWork lúc khoảng 19:02. File snapshot cùng lượt có Nguyễn Nhật Chỉnh: 37 hội thoại / 500 tin gửi / 51 tin nhận / 1 gọi đến / 1 gọi đi / `1.93 phút`; worker xác nhận ghi Supabase. Tác vụ tổng vẫn exit 1 vì AMIS/CRM hết phiên và timeout tham số Kế toán. Không coi lỗi AMIS là lỗi SaleWork, không sửa source hoặc cấu hình. Chưa xác nhận ảnh production sau khi xuất lại.
+
+Kiểm chứng đã chạy: 5 file unit liên quan, 248/248 pass; typecheck exit 0; lint 8 lỗi/2 cảnh báo hiện hữu; build thất bại khi tải Inter từ Google Fonts. Truy vấn đọc Supabase bằng service-role bị automatic approval review từ chối theo AGENTS.md; không lách hoặc thử lại, dùng log và snapshot cục bộ để chẩn đoán. Chưa đọc lại DB bằng session chịu RLS. Bước tiếp: xuất lại ảnh, đối chiếu UI; xử lý phiên AMIS/CRM riêng. Nguyên nhân nguồn không trả bảng đầu ngày chưa được tái hiện ở lượt 19:00.
 
 ## 2026-11-16 — Chẩn đoán xác thực MISA trên Production
 

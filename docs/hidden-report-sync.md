@@ -12,6 +12,12 @@ Task chính vẫn bật và lặp `PT10M`; task `SaleWork Daily Sync` cũ tắt,
 
 Ngày 04/12 có 27/32 lượt log ghi thành công SaleWork; các lượt còn lại có timeout hoặc lỗi tiến trình. Wrapper chỉ ghi stdout/stderr sau khi process kết thúc, nên một dòng START chưa kèm END không chứng minh riêng SaleWork bị treo. Đọc snapshot cục bộ cần đối chiếu log ghi Supabase vì file được tạo trước lệnh upsert. Chưa đọc lại production DB/ảnh; không khởi chạy thêm sync hoặc thay đổi cấu hình trong lượt kiểm tra này. Lượt lịch kế tiếp theo Scheduler là 08:21:26 ngày 05/12; đối chiếu log kết thúc trước khi xác nhận phục hồi.
 
+## Chẩn đoán 19/11/2026: tác vụ báo lỗi nhưng SaleWork đã ghi
+
+Lượt 00:01 ngày 19/11 mở SaleWork v2 và bấm Tổng hợp nhưng timeout chờ hàng bảng trong 60 giây. Lần ghi trước đó là 23:52 ngày 18/11; ảnh ngày mới hiện `—` theo hàng rào ngày của ISSUE-056. Mapping Nguyễn Nhật Chỉnh đã có. Chưa xác định nguyên nhân nguồn không hiện bảng hoặc vì sao log không có lượt mới giữa 00:05 và 19:00.
+
+Lượt Scheduled Task tự chạy lúc 19:00 ghi thành công 12 tài khoản SaleWork khoảng 19:02; tác vụ tổng kết thúc 19:03 với exit 1 vì AMIS/CRM còn lỗi. Vì `runIndependentSyncGroups` tiếp tục nguồn sau khi một nguồn lỗi, cần đối chiếu dòng `Đã lưu ... tài khoản ngày vào Supabase` và lỗi từng nhóm, không suy ra mọi nguồn đều thất bại từ exit code tổng. Không thay snapshot khác ngày thành dữ liệu hôm nay. Chưa xác nhận lại ảnh production sau lượt phục hồi.
+
 **DEC-090 kiểm chứng thật:** TaskPT10M đã áp dụng. Wrapper -NoTelegram kết thúc12:00:22 exit0/stderr rỗng, Chrome AMIS đóng; harvestCRM lượt tiếp theo tựmở cùngprofile và đóng lại sau exit0. Không cần deploywebsite.
 
 **Kiểm chứng cuối 2026-09-14:** Wrapper -NoTelegram 11:52:54–11:53:25 exit 0, stderr rỗng; AMIS và SaleWork hoàn tất. Lượt Scheduled Task tự chạy kế tiếp chưa quan sát.

@@ -7,7 +7,6 @@
 - [x] 13/13 unit TS, 4/4 unittest Python, typecheck, ESLint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài phạm vi.
 - [x] Kiểm ảnh production sau lượt tự đồng bộ 11:12: Vy 26 hội thoại/15 gọi đi/13.47 phút, Hằng 36/20/16.19 phút; khớp từng phép cộng và giữ ba dòng SaleWork.
 
-
 ## 2026-12-05 — Mẫu Noel cho Vy, Hằng và Triết (DEC-128)
 
 - [x] Dùng `noel.png` đã tải làm asset trong repo; chỉ Vy/Hằng/Triết nhận nền Noel.
@@ -60,6 +59,16 @@
 - [ ] Đăng nhập GitHub, `git push origin main`, đợi Production triển khai mapping rồi kiểm tra ảnh n8n.
 - [ ] Đối chiếu schema production/trạng thái SQL người dùng đã áp; generate types linked sau khi xác nhận DB.
 - [ ] Lint toàn repo: còn 8 lỗi/2 cảnh báo hiện hữu ngoài task.
+
+## 2026-11-19 — Chẩn đoán SaleWork ngày 19/11
+
+- [x] Xác nhận mapping Nguyễn Nhật Chỉnh và quy tắc thiếu snapshot đúng ngày hiển thị `—` (ISSUE-056).
+- [x] Xác định lượt 00:01 timeout chờ bảng sau Tổng hợp; lần ghi trước đó là 23:52 ngày 18/11.
+- [x] Quan sát lượt Scheduled Task 19:00 tự phục hồi SaleWork: log ghi đủ 12 tài khoản, snapshot Nguyễn Nhật Chỉnh có số liệu mới lúc 19:02.
+- [x] Unit liên quan 248/248 và typecheck pass; ghi rõ lint 8 lỗi/2 cảnh báo hiện hữu, build thất bại do tải Google Fonts.
+- [ ] Xác nhận ảnh production sau khi xuất lại; chưa đọc lại DB bằng phiên chịu RLS.
+- [ ] AMIS/CRM còn lỗi phiên và tham số Kế toán; cần kiểm tra đăng nhập riêng.
+- [ ] Nếu tái diễn, kiểm tra trạng thái bảng SaleWork đầu ngày và khoảng trống lịch; chưa kết luận nguyên nhân sâu hơn từ timeout.
 
 ## 2026-11-16 — Chẩn đoán MISA Account
 
