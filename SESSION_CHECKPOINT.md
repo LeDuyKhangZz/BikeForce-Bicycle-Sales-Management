@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-06 — ISSUE-068 — Số hạng 1–3 ảnh Hạt Dẻ
+
+Đã sửa renderer GET/POST: số 1/2/3 ở giữa vòng tròn vàng/bạc/đồng, bỏ nét huy chương/vương miện bị giống số 8. Test hồi quy fail trước sửa, sau sửa canvas 5/5 pass; PNG 10 hàng đã xem. Typecheck, lint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo khác.
+
+**Next Exact Steps:** push commit lên `main`, đợi deployment Vercel Ready, chạy lại node HTTP Request POST trong n8n và xác nhận ảnh mới hiển thị hạng 1–3 đúng; không cần sửa file workflow JSON.
+
 ## 2026-12-05 — Telesale Vy/Hằng cộng đúng ba cột CRM (DEC-129)
 
 Người dùng chốt sáu dòng ngày: CRM chỉ cộng `QuantityOfCall` vào hội thoại, `QuantityOfCalled` vào gọi đi, `TotalCallTime` vào thời gian. Tin nhắn gửi/nhận và gọi đến giữ SaleWork. Code/worker đã sửa; snapshot CRM mới có prefix `CRM_TOTAL:` để tránh coi snapshot cũ chứa thời gian gọi đi là tổng thời gian. Test 13/13 TS và 4/4 Python, typecheck, ESLint file sửa, build pass; lint toàn repo 8 lỗi/2 cảnh báo cũ. Commit `56c5fa6` push, Vercel success. Lượt lịch 11:12 ghi thành công SaleWork và CRM; tác vụ tổng exit 1 do nhánh AMIS khác. API production HTTP 200, đã xem hai ảnh: Vy 14+12=26 hội thoại, 3+12=15 gọi đi, 3.20 phút+627 giây=13.47 phút; Hằng 14+22=36, 5+15=20, 3.30 phút+769 giây=16.19 phút. Tin nhắn và gọi đến giữ nguyên SaleWork.

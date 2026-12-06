@@ -4339,3 +4339,7 @@ Push theo yêu cầu đã chạy nhưng chưa thành công: lượt đầu kẹt
 GET cũ chỉ đọc snapshot DB/danh mục tối đa tám mã, không nhận danh sách 10 chi nhánh mới. Đã thêm POST cùng URL dùng `x-api-key`, schema kiểm đúng 10 mã, trùng/thiếu/mã B001 và giá trị sai; POST dựng view model từ JSON, sắp theo doanh thu, giữ tổng/tỷ lệ n8n, không tạo client Supabase. Mapping ảnh riêng không thay webhook/RPC/schema. Canvas kéo dài theo hàng, top 3 có huy chương, tỷ lệ bằng 0 xám, ô ngày giờ co chữ; ảnh 10 hàng 1080×1810 đã xem, không cắt hàng/khung tổng.
 
 Kiểm chứng: 19/19 unit route/view model/canvas pass, typecheck, ESLint file sửa và production build pass khi có mạng tải Inter. `next start` + HTTP POST mẫu trả 200 `image/png`, đã mở ảnh. Full lint repo vẫn 8 lỗi/2 cảnh báo ở file khác. Chưa push/deploy: remote GitHub trước đó không có credential; Vercel CLI hiện đăng nhập `nguyenphust9` scope `phu2`, không tìm thấy deployment ở domain BikeForce Production đã ghi trong tài liệu, nên không deploy nhầm project. Cần xác thực đúng GitHub/Vercel rồi smoke bằng payload thật.
+
+## 2026-12-06 — ISSUE-068: sửa số hạng 1–3 trên ảnh Hạt Dẻ
+
+Người dùng thấy nét huy chương giống số 8 chồng với số hạng. Đã bỏ nét huy chương/vương miện ở ô hạng, căn giữa số 1–3 như các hàng còn lại, giữ vòng tròn màu vàng/bạc/đồng (DEC-132). Test hồi quy đỏ trước sửa, sau sửa canvas 5/5 pass; đã xem PNG mẫu 1080×1810 đủ 10 hàng. Typecheck, lint file sửa và build pass; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài task.

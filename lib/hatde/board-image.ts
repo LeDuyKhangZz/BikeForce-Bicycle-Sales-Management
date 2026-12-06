@@ -48,8 +48,6 @@ const COLORS: Palette = {
 const SVG_PATHS = {
   arrowDown: 'M5 12L12 19L19 12M12 5V19',
   arrowUp: 'M5 12L12 5L19 12M12 19V5',
-  crown: 'M2 6L6 9L10 3L14 9L18 3L22 6L19 17H5ZM5 21H19',
-  medal: 'M8 2H16L18 8L12 12L6 8ZM12 12A5 5 0 1 0 12 22A5 5 0 1 0 12 12',
   minus: 'M5 12H19',
   receipt: 'M4 2V22L6 20L8 22L10 20L12 22L14 20L16 22L18 20L20 22V2L18 4L16 2L14 4L12 2L10 4L8 2L6 4ZM8 8H16M8 12H16M8 16H13',
   wallet: 'M5 4H19A2 2 0 0 1 21 6V18A2 2 0 0 1 19 20H5A2 2 0 0 1 3 18V6A2 2 0 0 1 5 4ZM3 9H21M16 15H18',
@@ -149,15 +147,11 @@ function drawBranch(ctx: SKRSContext2D, branch: HatdeBranchViewModel, index: num
   ctx.beginPath();
   ctx.arc(88, y + height / 2, 38, 0, Math.PI * 2);
   ctx.fill();
-  if (branch.rank === 1) drawSvgIcon(ctx, SVG_PATHS.crown, 69, y - 3, 38, COLORS.gold, true);
-  if (branch.rank <= 3) {
-    drawSvgIcon(ctx, SVG_PATHS.medal, 73, y + 18, 30, COLORS.white);
-  }
   ctx.fillStyle = branch.rank === 2 || branch.rank >= 4 ? COLORS.darkGreen : COLORS.white;
-  ctx.font = branch.rank <= 3 ? '700 29px HatdeFont' : '700 38px HatdeFont';
+  ctx.font = '700 38px HatdeFont';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(branch.rank), 88, y + height / 2 + (branch.rank <= 3 ? 23 : 2));
+  ctx.fillText(String(branch.rank), 88, y + height / 2);
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';

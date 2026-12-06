@@ -1,5 +1,12 @@
 # BikeForce Project Checklist
 
+## 2026-12-06 — ISSUE-068 — Số hạng ảnh Hạt Dẻ
+
+- [x] Hạng 1–3 dùng số đặt giữa vòng tròn vàng/bạc/đồng, không chồng huy chương.
+- [x] Test hồi quy tái hiện lỗi trước sửa; canvas 5/5 pass và đã xem PNG 10 hàng.
+- [x] Typecheck, lint file sửa, build pass; lint toàn repo còn 8 lỗi/2 cảnh báo cũ.
+- [ ] Push, chờ Vercel Ready và xem ảnh POST production mới từ n8n.
+
 ## 2026-12-05 — Cộng ba cột CRM cho telesale Vy/Hằng (DEC-129)
 
 - [x] Hội thoại + `QuantityOfCall`, cuộc gọi đã gọi + `QuantityOfCalled`, thời gian + `TotalCallTime` đúng mã/ngày.

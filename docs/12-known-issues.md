@@ -2464,3 +2464,15 @@ Full unit 778/778, typecheck/lint sạch và production build 29 route thành c�
 - **Verification:** unit route/view model/canvas và kiểm PNG local 1080×1810 đã xác nhận đủ 10 hàng, tổng nằm dưới hàng cuối. Chưa kiểm Vercel Production.
 
 **Cập nhật local 06/12:** `next start` POST với JSON đủ 10 mã trả 200 `image/png` (1080×1810), đã xem ảnh; production build và typecheck pass. Full lint còn 8 lỗi/2 cảnh báo ngoài task. GitHub push/Vercel Production chưa xác nhận.
+
+## ISSUE-068 — Huy chương che số hạng 1–3 trên ảnh Hạt Dẻ
+
+- **Severity:** P2.
+- **Status:** IN_PROGRESS — đã sửa và kiểm tra local; chờ xác nhận ảnh production.
+- **Module:** `lib/hatde/board-image.ts`, GET/POST `/api/hatde/board/image`.
+- **Description:** Ô xếp hạng ba chi nhánh đầu trên ảnh n8n có hình giống số 8, chồng với số 1/2/3.
+- **Expected:** Số 1, 2, 3 hiển thị rõ ở giữa vòng tròn màu vàng/bạc/đồng, giống các hạng sau.
+- **Actual:** Nét huy chương và số được vẽ ở hai vị trí trong cùng ô, gây chồng nét và lệch tâm.
+- **Root Cause:** `drawBranch` vẽ SVG huy chương rồi đẩy số hạng đầu xuống thêm 23px; vương miện còn nằm trên ô hạng 1.
+- **Fix:** DEC-132: bỏ nét huy chương/vương miện trong ô hạng, đặt số của mọi hạng tại cùng tọa độ tâm, giữ nền vàng/bạc/đồng.
+- **Verification:** regression test tái hiện trước khi sửa và 5/5 test canvas pass sau sửa; ảnh mẫu 10 hàng đã xem, hạng 1–3 rõ; typecheck, lint file sửa và build pass. Chờ production.

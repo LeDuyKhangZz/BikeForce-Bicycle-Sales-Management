@@ -3122,3 +3122,12 @@ schema hoặc RLS để có thể bật lại mà không mất dữ liệu. Tổ
 - **Alternatives:** mở rộng bảng/RPC bị loại vì yêu cầu ảnh không cần lưu dữ liệu; tiếp tục GET snapshot cũ bị loại vì không bảo đảm đủ 10 chi nhánh mới; tính lại tổng/tỷ lệ bị loại vì n8n đã là nguồn số liệu của ảnh.
 - **Impact:** thêm schema/view model riêng cho POST và chiều cao canvas 1810px với 10 hàng; không đổi schema, migration, webhook ghi snapshot, RLS hoặc module Website khác. Điều chỉnh badge trung tính và huy chương top 3 trên canvas dùng chung với GET.
 - **Status:** APPROVED theo yêu cầu người dùng; chờ deploy và kiểm ảnh Production.
+
+## DEC-132 — Hạng 1–3 của ảnh Hạt Dẻ hiển thị bằng số rõ ràng
+
+- **Date:** 2026-12-06.
+- **Decision:** Trên ảnh bảng thi đua, hạng 1, 2, 3 dùng số thường đặt giữa vòng tròn màu vàng, bạc, đồng. Bỏ nét huy chương và vương miện chồng lên ô thứ hạng; giữ màu phân biệt và xếp hạng tự động. Quyết định này cập nhật phần huy chương trong DEC-131 theo phản hồi trực tiếp của người dùng.
+- **Reason:** Ảnh production cho thấy nét huy chương giống số 8 và chồng với hạng thật, gây hiểu sai thứ tự.
+- **Alternatives:** sửa hình huy chương để giữ cả biểu tượng và số bị loại vì diện tích ô hạng nhỏ trên ảnh thu trong n8n; chỉ dùng màu và số rõ ràng dễ đọc hơn.
+- **Impact:** chỉ đổi phần vẽ ô thứ hạng trên canvas dùng chung GET/POST; không đổi dữ liệu, API, kích thước ảnh, nguồn doanh thu hoặc module khác.
+- **Status:** APPROVED theo phản hồi người dùng ngày 06/12/2026.

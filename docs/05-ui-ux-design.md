@@ -1518,7 +1518,7 @@ Route `/admin/hatde` nằm trong sidebar desktop và menu “Thêm” trên mobi
 
 Trang riêng `/admin/hatde/board` dùng bố cục poster xanh lá theo nhận diện Hạt Dẻ; `/admin/hatde` giữ nguyên dashboard quản trị gọn ban đầu. Bảng poster có tiêu đề và giờ snapshot ở đầu, sáu hàng xếp hạng theo doanh thu, huy hiệu thứ hạng, doanh thu, giao dịch và hai mức so sánh trên từng hàng; cuối bảng là tổng toàn chuỗi. Tất cả con số lấy từ `HatdeSnapshotViewModel`, không đặt số mẫu trong component. Ở mobile, phần minh hoạ chi nhánh được ẩn để tránh cuộn ngang nhưng toàn bộ số liệu vẫn hiển thị.
 
-Ảnh PNG cho n8n giữ cùng nền và bố cục poster. Sau sáu hàng xếp hạng có một thanh tổng gồm **Tổng doanh thu** và **Tổng giao dịch**, dùng trực tiếp hai giá trị tổng trong cùng `HatdeSnapshotViewModel` với giao diện web. Các biểu tượng tiền, giao dịch, tăng/giảm, vương miện và huy chương được vẽ từ SVG path bằng `Path2D`, không dùng emoji hay glyph phụ thuộc hệ điều hành. Chữ dữ liệu động dùng Noto Sans Regular/Bold đóng gói trong `public/fonts`; route phải dừng với lỗi an toàn nếu font không đăng ký được, tránh xuất ảnh lỗi dấu tiếng Việt.
+Ảnh PNG cho n8n giữ cùng nền và bố cục poster. Sau sáu hàng xếp hạng có một thanh tổng gồm **Tổng doanh thu** và **Tổng giao dịch**, dùng trực tiếp hai giá trị tổng trong cùng `HatdeSnapshotViewModel` với giao diện web. Các biểu tượng tiền, giao dịch và tăng/giảm được vẽ từ SVG path bằng `Path2D`, không dùng emoji hay glyph phụ thuộc hệ điều hành. Ô thứ hạng chỉ hiển thị số ở giữa vòng tròn. Chữ dữ liệu động dùng Noto Sans Regular/Bold đóng gói trong `public/fonts`; route phải dừng với lỗi an toàn nếu font không đăng ký được, tránh xuất ảnh lỗi dấu tiếng Việt.
 
 Poster dùng trực tiếp tài sản thương hiệu `public/images/nenhatde.png` làm nền toàn khung; component chỉ phủ thời điểm snapshot và sáu hàng dữ liệu lên vùng trống ở giữa. Không chép lại logo, tiêu đề, slogan hoặc ảnh sản phẩm bằng HTML để tránh sai lệch với thiết kế gốc.
 
@@ -1592,4 +1592,4 @@ Nhãn khách hàng đổi thành “Chăm sóc gần nhất”; nội dung lấy
 
 ## 2026-12-06 — PNG bảng thi đua Hạt Dẻ 10 chi nhánh (DEC-131)
 
-Giữ nền `nenhatde.png`, palette xanh và bố cục bảng hiện hữu. Canvas 1080×1450 cho tối đa 7 hàng, thêm 120px cho mỗi hàng tiếp theo; 10 chi nhánh cho ảnh 1080×1810, khung tổng vẫn dưới hàng cuối. Ba hạng đầu có huy chương vàng/bạc/đồng; tỷ lệ dương xanh, âm đỏ, bằng 0 xám trung tính. Ngày/giờ nằm gọn trong ô cập nhật; tên chi nhánh dài co cỡ chữ trước khi chạm cột giao dịch.
+Giữ nền `nenhatde.png`, palette xanh và bố cục bảng hiện hữu. Canvas 1080×1450 cho tối đa 7 hàng, thêm 120px cho mỗi hàng tiếp theo; 10 chi nhánh cho ảnh 1080×1810, khung tổng vẫn dưới hàng cuối. Ba hạng đầu dùng vòng tròn màu vàng/bạc/đồng với số hạng đặt giữa, không chồng biểu tượng lên số; tỷ lệ dương xanh, âm đỏ, bằng 0 xám trung tính. Ngày/giờ nằm gọn trong ô cập nhật; tên chi nhánh dài co cỡ chữ trước khi chạm cột giao dịch.

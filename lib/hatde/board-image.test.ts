@@ -87,6 +87,9 @@ describe('drawHatdeBoardImage', () => {
     const totalsY = TOTALS_BASE_Y + 3 * ROW_STEP;
 
     expect(png.readUInt32BE(20)).toBe(1810);
+    for (const rank of [1, 2, 3]) {
+      expect(fillTextSpy).toHaveBeenCalledWith(String(rank), 88, ROWS_TOP + (rank - 1) * ROW_STEP + 54);
+    }
     expect(fillTextSpy).toHaveBeenCalledWith('CHI NHÁNH 10', expect.any(Number), expect.any(Number));
     expect(roundRectSpy).toHaveBeenCalledWith(26, totalsY, 1028, 98, 22);
     expect(totalsY).toBeGreaterThan(lastRowBottom);
