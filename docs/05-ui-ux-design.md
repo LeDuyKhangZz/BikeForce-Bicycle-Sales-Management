@@ -1,5 +1,9 @@
 # 05 — UI/UX Design
 
+## 09/12/2026 — Tiền nạp Ads trong báo cáo Triết (DEC-134)
+
+Giữ nguyên nhãn “TikTok · Tiền nạp Ads” và “Shopee · Tiền nạp Ads”. Hai giá trị trong ảnh 9:16 và thẻ tài chính Admin hiển thị tổng nạp của tháng hiện tại, dạng `10.000.000/T12` (không kèm ký hiệu tiền trong giá trị); khi sang tháng 1 hiển thị `/T1` và bắt đầu từ 0 nếu chưa có lần nạp. Nếu nguồn tổng tháng chưa sẵn sàng, hiển thị `—/T1` thay vì báo sai là 0. Ô “Số dư Ads” giữ số dư mới nhất; form cập nhật vẫn cho thấy tổng lũy kế và lịch sử đối soát.
+
 ## 05/12/2026 — Mẫu Noel cho Vy, Hằng, Triết (DEC-128)
 
 Ba ảnh 9:16 dùng `public/images/christmas-report-background.png` lấy từ `noel.png` người dùng tải. Trên nền tuyết có tên/mã hoặc tên sàn, dải tiêu đề đỏ, thanh mục xanh, ngày trong bảng sáng và chữ số đỏ. Mũ/tuyết/tất chỉ là trang trí; tên, ngày, chỉ số và nguồn đơn vẫn vẽ từ dữ liệu. Ảnh Vy/Hằng dùng bố cục telesale; ảnh Triết giữ các khối tổng quan, tài chính, nguồn đơn phù hợp dữ liệu sàn. Các báo cáo khác giữ nền cũ.

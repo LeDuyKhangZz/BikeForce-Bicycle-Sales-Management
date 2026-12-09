@@ -1,5 +1,9 @@
 # 01 — Business Analysis (Phân tích nghiệp vụ)
 
+## 09/12/2026 — Tiền nạp Ads trên báo cáo Nguyễn Ngọc Triết (DEC-134)
+
+Hai chỉ số “TikTok · Tiền nạp Ads” và “Shopee · Tiền nạp Ads” trên báo cáo Sàn TMĐT chỉ tính tổng các khoản nạp phát sinh trong **tháng hiện tại theo giờ Việt Nam**, không lấy tổng lũy kế. Giá trị hiển thị dạng `10.000.000/T12`; sang tháng 1 chỉ cộng các lần nạp tháng 1 và hiển thị `/T1`. Tiền nạp trước lúc bắt đầu lưu lịch sử chỉ có số dư mở đầu, không được gán vào tháng hiện tại. Tổng lũy kế vẫn có trong form Admin để đối chiếu.
+
 ## 05/12/2026 — Quy tắc cộng CRM cho telesale Vy/Hằng (DEC-129)
 
 Sáu dòng hoạt động ngày của Vy và Hằng lấy SaleWork làm gốc. Chỉ cộng CRM Report 70 đúng ngày và đúng mã nhân viên vào ba dòng: “Số lượng hội thoại tương tác” + `Tổng số lượng`, “Số lượng cuộc gọi đã gọi” + `SL đã gọi`, “Tổng thời gian đã nghe máy” + `Tổng thời gian gọi`. “Số lượng tin nhắn đã gửi”, “Số lượng tin nhắn đã nhận” và “Số lượng cuộc gọi đến đã nghe” giữ nguyên SaleWork. Không có CRM đúng ngày thì giữ số SaleWork; không lấy mã/ngày của người khác.

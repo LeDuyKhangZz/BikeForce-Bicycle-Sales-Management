@@ -1,5 +1,14 @@
 # BikeForce Project Checklist
 
+## 2026-12-09 — Tiền nạp Ads theo tháng trên báo cáo Triết (DEC-134)
+
+- [x] Giữ nhãn “Tiền nạp Ads”; view model ảnh/Admin hiển thị số nạp tháng dạng `10.000.000/T12`, sang tháng 1 `/T1`.
+- [x] Migration cộng toàn bộ `DEPOSIT` trong tháng Việt Nam, loại `OPENING_BALANCE`; giữ tổng lũy kế và số dư.
+- [x] Unit 2/2, typecheck, lint file sửa, production build chạy thành công.
+- [x] SQL migration mới đã áp trực tiếp vào database local để kiểm thử; RLS mới 2/2 pass (Admin/service role đọc, Sales/anon bị chặn).
+- [ ] Registry migration local chưa đồng bộ: chuỗi cũ xung đột version `20261105100000` và `customers.phone_raw` đã tồn tại.
+- [ ] Áp migration cloud, commit/push và kiểm tra preview production: CLI linked hiện trả 401 `Invalid access token`.
+
 ## 2026-12-06 — ISSUE-069 — Ảnh Hạt Dẻ dùng 9 chi nhánh
 
 - [x] Bỏ `tong_hop_lotte`; danh mục POST còn đúng 9 mã, thông báo số lượng lấy từ cấu hình.

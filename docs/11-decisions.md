@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-134 — Tiền nạp Ads trên báo cáo Triết theo tháng Việt Nam
+
+- **Date:** 2026-12-09.
+- **Decision:** Giữ nhãn “Tiền nạp Ads” của TikTok và Shopee. Giá trị trên ảnh báo cáo Sàn TMĐT và thẻ tài chính Admin là tổng các giao dịch `DEPOSIT` phát sinh trong tháng hiện tại theo `Asia/Ho_Chi_Minh`, hiển thị dạng `10.000.000/T12`; sang tháng 1 tự bắt đầu từ 0 và hiển thị `/T1`. Tổng lũy kế và lịch sử trong form nhập Ads vẫn giữ để đối soát.
+- **Reason:** Người dùng muốn biết số tiền nạp trong từng tháng, không phải tổng lũy kế từ trước tới nay.
+- **Alternatives:** Cộng 20 dòng lịch sử gần nhất ở Node có thể thiếu giao dịch; lấy chênh lệch số dư sai vì có chi tiêu Ads; giữ tổng lũy kế không phản ánh tháng.
+- **Impact:** RPC `get_marketplace_ad_finance_summary()` trả thêm dòng `*_MONTH`, cộng trên toàn bộ lịch sử với ranh giới tháng Việt Nam. Không đổi chữ ký RPC, bảng, RLS hoặc số dư Ads. Dữ liệu trước khi có lịch sử giao dịch được giữ là `OPENING_BALANCE`, không suy đoán tháng nạp cũ.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 09/12/2026.
+
 ## DEC-129 — Ba chỉ số cộng CRM Report 70 vào báo cáo telesale
 
 - **Date:** 2026-12-05.

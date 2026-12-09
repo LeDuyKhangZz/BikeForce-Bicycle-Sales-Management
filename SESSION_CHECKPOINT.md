@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-09 — DEC-134 — Tiền nạp Ads Triết theo tháng
+
+Người dùng yêu cầu giữ nguyên nhãn Tiền nạp Ads, chỉ đổi số 242.200.000 đ lũy kế thành tổng số nạp trong tháng dạng `10.000.000/T12`; qua tháng 1 tự tính riêng và hiển thị `/T1`. Đã sửa `lib/reports/ad-finance.ts`, thêm migration `20261209090000_marketplace_ad_top_up_monthly_summary.sql`, unit và RLS test. Form vẫn thấy tổng lũy kế/lịch sử; hai ô ảnh/Admin lấy dòng `*_MONTH`. Nếu RPC chưa nâng cấp, giá trị `—/Tn`. Unit liên quan 5/5, RLS mới 2/2, typecheck, lint file sửa, build production pass; full lint còn 8 lỗi/2 cảnh báo cũ.
+
+**Chưa hoàn tất triển khai:** Supabase local dừng ở hai file migration `20261105100000`; sau khi tạm đổi tên (đã hoàn nguyên) dừng tiếp vì `customers.phone_raw` đã tồn tại. Đã áp file SQL mới trực tiếp vào local để kiểm thử, RLS 2/2 pass nhưng registry migration local chưa ghi version mới. Test Shopee RLS cũ có fixture snapshot 03/11/2026 bị RPC từ chối ở ngày hiện tại. CLI linked báo 401 `Invalid access token`, nên migration cloud chưa áp và chưa push web. **Next Exact Steps:** đối chiếu lịch sử migration local/cloud và sửa xung đột bằng migration tiến tới hoặc thao tác repair đúng trạng thái; áp migration cloud trước code; sau đó commit/push và mở `/admin/report-previews?ecommerce=1#report-preview` để xem số tháng thật.
+
 ## 2026-12-06 — ISSUE-069 — POST ảnh Hạt Dẻ 9 chi nhánh
 
 n8n hiện gửi 9 mã nhưng schema cũ đòi `tong_hop_lotte` và báo 400. Đã sửa danh mục/mapping chỉ còn 9 mã, thông báo số lượng lấy từ danh sách cấu hình (DEC-133). Không đổi JSON, GET, DB hoặc renderer. Test 9 mã đỏ trước sửa, sau sửa 19/19 pass; typecheck, lint file sửa, build pass. Local POST trả 200 PNG 1080×1690, đã xem đủ 9 hàng và tổng; mã cũ trả 400.

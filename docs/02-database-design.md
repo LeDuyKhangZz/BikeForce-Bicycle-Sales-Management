@@ -1,5 +1,9 @@
 # 02 — Database Design
 
+## 09/12/2026 — Tổng tiền nạp Ads theo tháng (DEC-134)
+
+Migration `20261209090000_marketplace_ad_top_up_monthly_summary.sql` thay thân RPC `get_marketplace_ad_finance_summary()` nhưng giữ nguyên chữ ký và quyền. RPC trả thêm hai dòng `TIKTOK_MONTH` và `SHOPEE_MONTH`: tổng `deposit_amount` của sự kiện `DEPOSIT` trong tháng hiện tại theo giờ Việt Nam, dùng khoảng `created_at` nửa mở từ đầu tháng đến đầu tháng sau. `OPENING_BALANCE` và các tháng trước không được tính. Index `(marketplace_code, created_at desc, id desc)` hiện có phục vụ truy vấn. Tổng lũy kế và 20 dòng lịch sử gần nhất vẫn trả như cũ; `anon`/Sales không có quyền gọi RPC.
+
 > **2026-09-23 — DEC-092:** thêm `misa_report119_employees` và `misa_report119_customers`, khóa theo tháng + ID MISA. Hai bảng bật/ép RLS và chỉ Admin đọc. Worker chỉ được gọi RPC `replace_misa_report119_snapshot`; service role không có DML trực tiếp. RPC thay toàn bộ snapshot tháng trong một transaction.
 
 > **2026-09-23:** Sales đã đăng nhập được đọc đúng snapshot có `employee_name = profiles.amis_employee_name` của mình. Hai policy `*_select_own` không cấp quyền xem nhân viên khác; Admin giữ quyền đọc toàn bộ.

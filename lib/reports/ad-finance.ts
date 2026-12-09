@@ -1,5 +1,5 @@
 import { formatCurrencyVND } from '@/lib/currency';
-import { formatVietnamDateTime } from '@/lib/date';
+import { formatVietnamDateTime, getVietnamCurrentMonth } from '@/lib/date';
 
 export type AdFinanceRow = { marketplace_code: string; ads_top_up: number; available_balance: number | null; balance_captured_at: string | null };
 export type AdTopUpHistoryItem = { previousAmount: number; depositAmount: number; newAmount: number; createdAt: string; isOpeningBalance: boolean };
@@ -24,14 +24,21 @@ export function buildAdFinanceViewModel(rows: AdFinanceRow[]): AdFinanceViewMode
     });
   const tikTokTopUp = tikTok?.ads_top_up ?? 0;
   const shopeeTopUp = shopee?.ads_top_up ?? 0;
+  const month = getVietnamCurrentMonth();
+  const monthLabel = `T${Number(month.slice(5, 7))}`;
+  const monthlyTopUpDisplay = (marketplace: 'TIKTOK' | 'SHOPEE'): string => {
+    const amount = rows.find((row) => row.marketplace_code === `${marketplace}_MONTH`)?.ads_top_up;
+    if (amount === undefined) return `—/${monthLabel}`;
+    return `${formatCurrencyVND(amount).replace(/\s*₫$/, '')}/${monthLabel}`;
+  };
   return {
     tikTokTopUp, shopeeTopUp,
     tikTokTopUpDisplay: formatCurrencyVND(tikTokTopUp),
     shopeeTopUpDisplay: formatCurrencyVND(shopeeTopUp),
     metrics: [
-      { label: 'TikTok · Tiền nạp Ads', display: formatCurrencyVND(tikTokTopUp) },
+      { label: 'TikTok · Tiền nạp Ads', display: monthlyTopUpDisplay('TIKTOK') },
       { label: 'TikTok · Số dư Ads', display: tikTok?.available_balance == null ? '—' : formatCurrencyVND(tikTok.available_balance) },
-      { label: 'Shopee · Tiền nạp Ads', display: formatCurrencyVND(shopeeTopUp) },
+      { label: 'Shopee · Tiền nạp Ads', display: monthlyTopUpDisplay('SHOPEE') },
       { label: 'Shopee · Số dư Ads', display: shopee?.available_balance == null ? '—' : formatCurrencyVND(shopee.available_balance) },
     ],
     tikTokUpdatedAt: tikTok?.balance_captured_at ? formatVietnamDateTime(tikTok.balance_captured_at) : null,

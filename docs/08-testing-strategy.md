@@ -1,5 +1,9 @@
 # 08 — Testing Strategy
 
+## 09/12/2026 — Hồi quy tiền nạp Ads theo tháng (DEC-134)
+
+Unit `lib/reports/ad-finance.test.ts` xác nhận nhãn giữ nguyên, số hiển thị `/T12`, qua mốc 00:00 Việt Nam ngày 01/01 chuyển `/T1`, nguồn thiếu hiện `—/T1` và tổng lũy kế không bị thay. RLS `tests/rls/marketplace-ad-top-up-monthly.rls.test.ts` xác nhận chỉ cộng `DEPOSIT` trong tháng, bỏ giao dịch tháng trước và `OPENING_BALANCE`, Admin/service role đọc được còn Sales/anon bị chặn.
+
 ## 05/12/2026 — Hồi quy ba phép cộng CRM telesale (DEC-129)
 
 Unit `combineCallMetrics` kiểm chỉ cộng tổng lượng, SL đã gọi và tổng thời gian; cuộc gọi đến không đổi dù CRM có giá trị. Service test hai mã/ngày Vy/Hằng, tin nhắn giữ SaleWork, không lấy ngày/mã khác, và không nhầm thời gian snapshot cũ với `TotalCallTime`. Python test cột `TotalCallTime` và payload đánh dấu `CRM_TOTAL:`. Sau lượt worker 11:12, ảnh API production của Vy/Hằng trả HTTP 200 và ba phép cộng đều khớp SaleWork gốc + CRM cùng ngày.

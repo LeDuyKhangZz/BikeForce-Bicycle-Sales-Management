@@ -1,5 +1,9 @@
 # 07 — API & Data Flow
 
+## 09/12/2026 — Dữ liệu Ads theo tháng (DEC-134)
+
+`getAdFinanceRows()` gọi RPC `get_marketplace_ad_finance_summary()`. Bên cạnh dòng tổng lũy kế và lịch sử, RPC trả `TIKTOK_MONTH`/`SHOPEE_MONTH` từ toàn bộ giao dịch `DEPOSIT` trong tháng Việt Nam hiện tại. `buildAdFinanceViewModel()` dùng hai dòng này cho thẻ báo cáo Triết, ghép hậu tố `/T<n>` theo `getVietnamCurrentMonth()`. Endpoint ảnh n8n và trang preview Admin dùng chung view model; form nhập Ads vẫn lấy dòng tổng lũy kế.
+
 ## 05/12/2026 — Ba phép cộng CRM của Vy/Hằng (DEC-129)
 
 `fetch_call_statistics.py` ghi khóa `__CRM70__:<ngày VN>:<mã>` với `conversations = QuantityOfCall`, `outgoing_calls = QuantityOfCalled`, `call_duration = CRM_TOTAL:<TotalCallTime> giây`. `getSaleWorkReport()` nối đúng khóa `VP-TLS-005`/`VP-TLS-006` vào snapshot SaleWork ngày; chỉ cộng ba trường đó. `sent_messages`, `received_messages`, `incoming_calls` vẫn từ SaleWork. Dấu `CRM_TOTAL:` ngăn snapshot cũ lưu `TotalCallAwayTime` bị hiểu thành tổng thời gian; cần sync lại để có tổng thời gian CRM.

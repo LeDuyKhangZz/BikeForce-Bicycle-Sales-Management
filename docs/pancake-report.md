@@ -1,5 +1,7 @@
 # Báo cáo đơn hàng Pancake
 
+Từ 09/12/2026 (DEC-134), hai ô “Tiền nạp Ads” trong ảnh báo cáo Nguyễn Ngọc Triết là tổng nạp **trong tháng hiện tại theo giờ Việt Nam** từ lịch sử `DEPOSIT`, ví dụ `10.000.000/T12`. Sang tháng 1 chỉ cộng giao dịch tháng 1 và hiển thị `/T1`. Số dư Ads và tổng lũy kế trong form Admin không đổi; các số dư mở đầu không được gán ngược vào tháng nào.
+
 `Get-PancakeReport.ps1` lấy đơn của shop `1022081353` theo ngày Việt Nam (UTC+7), phân trang đến khi `response.data` rỗng và xuất:
 
 - CSV tổng hợp: số đơn, doanh thu không gồm đơn hủy, hủy, hoàn, trễ, đơn Ads và GMV Ads;
