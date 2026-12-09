@@ -1888,3 +1888,9 @@ Kiểm chứng ban đầu: 7/7 test tích hợp HTTP giả lập đạt. Chưa x
 - [x] 19/19 test liên quan, typecheck, ESLint file sửa và production build pass; HTTP local trả 200 PNG.
 - [ ] Push GitHub: Git Credential Manager chưa có phiên xác thực cho remote này.
 - [x] n8n thực tế đã trả ảnh 10 chi nhánh/tổng 905.000 VND/17 giao dịch; POST production sau deploy `8abf146` trả 200 PNG và tổng đúng.
+
+## 2026-12-09 — ISSUE-070 — Trang trắng khi mở
+
+- [x] Tái hiện màn hình trắng trên Playwright trước sửa, xác định `animate-rise-in` có opacity 0.
+- [x] Bỏ opacity khỏi animation; kiểm tra trang đăng nhập 375px/1440px hiện ngay sau tải.
+- [ ] Chạy E2E hồi quy chính thức trên ba project sau khi môi trường E2E sẵn sàng.

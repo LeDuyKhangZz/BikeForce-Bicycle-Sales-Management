@@ -278,6 +278,15 @@ test.describe('DEC-053 — hàng rào chất lượng giao diện', () => {
     'Cùng viewport với mobile-375 nên đo lại y hệt — xem chú thích ở đầu describe.',
   );
 
+  test('trang đăng nhập hiện ngay khi hiệu ứng chuyển động chưa chạy', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/login', { waitUntil: 'domcontentloaded' });
+    const opacity = await page.locator('.animate-rise-in').evaluate((element) =>
+      getComputedStyle(element).opacity,
+    );
+    expect(opacity).toBe('1');
+  });
+
   test('khu vực Sales: không tràn ngang, chạm ≥ 44px, tương phản AA', async ({ page }) => {
     test.setTimeout(240_000);
     await signIn(page, E2E_DONE_SALES_EMAIL);

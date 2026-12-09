@@ -4349,3 +4349,7 @@ Commit `8abf146` đã push. POST production trả 200 `image/png`; ảnh kiểm 
 ## 2026-12-06 — ISSUE-069: POST ảnh Hạt Dẻ còn 9 chi nhánh
 
 N8n hiện gửi 9 mã chính thức, nhưng schema cũ vẫn đòi `tong_hop_lotte` và báo 400. Đã bỏ mã tổng hợp khỏi danh mục/mapping ảnh, suy ra số hàng cùng thông báo validation từ `HATDE_BOARD_BRANCH_CODES.length` (DEC-133). JSON `p_*`, GET, xác thực, nguồn tổng/tỷ lệ và renderer giữ nguyên; không đổi DB. Test hồi quy đỏ trước sửa, sau sửa route/view model/canvas 19/19 pass; typecheck, lint file sửa và build pass. Local `next start` POST 9 mã trả 200 PNG 1080×1690, đã xem đủ 9 hàng, kể cả 0 VND và khung tổng; mã cũ trả 400. Chờ push và kiểm production.
+
+## 2026-12-09 — ISSUE-070 — Sửa màn hình trắng lúc mở trang
+
+Playwright đã chụp được trang đăng nhập 375px chỉ có nền dù DOM có form: `animate-rise-in` ở opacity 0 trước frame đầu tiên. Bỏ opacity khỏi keyframe, giữ chuyển động transform. Kiểm tra lại 375px và 1440px: trang hiện đầy đủ ngay khi tải, computed opacity 1, không có lỗi JavaScript. Đã thêm E2E hồi quy vào `e2e/ui-quality.spec.ts`.

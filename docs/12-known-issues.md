@@ -1,5 +1,17 @@
 # 12 — Known Issues
 
+## ISSUE-070 — Trang đăng nhập có thể trắng khi hiệu ứng chưa chạy
+
+- **Severity:** P1.
+- **Status:** CLOSED — đã kiểm tra trên localhost ở 375px và 1440px.
+- **Module:** `app/globals.css`, `app/(auth)/login/page.tsx`, layout Sales/Admin.
+- **Description:** Ngay sau khi tải trang, vùng nội dung dùng `animate-rise-in` có thể không hiện, khiến người dùng thấy nền trống.
+- **Expected:** Nội dung đăng nhập và nội dung chính nhìn thấy ngay khi trang tải, kể cả trước khi animation bắt đầu.
+- **Actual:** Playwright chụp ngay sau `networkidle` thấy màn hình chỉ có nền và huy hiệu Next; DOM có form nhưng computed opacity của vùng nội dung là `0`.
+- **Root Cause:** Keyframe `rise-in` bắt đầu với `opacity: 0` và animation dùng fill mode `both`; trước frame đầu tiên hoặc khi animation bị hoãn, cả vùng nội dung bị ẩn.
+- **Fix:** Bỏ thay đổi opacity khỏi keyframe; giữ chuyển động `transform` 260ms. Nội dung luôn có opacity mặc định `1`.
+- **Verification:** Chụp màn hình trước sửa tái hiện nền trống; sau sửa ảnh 375px và 1440px hiện đầy đủ form, computed opacity bằng `1` ngay sau `DOMContentLoaded`, không có lỗi JavaScript. E2E hồi quy được thêm vào `e2e/ui-quality.spec.ts`.
+
 ## ISSUE-065 — SaleWork vẫn chạy lịch nhưng cập nhật không ổn định và thiếu Chị Hương
 
 - **Severity:** P1.

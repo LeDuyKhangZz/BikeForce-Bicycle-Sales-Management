@@ -3221,3 +3221,9 @@ Nguyên nhân đã đối chiếu code và log: ảnh 05/12 hỏi AMIS kỳ `202
 Đã thêm POST `/api/hatde/board/image` dùng JSON n8n đúng 10 `branch_code`, xác thực `x-api-key` như GET, không truy vấn/ghi DB. View model sắp theo doanh thu, dùng tổng/tỷ lệ từ payload. Ảnh 1080×1810 đã kiểm trực quan đủ 10 hàng, top 3 huy chương, khung tổng dưới hàng cuối. 19/19 unit liên quan, typecheck, ESLint file sửa và build pass; HTTP local `next start` trả 200 PNG. Full lint 8 lỗi/2 cảnh báo ngoài phạm vi.
 
 **Next Exact Steps:** (1) Kiểm `git status`; nếu local `main` còn ahead `origin/main`, đăng nhập GitHub trong terminal có tương tác rồi push các commit đang chờ. Giữ nguyên các thay đổi người dùng ngoài task ở `docs/hidden-report-sync.md` và ba nhật ký. (2) Triển khai đúng project Vercel Production: CLI hiện ở `nguyenphust9/phu2`, không thấy deployment domain BikeForce Production trong tài liệu. Không deploy vào project `bikeforce-bicycle` khác domain khi chưa xác định là cùng ứng dụng. (3) Gửi payload n8n thật và kiểm 200 PNG, 10 mã, tổng/tỷ lệ/ngày giờ; sau đó mới đóng ISSUE-067.
+
+## 2026-12-09 — ISSUE-070 — Trang đăng nhập trắng
+
+Người dùng báo localhost trắng. Server trả HTTP 200 nhưng ảnh Playwright 375px tại `networkidle` chỉ có nền; DOM vẫn có form, computed opacity của wrapper bằng 0 vì `rise-in` dùng fill mode `both`. Đã bỏ opacity khỏi keyframe trong `app/globals.css`, giữ transform. Ảnh sau sửa ở 375px/1440px có form và nội dung, opacity 1 ngay sau DOMContentLoaded, không có page error. Đã thêm E2E hồi quy; lần chạy E2E chính thức bị ngắt trước khi có kết quả.
+
+**Next Exact Steps:** chạy E2E `trang đăng nhập hiện ngay`, kiểm tra thay đổi CSS trên production sau khi push; nếu vẫn trắng thì lấy URL và log console của đúng trình duyệt người dùng.
