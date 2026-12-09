@@ -1,5 +1,12 @@
 # BikeForce Project Checklist
 
+## 2026-12-09 — Triển khai DEC-134
+
+- [x] Push commit `601cc06` lên `main`; GitHub báo Vercel deploy thành công.
+- [x] Người dùng xác nhận đã áp SQL migration trên Supabase production.
+- [ ] Xác minh số TikTok/Shopee `/T12` trên ảnh báo cáo production sau đăng nhập và đối chiếu với giao dịch tháng.
+- [ ] Đối chiếu lịch sử migration cloud khi Supabase CLI được đăng nhập lại; CLI hiện trả 401.
+
 ## 2026-12-09 — Tiền nạp Ads theo tháng trên báo cáo Triết (DEC-134)
 
 - [x] Giữ nhãn “Tiền nạp Ads”; view model ảnh/Admin hiển thị số nạp tháng dạng `10.000.000/T12`, sang tháng 1 `/T1`.

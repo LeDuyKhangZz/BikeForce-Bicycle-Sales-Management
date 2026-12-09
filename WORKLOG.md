@@ -1,5 +1,11 @@
 # BikeForce Worklog
 
+## 2026-12-09 — Triển khai tiền nạp Ads theo tháng (DEC-134)
+
+Người dùng xác nhận đã áp SQL migration lên Supabase production. Đã fast-forward `main` tới `601cc06` và push GitHub; GitHub báo Vercel `success — Deployment has completed`. HTTP `/login` production trả 200. Chưa xác minh được ảnh báo cáo sau đăng nhập trong phiên này. Supabase CLI vẫn trả 401 `Invalid access token`, nên trạng thái migration trên cloud chưa được đối chiếu độc lập.
+
+**Next Exact Steps:** mở `/admin/report-previews?ecommerce=1#report-preview` sau khi tải lại trang, xác nhận TikTok và Shopee hiện số nạp tháng dạng `/T12` và khớp tổng giao dịch `DEPOSIT` tháng 12; nếu sai, kiểm tra hàm `get_marketplace_ad_finance_summary()` trên đúng Supabase production.
+
 ## 2026-12-09 — Tiền nạp Ads báo cáo Triết theo tháng (DEC-134)
 
 Theo yêu cầu trực tiếp, giữ nguyên nhãn “Tiền nạp Ads”, đổi hai giá trị TikTok/Shopee trên ảnh Triết và thẻ Admin thành tổng `DEPOSIT` trong tháng Việt Nam, hiển thị `10.000.000/T12`; tháng 1 tự chuyển `/T1`. Migration mới thêm hai dòng `*_MONTH` vào RPC, vẫn giữ tổng lũy kế/lịch sử/số dư. Thiếu dữ liệu tổng tháng hiển thị `—/Tn`, không báo nhầm 0. Unit liên quan 5/5, RLS mới 2/2, typecheck, ESLint các file sửa và production build pass. Full lint còn 8 lỗi/2 cảnh báo cũ ngoài phạm vi. Chuỗi migration local có hai file cùng version `20261105100000`; tạm đổi tên để thử thì tiếp tục dừng ở migration `20261105120000` vì cột `customers.phone_raw` đã tồn tại. Tên file cũ đã khôi phục. Đã áp chính xác SQL migration mới trực tiếp vào database **local để kiểm thử**, chưa ghi version vào registry; RLS mới pass. Test RLS Shopee cũ không chạy do fixture snapshot 03/11/2026 không còn được RPC chấp nhận ngày 09/12/2026. Linked Supabase báo 401 `Invalid access token`; chưa áp migration production hoặc push web vì khi thiếu RPC mới ảnh sẽ hiện `—/Tn`.

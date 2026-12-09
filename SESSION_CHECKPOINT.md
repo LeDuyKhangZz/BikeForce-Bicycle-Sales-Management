@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-09 — Cập nhật triển khai DEC-134
+
+Người dùng xác nhận đã áp SQL migration trên Supabase production. Commit `601cc06` đã lên `main`; GitHub status của commit báo Vercel `success — Deployment has completed`, `/login` production trả HTTP 200. Chưa kiểm trực tiếp ảnh report vì trang Admin yêu cầu phiên đăng nhập. Supabase CLI còn 401 nên chưa đối chiếu migration registry cloud.
+
+**Next Exact Steps:** kiểm ảnh Triết tại `/admin/report-previews?ecommerce=1#report-preview` sau refresh, xem cả TikTok/Shopee hiển thị tổng tháng `/T12`; đối chiếu số với `DEPOSIT` tháng 12. Sau khi có Supabase CLI login, kiểm migration registry và xử lý chuỗi migration trùng version ở local.
+
 ## 2026-12-09 — DEC-134 — Tiền nạp Ads Triết theo tháng
 
 Người dùng yêu cầu giữ nguyên nhãn Tiền nạp Ads, chỉ đổi số 242.200.000 đ lũy kế thành tổng số nạp trong tháng dạng `10.000.000/T12`; qua tháng 1 tự tính riêng và hiển thị `/T1`. Đã sửa `lib/reports/ad-finance.ts`, thêm migration `20261209090000_marketplace_ad_top_up_monthly_summary.sql`, unit và RLS test. Form vẫn thấy tổng lũy kế/lịch sử; hai ô ảnh/Admin lấy dòng `*_MONTH`. Nếu RPC chưa nâng cấp, giá trị `—/Tn`. Unit liên quan 5/5, RLS mới 2/2, typecheck, lint file sửa, build production pass; full lint còn 8 lỗi/2 cảnh báo cũ.
