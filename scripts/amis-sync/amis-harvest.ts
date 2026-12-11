@@ -25,6 +25,7 @@ import { actReportParametersFromBody } from '../../lib/amis/act-report-parameter
 import { isJwtSessionUsable } from '../../lib/amis/jwt-session';
 import { ensureSelected } from '../../lib/amis/ensure-selected';
 import { runOptionalDebtAgeSync } from '../../lib/amis/optional-debt-age-sync';
+import { openMisaReportParameters } from '../../lib/amis/survey-overlay';
 import { formatVietnamShortDate, getVietnamCurrentMonth, getVietnamMonthRange } from '../../lib/date';
 import { sendTelegramAlert } from './telegram-alert';
 import { scrapeReceivableEmployeeSummaries } from './receivable-report-scraper';
@@ -117,7 +118,10 @@ async function harvestCrm(ctx: BrowserContext, page: Page, got: Harvested): Prom
   ctx.on('request', (req) => {
     if (!CRM_TARGET.test(req.url())) return;
     const auth = req.headers()['authorization'] ?? '';
-    if (auth.startsWith('Bearer ')) got.crmToken = auth.slice(7);
+    if (auth.startsWith('Bearer ')) {
+      const token = auth.slice(7);
+      if (isJwtSessionUsable(token)) got.crmToken = token;
+    }
   });
 
   console.log('\n[1/2] CRM — amisapp.misa.vn');
@@ -161,7 +165,7 @@ async function selectActMonth(page: Page, month: string): Promise<void> {
   const range = getVietnamMonthRange(month);
   if (range === null) throw new Error(`Ky bao cao khong hop le: ${month}`);
 
-  await page.getByRole('button', { name: /Chọn tham số/i }).first().click({ timeout: 60_000 });
+  await openMisaReportParameters(page);
   const dateInputs = page.locator('input[placeholder="DD/MM/YYYY"]:visible');
   await dateInputs.first().waitFor({ state: 'visible', timeout: 30_000 });
 

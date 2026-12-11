@@ -1,5 +1,13 @@
 # BikeForce Project Checklist
 
+## 2026-12-11 — ISSUE-072: Tin Telegram lỗi đồng bộ
+
+- [x] Thay log kỹ thuật trong tin bằng giờ, nguyên nhân, hướng dẫn và lưu ý số liệu có thể cũ.
+- [x] Giữ log chi tiết trên máy, không gửi secret/stdout/stderr/exit code vào Telegram.
+- [x] Smoke test HTTP giả: 3 trường hợp PASS; không gửi cảnh báo giả qua Telegram thật.
+- [x] Trước khi push: test MISA/JWT 3/3 và typecheck pass; full lint còn 8 lỗi/2 cảnh báo cũ, build lỗi tải Google Inter.
+- [ ] Xác nhận tin hiển thị thực tế khi có lỗi đồng bộ mới.
+
 ## 2026-12-09 — Triển khai DEC-134
 
 - [x] Push commit `601cc06` lên `main`; GitHub báo Vercel deploy thành công.
@@ -1910,3 +1918,9 @@ Kiểm chứng ban đầu: 7/7 test tích hợp HTTP giả lập đạt. Chưa x
 - [x] Tái hiện màn hình trắng trên Playwright trước sửa, xác định `animate-rise-in` có opacity 0.
 - [x] Bỏ opacity khỏi animation; kiểm tra trang đăng nhập 375px/1440px hiện ngay sau tải.
 - [ ] Chạy E2E hồi quy chính thức trên ba project sau khi môi trường E2E sẵn sàng.
+# 2026-12-11 — ISSUE-071: đồng bộ AMIS/CRM
+
+- [x] Xác định hai lỗi độc lập từ log: khảo sát MISA chặn click; CRM JWT hết hạn.
+- [x] Sửa thao tác khảo sát và kiểm tra hạn JWT; test Chromium/JWT 3/3, typecheck, ESLint file sửa pass.
+- [x] Làm mới CRM/ACT token từ Chrome profile chung; lượt lịch 19:11–19:12 ghi AMIS 15 dòng, SaleWork 13 tài khoản, CRM 2 nhân viên, `exit=0`.
+- [ ] Build production; lượt hiện tại thất bại vì không tải được Google Inter.

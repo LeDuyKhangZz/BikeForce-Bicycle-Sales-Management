@@ -1,5 +1,9 @@
 # 08 — Testing Strategy
 
+## 11/12/2026 — Hồi quy widget khảo sát MISA (ISSUE-071)
+
+`lib/amis/survey-overlay.test.ts` dựng DOM thật trong Chromium: khảo sát phủ lên nút khiến Playwright click timeout; `openMisaReportParameters()` kích hoạt nút thành công cả khi thanh ứng dụng nổi xuất hiện sau đó. Unit JWT hiện có kiểm tra token hết hạn bị từ chối. Việc test UI này không thay thế lượt đồng bộ AMIS/CRM thật sau khi đăng nhập lại.
+
 ## 09/12/2026 — Hồi quy tiền nạp Ads theo tháng (DEC-134)
 
 Unit `lib/reports/ad-finance.test.ts` xác nhận nhãn giữ nguyên, số hiển thị `/T12`, qua mốc 00:00 Việt Nam ngày 01/01 chuyển `/T1`, nguồn thiếu hiện `—/T1` và tổng lũy kế không bị thay. RLS `tests/rls/marketplace-ad-top-up-monthly.rls.test.ts` xác nhận chỉ cộng `DEPOSIT` trong tháng, bỏ giao dịch tháng trước và `OPENING_BALANCE`, Admin/service role đọc được còn Sales/anon bị chặn.

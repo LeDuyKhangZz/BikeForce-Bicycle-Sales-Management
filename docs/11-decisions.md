@@ -2630,6 +2630,11 @@ credential; gửi Telegram mỗi giờ — gây spam khi lỗi chưa được x�
 trạng thái chống spam bị Git bỏ qua. Không đổi database, RLS hoặc dữ liệu báo cáo.
 **Status:** APPROVED
 
+**Cập nhật 2026-12-11:** Wrapper của lịch đồng bộ gửi mỗi lần chạy thất bại một tin ngắn bằng tiếng Việt:
+giờ, nguyên nhân dễ hiểu, hành động cần làm và cảnh báo ảnh có thể dùng số liệu cũ. Không đính kèm
+stdout/stderr, stack trace hay exit code; các chi tiết này vẫn ở log cục bộ. Cảnh báo Telegram
+trong harvester độc lập vẫn giữ cơ chế chống lặp của DEC-081.
+
 ## DEC-077 — Tổng kết tháng dùng dữ liệu nguồn đã lọc theo tháng, không dùng báo cáo ngày tự nhập
 
 **Date:** 2026-09-10

@@ -1,5 +1,29 @@
 # 12 — Known Issues
 
+## ISSUE-072 — Tin Telegram lỗi đồng bộ quá khó đọc
+
+- **Severity:** P2.
+- **Status:** CLOSED — 2026-12-11.
+- **Module:** `scripts/sync-all-reports-hidden.ps1`.
+- **Description:** Người dùng nhận tin đồng bộ lỗi chứa nhiều dòng kỹ thuật và không biết cần làm gì.
+- **Expected:** Tin nêu thời gian, nguyên nhân dễ hiểu và bước xử lý; chi tiết kỹ thuật nằm trong log.
+- **Actual:** Wrapper gửi tên task, exit code và tối đa 3.200 ký tự stdout/stderr vào Telegram.
+- **Root Cause:** Nội dung thông báo dùng trực tiếp phần cuối log thay cho hướng dẫn vận hành.
+- **Fix:** Phân loại lỗi phiên MISA và widget MISA; gửi tin ngắn tiếng Việt, hướng dẫn đăng nhập lại hoặc chờ thử lại. Lỗi khác có hướng dẫn gửi tin để kiểm tra. Giữ log đầy đủ tại máy.
+- **Verification:** `scripts/test-hidden-sync.ps1` dùng HTTP giả: thành công không gửi, lỗi phiên MISA gửi hướng dẫn dễ hiểu không lộ secret/log, exception vẫn báo lỗi; 3 trường hợp PASS. Chưa gửi tin Telegram thật vì sẽ gây cảnh báo giả.
+
+## ISSUE-071 — Đồng bộ AMIS bị widget khảo sát chặn và phiên CRM hết hạn
+
+- **Severity:** P1.
+- **Status:** CLOSED — lượt lịch 19:11–19:12 ngày 11/12/2026 hoàn tất `exit=0`.
+- **Module:** `scripts/amis-sync/amis-harvest.ts`, đồng bộ AMIS/CRM theo lịch.
+- **Description:** Lịch 10 phút ngày 11/12/2026 ghi SaleWork nhưng AMIS và CRM thất bại, khiến ảnh telesale ghép số liệu khác thời điểm.
+- **Expected:** Widget khảo sát không chặn chọn tham số; token CRM hết hạn được nhận diện và báo cần đăng nhập, không báo giả `token=OK`.
+- **Actual:** Lượt 18:41–18:45 ghi 13 tài khoản SaleWork; `misasurvey` chặn nút “Chọn tham số” trong 60 giây; CRM trả 401/403 vì token lưu đã hết hạn lúc 09:11 giờ Việt Nam; toàn lượt `exit=1`.
+- **Root Cause:** Playwright click bị lớp khảo sát bắt sự kiện chuột; request CRM vẫn mang token JWT đã hết hạn và harvester chỉ kiểm tra có chuỗi `Bearer`.
+- **Fix:** Chờ nút “Chọn tham số” hiển thị/bật rồi kích hoạt trực tiếp sự kiện click của nút trong DOM; hai widget nổi `misasurvey` và `MISAAppEmbed_Container` không thể chặn thao tác này. Chỉ nhận token CRM từ request khi JWT còn hạn. Phiên MISA hết hạn vẫn cần đăng nhập lại trong profile Chrome dùng chung.
+- **Verification:** Test Chromium tái hiện khảo sát và thanh ứng dụng nổi chặn click, sau sửa nút và input được thao tác; unit JWT 3/3, typecheck và ESLint file sửa pass. CRM-only làm mới token đến 10:56 ngày 12/12; `fetch_call_statistics.py` chạy thật HTTP 200 và ghi 2 dòng CRM (Vy 76, Hằng 51). Lượt tự động 19:11–19:12 ghi AMIS 15 dòng/12 cột, SaleWork 13 tài khoản, CRM 2 nhân viên và `exit=0`. Báo cáo tuổi nợ phụ còn cảnh báo “dòng tổng không đủ cột (0)” (ISSUE-066) nhưng không chặn đồng bộ chính. `next build` thất bại do không tải được Google Inter từ mạng; lint toàn repo còn 8 lỗi/2 cảnh báo ngoài file sửa.
+
 ## ISSUE-070 — Trang đăng nhập có thể trắng khi hiệu ứng chưa chạy
 
 - **Severity:** P1.

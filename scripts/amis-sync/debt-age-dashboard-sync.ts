@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { ensureSelected } from '../../lib/amis/ensure-selected';
+import { openMisaReportParameters } from '../../lib/amis/survey-overlay';
 import { getVietnamCurrentMonth } from '../../lib/date';
 
 const REPORT_URL =
@@ -33,7 +34,7 @@ export async function syncDebtAgeDashboard(page: Page): Promise<DebtAgeValues> {
   if (!target || !secret) throw new Error('Thiếu cấu hình URL hoặc secret đồng bộ Dashboard.');
 
   await page.goto(REPORT_URL, { waitUntil: 'domcontentloaded', timeout: 90_000 });
-  await page.getByRole('button').filter({ hasText: /tham/i }).first().click({ timeout: 60_000 });
+  await openMisaReportParameters(page);
 
   const selectAll = page.locator('label.con-ms-checkbox:visible').first();
   await selectAll.waitFor({ state: 'visible', timeout: 30_000 });

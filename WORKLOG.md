@@ -1,5 +1,11 @@
 # BikeForce Worklog
 
+## 2026-12-11 — ISSUE-072: Tin Telegram đồng bộ dễ hiểu
+
+Người dùng cho biết tin lỗi cũ quá dài và khó đọc. Đã đổi wrapper gửi tin tiếng Việt gồm giờ, nguyên nhân, việc cần làm và lưu ý ảnh có thể dùng số liệu cũ; log kỹ thuật chỉ lưu tại máy. Lỗi phiên MISA hướng dẫn đăng nhập lại, lỗi widget hướng dẫn chờ lượt thử lại, lỗi khác hướng dẫn gửi tin để kiểm tra. Smoke test HTTP giả 3 trường hợp PASS; không gửi cảnh báo giả qua Telegram thật. Trước đó lượt lịch 19:12 đã `exit=0`; chưa có lỗi thật mới để quan sát tin thực tế. Trước khi push, test MISA/JWT 3/3 và typecheck pass; full lint còn 8 lỗi/2 cảnh báo cũ ở file khác, build lỗi không tải được Google Inter.
+
+**Next Exact Steps:** khi có lần lỗi thật tiếp theo, xác nhận Telegram hiển thị đủ dấu tiếng Việt và hướng dẫn phù hợp; nếu máy tắt hoặc task không khởi chạy thì cần watchdog độc lập để phát hiện.
+
 ## 2026-12-09 — Triển khai tiền nạp Ads theo tháng (DEC-134)
 
 Người dùng xác nhận đã áp SQL migration lên Supabase production. Đã fast-forward `main` tới `601cc06` và push GitHub; GitHub báo Vercel `success — Deployment has completed`. HTTP `/login` production trả 200. Chưa xác minh được ảnh báo cáo sau đăng nhập trong phiên này. Supabase CLI vẫn trả 401 `Invalid access token`, nên trạng thái migration trên cloud chưa được đối chiếu độc lập.
@@ -4365,3 +4371,8 @@ N8n hiện gửi 9 mã chính thức, nhưng schema cũ vẫn đòi `tong_hop_lo
 ## 2026-12-09 — ISSUE-070 — Sửa màn hình trắng lúc mở trang
 
 Playwright đã chụp được trang đăng nhập 375px chỉ có nền dù DOM có form: `animate-rise-in` ở opacity 0 trước frame đầu tiên. Bỏ opacity khỏi keyframe, giữ chuyển động transform. Kiểm tra lại 375px và 1440px: trang hiện đầy đủ ngay khi tải, computed opacity 1, không có lỗi JavaScript. Đã thêm E2E hồi quy vào `e2e/ui-quality.spec.ts`.
+# 2026-12-11 — ISSUE-071: AMIS survey và phiên CRM hết hạn
+
+Log lịch 18:41–18:45 xác nhận SaleWork ghi 13 tài khoản, AMIS timeout vì `misasurvey` che nút, CRM dùng token hết hạn. Đã sửa thao tác với widget và chỉ nhận JWT CRM còn hạn; test Chromium + JWT 3/3, typecheck, ESLint file sửa pass. Build chưa pass do môi trường không tải được Google Inter.
+
+**Hoàn tất 19:12:** nút tham số dùng DOM click và CSS bỏ bắt sự kiện cho hai widget MISA; token CRM/ACT được làm mới tự động. Lượt lịch ghi AMIS 15 dòng/12 cột, SaleWork 13 tài khoản, CRM 2 nhân viên, `exit=0`. Tuổi nợ phụ còn cảnh báo 0 cột (ISSUE-066), không chặn nguồn chính. Full lint còn 8 lỗi/2 cảnh báo cũ; build thất bại tải Google Inter.

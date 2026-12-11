@@ -1,5 +1,21 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-11 — ISSUE-072: Rút gọn cảnh báo Telegram
+
+Wrapper `scripts/sync-all-reports-hidden.ps1` gửi tin tiếng Việt dễ hiểu khi lần đồng bộ thất bại; log chi tiết vẫn ở `logs/auto-sync.log`. Có phân loại phiên MISA hết hạn và widget chắn thao tác; lỗi khác có hướng dẫn kiểm tra. Test giả lập ở `scripts/test-hidden-sync.ps1` PASS 3 trường hợp, dùng thư mục log riêng để không tranh lock với task thật. Không gửi tin Telegram thật để tránh báo động giả.
+
+**Next Exact Steps:** theo dõi lần lỗi thật để xác nhận tin hiển thị đúng dấu và hành động; nếu muốn cảnh báo cả khi máy/tác vụ ngừng chạy, thiết kế watchdog ngoài máy. Đối chiếu ảnh Vy theo checkpoint ISSUE-071; build/lint toàn repo còn hạn chế đã ghi ở đó.
+
+## 2026-12-11 — ISSUE-071: AMIS survey và CRM token hết hạn
+
+SaleWork tự động ghi 13 tài khoản lúc 18:45. AMIS lỗi do `.misasurvey` chặn nút “Chọn tham số”; CRM JWT lưu hết hạn lúc 09:11. Sửa harvester để click xuyên widget và chỉ giữ Bearer JWT còn hạn. Test Chromium/JWT 3/3, typecheck, ESLint file sửa pass. Build thất bại do không tải được Google Inter. Chưa xác nhận ba nguồn đồng bộ thành công sau sửa.
+
+CRM-only đã tự lấy token mới còn hạn đến 10:56 ngày 12/12; `fetch_call_statistics.py` chạy thật HTTP 200 và ghi 2 dòng CRM (Vy 76, Hằng 51) vào Supabase. Nhánh Kế toán còn chờ lịch tự động hoàn tất để kiểm tra lỗi tiếp theo; thử thủ công lúc 19:02 dừng đúng do lock của lượt lịch 19:01. Lint toàn repo còn 8 lỗi/2 cảnh báo ngoài file sửa.
+
+**Kết quả 19:12:** lượt lịch tự động sau sửa hoàn tất `exit=0`: AMIS 15 dòng/12 cột, SaleWork 13 tài khoản, CRM 2 nhân viên. Token CRM/ACT mới còn hạn lần lượt đến 10:56/10:57 ngày 12/12. Tuổi nợ phụ vẫn cảnh báo 0 cột (ISSUE-066), không chặn ba nguồn chính. ISSUE-071 đã CLOSED.
+
+**Next Exact Steps cập nhật:** mở lại ảnh Vy để đối chiếu mốc MISA và ba chỉ số CRM với snapshot 19:12; tiếp tục xử lý ISSUE-066 riêng nếu cần tuổi nợ. Khi mạng cho phép tải Google Inter, chạy lại `npm run build`; full lint hiện còn 8 lỗi/2 cảnh báo cũ ngoài file sửa.
+
 ## 2026-12-09 — Cập nhật triển khai DEC-134
 
 Người dùng xác nhận đã áp SQL migration trên Supabase production. Commit `601cc06` đã lên `main`; GitHub status của commit báo Vercel `success — Deployment has completed`, `/login` production trả HTTP 200. Chưa kiểm trực tiếp ảnh report vì trang Admin yêu cầu phiên đăng nhập. Supabase CLI còn 401 nên chưa đối chiếu migration registry cloud.

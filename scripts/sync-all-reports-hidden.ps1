@@ -1,11 +1,12 @@
-param(
+﻿param(
     [string]$BatchPath = (Join-Path $PSScriptRoot 'sync-all-reports.bat'),
+    [string]$LogDirectory = (Join-Path (Split-Path $PSScriptRoot -Parent) 'logs'),
     [switch]$NoTelegram
 )
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
-$logDirectory = Join-Path $projectRoot 'logs'
+$logDirectory = $LogDirectory
 $logPath = Join-Path $logDirectory 'auto-sync.log'
 $taskName = 'BikeForce - Auto Sync Reports'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -26,6 +27,25 @@ function Protect-Text([string]$value) {
 
 function Write-Log([string]$value) {
     [System.IO.File]::AppendAllText($logPath, ((Protect-Text $value) + [Environment]::NewLine), $utf8)
+}
+
+function Get-FailureGuidance([string]$output) {
+    if ($output -match 'Phiên AMIS đã hết hạn|phien AMIS da het han') {
+        return @{
+            Reason = 'Phiên đăng nhập MISA đã hết hạn.'
+            Action = 'Mở Chrome MISA trên máy này và đăng nhập lại. Hệ thống sẽ tự thử lại sau khoảng 10 phút.'
+        }
+    }
+    if ($output -match 'intercepts pointer events') {
+        return @{
+            Reason = 'MISA chưa trả đủ dữ liệu trong lần đồng bộ này.'
+            Action = 'Hệ thống sẽ tự thử lại sau khoảng 10 phút. Nếu tiếp tục nhận tin này, hãy gửi lại tin nhắn để kiểm tra.'
+        }
+    }
+    return @{
+        Reason = 'Một hoặc nhiều nguồn dữ liệu chưa cập nhật được.'
+        Action = 'Hệ thống sẽ tự thử lại sau khoảng 10 phút. Nếu tiếp tục nhận tin này, hãy gửi lại tin nhắn để kiểm tra.'
+    }
 }
 
 try {
@@ -92,9 +112,8 @@ try {
 try {
     if ($exitCode -ne 0 -and -not $NoTelegram) {
         if (-not $env:TELEGRAM_BOT_TOKEN -or -not $env:TELEGRAM_CHAT_ID) { throw 'Telegram configuration missing.' }
-        $detail = Protect-Text $detail
-        if ($detail.Length -gt 3200) { $detail = '[Log tail] ' + $detail.Substring($detail.Length - 3200) }
-        $message = "BIKEFORCE SYNC ERROR`nTime: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz')`nTask: $taskName`nExit: $exitCode`n$detail"
+        $guidance = Get-FailureGuidance $detail
+        $message = "⚠️ BikeForce: Đồng bộ dữ liệu chưa hoàn tất.`nLúc: $(Get-Date -Format 'dd/MM/yyyy HH:mm')`nNguyên nhân: $($guidance.Reason)`nBạn cần làm: $($guidance.Action)`nSố liệu trên ảnh có thể chưa mới."
         $body = @{ chat_id = $env:TELEGRAM_CHAT_ID; text = $message } | ConvertTo-Json -Compress
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $response = Invoke-RestMethod -Uri ('https://api.telegram.org/bot' + $env:TELEGRAM_BOT_TOKEN + '/sendMessage') -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 15

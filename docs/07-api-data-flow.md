@@ -1,5 +1,9 @@
 # 07 — API & Data Flow
 
+## 11/12/2026 — Nhận diện phiên MISA hết hạn khi đồng bộ (ISSUE-071)
+
+Harvester tự động bỏ qua Bearer JWT CRM đã hết hạn thay vì báo `token=OK` chỉ vì request có header. Nút “Chọn tham số” Kế toán được kích hoạt sau khi hiển thị/bật bằng DOM click để các widget nổi của MISA không chặn thao tác. SaleWork vẫn đồng bộ độc lập; CRM/AMIS cần phiên đăng nhập MISA còn hiệu lực để lấy dữ liệu mới.
+
 ## 09/12/2026 — Dữ liệu Ads theo tháng (DEC-134)
 
 `getAdFinanceRows()` gọi RPC `get_marketplace_ad_finance_summary()`. Bên cạnh dòng tổng lũy kế và lịch sử, RPC trả `TIKTOK_MONTH`/`SHOPEE_MONTH` từ toàn bộ giao dịch `DEPOSIT` trong tháng Việt Nam hiện tại. `buildAdFinanceViewModel()` dùng hai dòng này cho thẻ báo cáo Triết, ghép hậu tố `/T<n>` theo `getVietnamCurrentMonth()`. Endpoint ảnh n8n và trang preview Admin dùng chung view model; form nhập Ads vẫn lấy dòng tổng lũy kế.
