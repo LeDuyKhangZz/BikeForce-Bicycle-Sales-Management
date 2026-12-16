@@ -1924,3 +1924,14 @@ Kiểm chứng ban đầu: 7/7 test tích hợp HTTP giả lập đạt. Chưa x
 - [x] Sửa thao tác khảo sát và kiểm tra hạn JWT; test Chromium/JWT 3/3, typecheck, ESLint file sửa pass.
 - [x] Làm mới CRM/ACT token từ Chrome profile chung; lượt lịch 19:11–19:12 ghi AMIS 15 dòng, SaleWork 13 tài khoản, CRM 2 nhân viên, `exit=0`.
 - [ ] Build production; lượt hiện tại thất bại vì không tải được Google Inter.
+
+## 2026-12-16 — ISSUE-073: POST ảnh Hạt Dẻ đổi Vinhomes Q9
+
+- [x] Xác định 400 do enum POST còn `405_pham_van_dong`; payload một dòng cũng thiếu tám mã.
+- [x] Đổi danh mục và tên trên ảnh sang `vinhomes_q9` / `Vinhomes Q9`; giữ GET và dữ liệu snapshot lịch sử.
+- [x] JSON 400 chỉ rõ `details[].path`; thêm path `body` khi JSON không parse được.
+- [x] Test POST đủ chín mã với revenue/transactions bằng 0, tỷ lệ âm; 17/17 test liên quan và typecheck pass.
+- [x] Render và xem PNG thật 1080×1690 đủ chín hàng.
+- [x] HTTP local POST đủ chín mã trả 200 PNG 1080×1690; body một mã trả 400 với danh sách mã thiếu.
+- [ ] Build production: môi trường hiện không tải được Google Inter; chạy lại khi có kết nối.
+- [ ] Smoke production với key n8n sau khi deploy bản sửa.

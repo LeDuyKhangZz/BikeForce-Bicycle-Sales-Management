@@ -3255,3 +3255,9 @@ Nguyên nhân đã đối chiếu code và log: ảnh 05/12 hỏi AMIS kỳ `202
 Người dùng báo localhost trắng. Server trả HTTP 200 nhưng ảnh Playwright 375px tại `networkidle` chỉ có nền; DOM vẫn có form, computed opacity của wrapper bằng 0 vì `rise-in` dùng fill mode `both`. Đã bỏ opacity khỏi keyframe trong `app/globals.css`, giữ transform. Ảnh sau sửa ở 375px/1440px có form và nội dung, opacity 1 ngay sau DOMContentLoaded, không có page error. Đã thêm E2E hồi quy; lần chạy E2E chính thức bị ngắt trước khi có kết quả.
 
 **Next Exact Steps:** chạy E2E `trang đăng nhập hiện ngay`, kiểm tra thay đổi CSS trên production sau khi push; nếu vẫn trắng thì lấy URL và log console của đúng trình duyệt người dùng.
+
+## 2026-12-16 — ISSUE-073 / DEC-135: Ảnh Hạt Dẻ Vinhomes Q9
+
+Đã sửa danh mục riêng của POST `/api/hatde/board/image`: `vinhomes_q9` thay `405_pham_van_dong`, hiển thị Vinhomes Q9. GET/snapshot SQL độc lập, không thay DB hay xóa lịch sử. JSON lỗi có `details[].path`, kể cả lỗi parse ở `body`. 17/17 unit và typecheck pass; HTTP local POST đủ chín mã trả 200 PNG 1080×1690, body một mã trả 400 với path `p_branches`; ảnh thật đã xem. Build bị chặn do Google Inter không tải được; full lint có 8 lỗi/2 cảnh báo cũ, lint file sửa pass.
+
+**Next Exact Steps:** khi có mạng, chạy lại `npm.cmd run build`; deploy đúng project BikeForce Vercel, rồi gửi payload n8n đủ chín mã với header `x-api-key` và xác nhận HTTP 200 `image/png`. Không áp migration cho thay đổi POST này. Giữ nguyên các thay đổi có sẵn của người dùng trong các nhật ký và `docs/hidden-report-sync.md`.

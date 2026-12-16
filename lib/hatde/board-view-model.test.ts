@@ -4,7 +4,7 @@ import { buildHatdeBoardViewModel } from './board-view-model';
 import { hatdeBoardImageSchema } from '@/lib/validation/hatde-board-image';
 
 const codes = [
-  'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', '405_pham_van_dong',
+  'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', 'vinhomes_q9',
   'passio_dong_den', '333_nguyen_thi_thap', '77_oik_q11',
   '157_duong_so_1', 'bep_trung_tam',
 ];
@@ -32,6 +32,7 @@ describe('buildHatdeBoardViewModel', () => {
     expect(result.totalRevenueDisplay).toBe('531.000 VND');
     expect(result.totalTransactionsDisplay).toBe('9');
     expect(result.branches).toHaveLength(9);
+    expect(result.branches).toContainEqual(expect.objectContaining({ code: 'vinhomes_q9', name: 'Vinhomes Q9' }));
     expect(result.branches[0]).toMatchObject({ rank: 1, code: '157_duong_so_1', name: '157 ĐƯỜNG SỐ 1' });
     expect(result.branches[1]).toMatchObject({
       rank: 2,

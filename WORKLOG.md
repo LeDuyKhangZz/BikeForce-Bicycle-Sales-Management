@@ -4376,3 +4376,9 @@ Playwright đã chụp được trang đăng nhập 375px chỉ có nền dù DO
 Log lịch 18:41–18:45 xác nhận SaleWork ghi 13 tài khoản, AMIS timeout vì `misasurvey` che nút, CRM dùng token hết hạn. Đã sửa thao tác với widget và chỉ nhận JWT CRM còn hạn; test Chromium + JWT 3/3, typecheck, ESLint file sửa pass. Build chưa pass do môi trường không tải được Google Inter.
 
 **Hoàn tất 19:12:** nút tham số dùng DOM click và CSS bỏ bắt sự kiện cho hai widget MISA; token CRM/ACT được làm mới tự động. Lượt lịch ghi AMIS 15 dòng/12 cột, SaleWork 13 tài khoản, CRM 2 nhân viên, `exit=0`. Tuổi nợ phụ còn cảnh báo 0 cột (ISSUE-066), không chặn nguồn chính. Full lint còn 8 lỗi/2 cảnh báo cũ; build thất bại tải Google Inter.
+
+## 2026-12-16 — ISSUE-073: đổi mã ảnh Hạt Dẻ sang Vinhomes Q9
+
+POST `/api/hatde/board/image` trả 400 khi n8n gửi `vinhomes_q9` vì enum bắt buộc còn `405_pham_van_dong`. Payload chỉ có một dòng như ví dụ cũng trả 400 vì `p_branches` phải có đủ chín dòng. Đã đổi danh mục/mapping ảnh sang `vinhomes_q9` / `Vinhomes Q9`, thêm path `body` cho lỗi JSON hỏng. Revenue/transactions bằng 0 và tỷ lệ âm vốn đã hợp lệ, giữ nguyên. Luồng GET/snapshot DB tách riêng, không có mã 405 trong constraint/RPC hiện tại; không cần migration, dữ liệu lịch sử không bị thay đổi.
+
+Kiểm chứng: 17/17 unit route/view model, typecheck và ESLint file sửa pass. HTTP local POST đủ chín mã trả 200 `image/png` 1080×1690; POST một mã trả 400 với path `p_branches` và tám mã thiếu. Đã xem ảnh đủ chín hàng, Vinhomes Q9, tổng 4.131.000 VND/75 giao dịch và tỷ lệ âm. Build Turbopack chưa pass vì môi trường không tải được Google Inter; full lint vẫn 8 lỗi/2 cảnh báo cũ ngoài phạm vi. Chưa gọi production bằng key n8n.

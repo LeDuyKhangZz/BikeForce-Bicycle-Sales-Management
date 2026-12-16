@@ -45,7 +45,7 @@ function request(apiKey: string | null = API_KEY) {
 }
 
 const branchCodes = [
-  'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', '405_pham_van_dong',
+  'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', 'vinhomes_q9',
   'passio_dong_den', '333_nguyen_thi_thap', '77_oik_q11',
   '157_duong_so_1', 'bep_trung_tam',
 ];
@@ -224,7 +224,54 @@ describe('POST /api/hatde/board/image', () => {
       body: '{',
     }));
     expect(response.status).toBe(400);
-    expect((await response.json()).error).toContain('JSON');
+    const result = await response.json();
+    expect(result.error).toContain('JSON');
+    expect(result.details).toContainEqual({ path: 'body', message: 'Body phải là JSON hợp lệ.' });
+  });
+
+  it('nhận payload ngày 16/12 đủ 9 mã mới, số 0 và tỷ lệ âm', async () => {
+    const body = postBody();
+    body.p_report_date = '2026-12-16';
+    body.p_report_time = '18:02';
+    body.p_total_revenue = 4_131_000;
+    body.p_total_transactions = 75;
+    body.p_branches[0] = {
+      branch_code: 'lotte_2310', revenue: 457_000, transactions: 11,
+      vs_yesterday: -62.5, vs_last_week: -47.9,
+    };
+    const response = await POST(postRequest(body));
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('image/png');
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1690);
+    expect(mocks.draw.mock.calls[0]?.[1].branches).toContainEqual(expect.objectContaining({
+      code: 'vinhomes_q9', name: 'Vinhomes Q9', revenueDisplay: '0 VND',
+    }));
+    expect(mocks.draw.mock.calls[0]?.[1].branches).toContainEqual(expect.objectContaining({
+      code: 'lotte_2310', vsYesterday: { value: -62.5, display: '-62,5%', direction: 'DOWN' },
+      vsLastWeek: { value: -47.9, display: '-47,9%', direction: 'DOWN' },
+    }));
+  });
+
+  it('trả path trường sai và từ chối mã 405 cũ', async () => {
+    const body = postBody();
+    body.p_branches = body.p_branches.map((branch, index) =>
+      index === 3 ? { ...branch, branch_code: '405_pham_van_dong' } : branch);
+    const response = await POST(postRequest(body));
+    expect(response.status).toBe(400);
+    expect((await response.json()).details).toContainEqual({
+      path: 'p_branches.3.branch_code', message: 'Mã chi nhánh không hợp lệ.',
+    });
+  });
+
+  it('trả path cụ thể khi doanh thu chi nhánh âm', async () => {
+    const body = postBody();
+    body.p_branches = body.p_branches.map((branch, index) =>
+      index === 4 ? { ...branch, revenue: -1 } : branch);
+    const response = await POST(postRequest(body));
+    expect(response.status).toBe(400);
+    expect((await response.json()).details).toEqual(expect.arrayContaining([
+      expect.objectContaining({ path: 'p_branches.4.revenue' }),
+    ]));
   });
 
   it('báo cụ thể mã chi nhánh thiếu và trùng', async () => {

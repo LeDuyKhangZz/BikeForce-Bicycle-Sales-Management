@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-135 — Đổi chi nhánh trên ảnh POST Hạt Dẻ sang Vinhomes Q9
+
+- **Date:** 2026-12-16.
+- **Decision:** Danh mục chín mã bắt buộc của POST `/api/hatde/board/image` thay `405_pham_van_dong` bằng `vinhomes_q9`, tên ảnh `Vinhomes Q9`. Tiếp tục nhận doanh thu và giao dịch bằng 0, tỷ lệ so sánh âm. Trả path trường sai trong JSON 400, kể cả body không phải JSON hợp lệ.
+- **Reason:** n8n đã đổi chi nhánh; enum POST cũ từ chối mã mới dù đủ chín dòng.
+- **Alternatives:** Đổi danh mục snapshot DB cùng lúc sẽ ảnh hưởng luồng GET và dữ liệu lịch sử, trong khi POST dựng ảnh trực tiếp không dùng DB.
+- **Impact:** Chỉ đổi hợp đồng POST, mapping ảnh và test. GET, bảng snapshot, constraint và RPC giữ nguyên; không xoá dữ liệu lịch sử, không cần migration.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 16/12/2026.
+
 ## DEC-134 — Tiền nạp Ads trên báo cáo Triết theo tháng Việt Nam
 
 - **Date:** 2026-12-09.

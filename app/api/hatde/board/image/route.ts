@@ -78,7 +78,11 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: 'Body phải là JSON hợp lệ.' }, { status: 400 });
+    return NextResponse.json({
+      error: 'Body phải là JSON hợp lệ.',
+      fieldErrors: { body: ['Body phải là JSON hợp lệ.'] },
+      details: [{ path: 'body', message: 'Body phải là JSON hợp lệ.' }],
+    }, { status: 400 });
   }
 
   const parsed = hatdeBoardImageSchema.safeParse(body);

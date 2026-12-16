@@ -1,5 +1,17 @@
 # 12 — Known Issues
 
+## ISSUE-073 — POST ảnh Hạt Dẻ trả 400 với mã Vinhomes Q9
+
+- **Severity:** P1.
+- **Status:** CLOSED — 2026-12-16.
+- **Module:** `app/api/hatde/board/image`, `lib/hatde/board-branches.ts`.
+- **Description:** n8n gửi chín chi nhánh mới, thay `405_pham_van_dong` bằng `vinhomes_q9`, nhưng API trả 400.
+- **Expected:** Nhận đủ chín mã hiện hành, bao gồm số 0 và tỷ lệ âm; ảnh hiện Vinhomes Q9.
+- **Actual:** Zod enum POST còn mã 405 nên `p_branches.<index>.branch_code` bị từ chối.
+- **Root Cause:** Danh mục POST và mapping tên chưa cập nhật theo danh sách chi nhánh mới.
+- **Fix:** DEC-135 cập nhật mã/tên, bổ sung path `body` cho lỗi JSON và test hồi quy.
+- **Verification:** 17/17 test route/view model; HTTP local POST đủ 9 mã trả 200 `image/png`, POST một mã trả 400 kèm path `p_branches`; render PNG thật 1080×1690, đã xem đủ chín hàng, tên Vinhomes Q9 và tỷ lệ âm. Không thay đổi DB.
+
 ## ISSUE-072 — Tin Telegram lỗi đồng bộ quá khó đọc
 
 - **Severity:** P2.
