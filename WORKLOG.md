@@ -1,5 +1,13 @@
 # BikeForce Worklog
 
+## 2026-12-20 — ISSUE-074: Cập nhật POST ảnh Hạt Dẻ lên 10 chi nhánh
+
+Thay mã `157_duong_so_1` bằng `38_bo_bao_tan_thang`, thêm `36_duong_so_17a` và hai tên hiển thị theo CUKCUK. Schema Zod đã lấy số lượng từ danh mục nên nay yêu cầu đúng 10, vẫn báo mã trùng/thiếu. Renderer đo bề rộng tên sau khi chuyển chữ hoa; ảnh 10 hàng cao 1080×1810, khung tổng dưới dòng cuối. Không đổi payload, GET, bảng snapshot, RPC hoặc RLS.
+
+Kiểm chứng: 24/24 test route/view model/ảnh pass, gồm toàn bộ doanh thu 0, mã cũ bị từ chối và khung tổng sau hàng 10; typecheck và ESLint file sửa pass. Tên dài nhất đo 273px trong vùng 365px. `npm run build` đã chạy nhưng fail vì không tải được Google Inter; `npm run lint` toàn repo còn 8 lỗi/2 cảnh báo ở file ngoài task. Không gọi production bằng key n8n.
+
+**Next Exact Steps:** khi môi trường tải được Google Inter, chạy lại `npm run build`; deploy bản sửa rồi gửi payload đủ 10 mã thực qua n8n, xác nhận HTTP 200 PNG 1080×1810. Không dùng payload 9 mã cũ.
+
 ## 2026-12-11 — ISSUE-072: Tin Telegram đồng bộ dễ hiểu
 
 Người dùng cho biết tin lỗi cũ quá dài và khó đọc. Đã đổi wrapper gửi tin tiếng Việt gồm giờ, nguyên nhân, việc cần làm và lưu ý ảnh có thể dùng số liệu cũ; log kỹ thuật chỉ lưu tại máy. Lỗi phiên MISA hướng dẫn đăng nhập lại, lỗi widget hướng dẫn chờ lượt thử lại, lỗi khác hướng dẫn gửi tin để kiểm tra. Smoke test HTTP giả 3 trường hợp PASS; không gửi cảnh báo giả qua Telegram thật. Trước đó lượt lịch 19:12 đã `exit=0`; chưa có lỗi thật mới để quan sát tin thực tế. Trước khi push, test MISA/JWT 3/3 và typecheck pass; full lint còn 8 lỗi/2 cảnh báo cũ ở file khác, build lỗi không tải được Google Inter.

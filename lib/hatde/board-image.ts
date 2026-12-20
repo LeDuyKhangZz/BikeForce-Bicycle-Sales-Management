@@ -156,9 +156,10 @@ function drawBranch(ctx: SKRSContext2D, branch: HatdeBranchViewModel, index: num
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = COLORS.deepInk;
-  const nameSize = fitText(ctx, branch.name, 365, 24, 18, 'HatdeFont');
+  const displayName = branch.name.toUpperCase();
+  const nameSize = fitText(ctx, displayName, 365, 24, 18, 'HatdeFont');
   ctx.font = `700 ${nameSize}px HatdeFont`;
-  ctx.fillText(branch.name.toUpperCase(), 145, y + 40);
+  ctx.fillText(displayName, 145, y + 40);
   ctx.fillStyle = COLORS.darkGreen;
   ctx.font = '700 28px HatdeFont';
   ctx.fillText(branch.revenueDisplay, 145, y + 79);

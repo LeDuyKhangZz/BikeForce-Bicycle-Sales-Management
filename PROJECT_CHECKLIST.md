@@ -1,5 +1,12 @@
 # BikeForce Project Checklist
 
+## 2026-12-20 — ISSUE-074: Ảnh Hạt Dẻ dùng 10 chi nhánh
+
+- [x] Danh mục POST đủ 10 mã, bỏ `157_duong_so_1`, thêm hai tên CUKCUK mới.
+- [x] Kiểm tra đủ 10 mã, không trùng/thiếu; ảnh 1080×1810 có khung tổng dưới hàng thứ 10.
+- [x] 24/24 test liên quan, typecheck và lint file sửa pass.
+- [ ] Build toàn repo: môi trường chưa tải được font Inter từ Google; lint toàn repo còn 8 lỗi/2 cảnh báo ở file khác.
+
 ## 2026-12-11 — ISSUE-072: Tin Telegram lỗi đồng bộ
 
 - [x] Thay log kỹ thuật trong tin bằng giờ, nguyên nhân, hướng dẫn và lưu ý số liệu có thể cũ.

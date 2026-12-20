@@ -1,5 +1,18 @@
 # 12 — Known Issues
 
+## ISSUE-074 — POST ảnh Hạt Dẻ từ chối hai mã chi nhánh CUKCUK mới
+
+- **Severity:** P1.
+- **Status:** CLOSED.
+- **Module:** `lib/hatde/board-branches.ts`, `lib/validation/hatde-board-image.ts`, `lib/hatde/board-image.ts`.
+- **Description:** POST trả 400 khi n8n gửi `38_bo_bao_tan_thang` và `36_duong_so_17a`.
+- **Expected:** Nhận đúng 10 mã hiện hành và xuất ảnh đủ 10 hàng.
+- **Actual:** Whitelist cũ nhận 9 mã, có `157_duong_so_1`.
+- **Root Cause:** Danh mục ảnh POST chưa theo thay đổi CUKCUK.
+- **Fix:** Cập nhật danh mục và tên; schema dùng độ dài danh mục nên tự yêu cầu 10 mã; đo tên đã chuyển chữ hoa trước khi vẽ.
+- **Verification:** Test route, view model và renderer 10 hàng; kiểm ảnh PNG 1080×1810 và build theo WORKLOG.
+
+
 ## ISSUE-073 — POST ảnh Hạt Dẻ trả 400 với mã Vinhomes Q9
 
 - **Severity:** P1.

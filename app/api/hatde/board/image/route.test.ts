@@ -47,7 +47,7 @@ function request(apiKey: string | null = API_KEY) {
 const branchCodes = [
   'lotte_2310', 'lotte_gold_coast', 'lotte_vung_tau', 'vinhomes_q9',
   'passio_dong_den', '333_nguyen_thi_thap', '77_oik_q11',
-  '157_duong_so_1', 'bep_trung_tam',
+  '38_bo_bao_tan_thang', '36_duong_so_17a', 'bep_trung_tam',
 ];
 
 function postBody() {
@@ -184,12 +184,12 @@ describe('POST /api/hatde/board/image', () => {
     mocks.createCanvas.mockReturnValue({ getContext: () => ({}), toBuffer: mocks.toBuffer });
   });
 
-  it('render đủ 9 chi nhánh từ JSON, kể cả doanh thu 0, không đọc hoặc ghi DB', async () => {
+  it('render đủ 10 chi nhánh từ JSON, kể cả doanh thu 0, không đọc hoặc ghi DB', async () => {
     const response = await POST(postRequest(postBody()));
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('image/png');
     expect(response.headers.get('cache-control')).toBe('private, no-store');
-    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1690);
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1810);
     expect(mocks.createClient).not.toHaveBeenCalled();
     expect(mocks.getLatest).not.toHaveBeenCalled();
     const viewModel = mocks.draw.mock.calls[0]?.[1];
@@ -198,7 +198,9 @@ describe('POST /api/hatde/board/image', () => {
       totalRevenueDisplay: '531.000 VND',
       totalTransactionsDisplay: '9',
     });
-    expect(viewModel.branches).toHaveLength(9);
+    expect(viewModel.branches).toHaveLength(10);
+    expect(viewModel.branches).toContainEqual(expect.objectContaining({ code: '38_bo_bao_tan_thang', name: '38 Bờ Bao Tân Thắng' }));
+    expect(viewModel.branches).toContainEqual(expect.objectContaining({ code: '36_duong_so_17a', name: '36 Đường số 17A' }));
     expect(viewModel.branches[0]).toMatchObject({
       rank: 1,
       code: 'lotte_2310',
@@ -207,7 +209,7 @@ describe('POST /api/hatde/board/image', () => {
       vsYesterday: { display: '-95,5%', direction: 'DOWN' },
       vsLastWeek: { display: '+100%', direction: 'UP' },
     });
-    expect(viewModel.branches.filter((branch: { revenueDisplay: string }) => branch.revenueDisplay === '0 VND')).toHaveLength(8);
+    expect(viewModel.branches.filter((branch: { revenueDisplay: string }) => branch.revenueDisplay === '0 VND')).toHaveLength(9);
   });
 
   it.each([null, 'wrong-key'])('chặn POST khi x-api-key thiếu hoặc sai: %s', async (key) => {
@@ -229,10 +231,10 @@ describe('POST /api/hatde/board/image', () => {
     expect(result.details).toContainEqual({ path: 'body', message: 'Body phải là JSON hợp lệ.' });
   });
 
-  it('nhận payload ngày 16/12 đủ 9 mã mới, số 0 và tỷ lệ âm', async () => {
+  it('nhận payload ngày 20/12 đủ 10 mã mới, số 0 và tỷ lệ âm', async () => {
     const body = postBody();
-    body.p_report_date = '2026-12-16';
-    body.p_report_time = '18:02';
+    body.p_report_date = '2026-12-20';
+    body.p_report_time = '08:02';
     body.p_total_revenue = 4_131_000;
     body.p_total_transactions = 75;
     body.p_branches[0] = {
@@ -242,7 +244,7 @@ describe('POST /api/hatde/board/image', () => {
     const response = await POST(postRequest(body));
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toBe('image/png');
-    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1690);
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1810);
     expect(mocks.draw.mock.calls[0]?.[1].branches).toContainEqual(expect.objectContaining({
       code: 'vinhomes_q9', name: 'Vinhomes Q9', revenueDisplay: '0 VND',
     }));
@@ -250,6 +252,21 @@ describe('POST /api/hatde/board/image', () => {
       code: 'lotte_2310', vsYesterday: { value: -62.5, display: '-62,5%', direction: 'DOWN' },
       vsLastWeek: { value: -47.9, display: '-47,9%', direction: 'DOWN' },
     }));
+  });
+
+  it('nhận mẫu 08:02 với toàn bộ doanh thu và giao dịch bằng 0', async () => {
+    const body = postBody();
+    body.p_report_date = '2026-12-20';
+    body.p_report_time = '08:02';
+    body.p_total_revenue = 0;
+    body.p_total_transactions = 0;
+    body.p_branches = body.p_branches.map((branch) => ({
+      ...branch, revenue: 0, transactions: 0, vs_yesterday: -100, vs_last_week: -100,
+    }));
+    const response = await POST(postRequest(body));
+    expect(response.status).toBe(200);
+    expect(mocks.createCanvas).toHaveBeenCalledWith(1080, 1810);
+    expect(mocks.draw.mock.calls[0]?.[1].branches).toHaveLength(10);
   });
 
   it('trả path trường sai và từ chối mã 405 cũ', async () => {
@@ -260,6 +277,17 @@ describe('POST /api/hatde/board/image', () => {
     expect(response.status).toBe(400);
     expect((await response.json()).details).toContainEqual({
       path: 'p_branches.3.branch_code', message: 'Mã chi nhánh không hợp lệ.',
+    });
+  });
+
+  it('từ chối mã 157 cũ', async () => {
+    const body = postBody();
+    body.p_branches = body.p_branches.map((branch, index) =>
+      index === 7 ? { ...branch, branch_code: '157_duong_so_1' } : branch);
+    const response = await POST(postRequest(body));
+    expect(response.status).toBe(400);
+    expect((await response.json()).details).toContainEqual({
+      path: 'p_branches.7.branch_code', message: 'Mã chi nhánh không hợp lệ.',
     });
   });
 
@@ -277,7 +305,7 @@ describe('POST /api/hatde/board/image', () => {
   it('báo cụ thể mã chi nhánh thiếu và trùng', async () => {
     const body = postBody();
     body.p_branches = body.p_branches.map((branch, index) =>
-      index === 8 ? { ...branch, branch_code: 'lotte_2310' } : branch);
+      index === 9 ? { ...branch, branch_code: 'lotte_2310' } : branch);
     const response = await POST(postRequest(body));
     expect(response.status).toBe(400);
     const result = await response.json();
@@ -294,7 +322,7 @@ describe('POST /api/hatde/board/image', () => {
     const missingResponse = await POST(postRequest(missing));
     expect(missingResponse.status).toBe(400);
     expect((await missingResponse.json()).details).toEqual(expect.arrayContaining([
-      expect.objectContaining({ message: 'Phải có đủ 9 chi nhánh.' }),
+      expect.objectContaining({ message: 'Phải có đủ 10 chi nhánh.' }),
       expect.objectContaining({ message: 'Thiếu mã chi nhánh: bep_trung_tam.' }),
     ]));
 

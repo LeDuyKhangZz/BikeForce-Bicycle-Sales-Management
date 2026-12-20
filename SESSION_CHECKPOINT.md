@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-20 — ISSUE-074: POST ảnh Hạt Dẻ 10 chi nhánh
+
+Đã cập nhật danh mục và tên CUKCUK cho POST, bỏ mã `157_duong_so_1`; Zod yêu cầu 10 mã và giữ kiểm tra thiếu/trùng. Renderer căn tên chữ hoa, canvas 1080×1810 và khung tổng sau dòng 10. 24/24 test liên quan, typecheck, lint file sửa pass. Build fail do không tải được Google Inter; full lint còn 8 lỗi/2 cảnh báo cũ. GET, DB/RPC/RLS không thay đổi. Giữ nguyên thay đổi người dùng đã có trong ba file log/checklist và `docs/hidden-report-sync.md`.
+
+**Next Exact Steps:** chạy lại build khi có mạng tới Google Fonts, deploy rồi smoke POST production với 10 mã n8n thật và xác nhận 200 PNG; không gửi key vào log/chat.
+
 ## 2026-12-11 — ISSUE-072: Rút gọn cảnh báo Telegram
 
 Wrapper `scripts/sync-all-reports-hidden.ps1` gửi tin tiếng Việt dễ hiểu khi lần đồng bộ thất bại; log chi tiết vẫn ở `logs/auto-sync.log`. Có phân loại phiên MISA hết hạn và widget chắn thao tác; lỗi khác có hướng dẫn kiểm tra. Test giả lập ở `scripts/test-hidden-sync.ps1` PASS 3 trường hợp, dùng thư mục log riêng để không tranh lock với task thật. Không gửi tin Telegram thật để tránh báo động giả.

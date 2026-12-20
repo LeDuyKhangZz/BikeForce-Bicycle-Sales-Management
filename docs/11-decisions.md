@@ -1,5 +1,15 @@
 # 11 — Decision Log
 
+## DEC-136 — Cập nhật ảnh bảng thi đua Hạt Dẻ lên 10 chi nhánh
+
+- **Date:** 2026-12-20.
+- **Decision:** POST `/api/hatde/board/image` nhận đúng 10 mã trong `HATDE_BOARD_BRANCH_CODES`: thay `157_duong_so_1` bằng `38_bo_bao_tan_thang` và thêm `36_duong_so_17a`. Tên hiển thị là “38 Bờ Bao Tân Thắng” và “36 Đường số 17A”. Giữ kiểm tra số lượng, trùng và thiếu mã; ảnh cao 1810px cho 10 dòng.
+- **Reason:** Tên cửa hàng CUKCUK thay đổi và có chi nhánh mới; danh mục 9 mã khiến POST trả 400.
+- **Alternatives:** Mở rộng whitelist snapshot DB/RPC sẽ ảnh hưởng luồng GET lịch sử dù POST dựng ảnh trực tiếp từ JSON; không cần thiết.
+- **Impact:** Chỉ thay đổi danh mục POST, tên ảnh, test và tài liệu. Format payload, GET, bảng snapshot, RPC và RLS giữ nguyên.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 20/12/2026.
+
+
 ## DEC-135 — Đổi chi nhánh trên ảnh POST Hạt Dẻ sang Vinhomes Q9
 
 - **Date:** 2026-12-16.

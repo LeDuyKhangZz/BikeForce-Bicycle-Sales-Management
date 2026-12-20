@@ -55,7 +55,7 @@ describe('drawHatdeBoardImage', () => {
     expect(getHatdeBoardImageHeight(10)).toBe(1810);
   });
 
-  it('render đủ 9 hàng và khung tổng dưới hàng cuối', async () => {
+  it('render đủ 10 hàng và khung tổng dưới hàng cuối', async () => {
     GlobalFonts.registerFromPath(path.join(process.cwd(), 'public/fonts/NotoSans-Regular.ttf'), 'HatdeFont');
     GlobalFonts.registerFromPath(path.join(process.cwd(), 'public/fonts/NotoSans-Bold.ttf'), 'HatdeFont');
     const report: HatdeSnapshotViewModel = {
@@ -65,12 +65,12 @@ describe('drawHatdeBoardImage', () => {
       reportTime: '11:07',
       totalRevenueDisplay: '531.000 VND',
       totalTransactionsDisplay: '9',
-      branches: Array.from({ length: 9 }, (_, index) => ({
+      branches: Array.from({ length: 10 }, (_, index) => ({
         rank: index + 1,
         code: `branch-${index}`,
-        name: `CHI NHÁNH ${index + 1}`,
-        revenueDisplay: index === 8 ? '0 VND' : '52.000 VND',
-        transactionsDisplay: index === 8 ? '0' : '2',
+        name: index === 9 ? '38 Bờ Bao Tân Thắng' : `CHI NHÁNH ${index + 1}`,
+        revenueDisplay: index === 9 ? '0 VND' : '52.000 VND',
+        transactionsDisplay: index === 9 ? '0' : '2',
         vsYesterday: { value: -95.5, display: '-95,5%', direction: 'DOWN' },
         vsLastWeek: { value: 0, display: '0%', direction: 'UNCHANGED' },
       })),
@@ -84,14 +84,14 @@ describe('drawHatdeBoardImage', () => {
 
     drawHatdeBoardImage(ctx, report, background);
     const png = canvas.toBuffer('image/png');
-    const lastRowBottom = ROWS_TOP + 8 * ROW_STEP + 108;
-    const totalsY = TOTALS_BASE_Y + 2 * ROW_STEP;
+    const lastRowBottom = ROWS_TOP + 9 * ROW_STEP + 108;
+    const totalsY = TOTALS_BASE_Y + 3 * ROW_STEP;
 
-    expect(png.readUInt32BE(20)).toBe(1690);
+    expect(png.readUInt32BE(20)).toBe(1810);
     for (const rank of [1, 2, 3]) {
       expect(fillTextSpy).toHaveBeenCalledWith(String(rank), 88, ROWS_TOP + (rank - 1) * ROW_STEP + 54);
     }
-    expect(fillTextSpy).toHaveBeenCalledWith('CHI NHÁNH 9', expect.any(Number), expect.any(Number));
+    expect(fillTextSpy).toHaveBeenCalledWith('38 BỜ BAO TÂN THẮNG', 145, ROWS_TOP + 9 * ROW_STEP + 40);
     expect(roundRectSpy).toHaveBeenCalledWith(26, totalsY, 1028, 98, 22);
     expect(totalsY).toBeGreaterThan(lastRowBottom);
     expect(totalsY + 98).toBeLessThan(height);
