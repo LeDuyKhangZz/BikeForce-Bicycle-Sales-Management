@@ -53,6 +53,66 @@ describe('drawHatdeBoardImage', () => {
     expect(getHatdeBoardImageHeight(8)).toBe(1570);
     expect(getHatdeBoardImageHeight(9)).toBe(1690);
     expect(getHatdeBoardImageHeight(10)).toBe(1810);
+    expect(getHatdeBoardImageHeight(13)).toBe(2170);
+  });
+
+  it('render đủ 13 hàng và khung tổng dưới hàng cuối không cắt/đè', async () => {
+    GlobalFonts.registerFromPath(path.join(process.cwd(), 'public/fonts/NotoSans-Regular.ttf'), 'HatdeFont');
+    GlobalFonts.registerFromPath(path.join(process.cwd(), 'public/fonts/NotoSans-Bold.ttf'), 'HatdeFont');
+    const names = [
+      'LOTTE 23/10',
+      'LOTTE GOLD COAST NT',
+      'LOTTE VŨNG TÀU',
+      'Vinhomes Q9',
+      'PASSIO ĐỒNG ĐEN',
+      '333 NGUYỄN THỊ THẬP',
+      '77 OIK Q11',
+      '38 Bờ Bao Tân Thắng',
+      '36 Đường số 17A',
+      'BẾP TRUNG TÂM',
+      '157 ĐS 1 Q7',
+      '201 Tạ Quang Bửu Q8',
+      '195A Hoàng Hoa Thám VT',
+    ];
+    const report: HatdeSnapshotViewModel = {
+      id: '17abcf76-a9e4-42e4-8b99-e785b0e39fb3',
+      reportDate: '2026-12-21',
+      reportDateDisplay: '21/12/2026',
+      reportTime: '09:30',
+      totalRevenueDisplay: '32.450.000 VND',
+      totalTransactionsDisplay: '312',
+      branches: names.map((name, index) => ({
+        rank: index + 1,
+        code: `branch-${index}`,
+        name,
+        revenueDisplay: `${(13 - index) * 350}.000 VND`,
+        transactionsDisplay: String((13 - index) * 5),
+        vsYesterday: { value: -95.5, display: '-95,5%', direction: 'DOWN' },
+        vsLastWeek: { value: 0, display: '0%', direction: 'UNCHANGED' },
+      })),
+    };
+    const height = getHatdeBoardImageHeight(report.branches.length);
+    const canvas = createCanvas(HATDE_BOARD_IMAGE_WIDTH, height);
+    const ctx = canvas.getContext('2d');
+    const fillTextSpy = vi.spyOn(ctx, 'fillText');
+    const roundRectSpy = vi.spyOn(ctx, 'roundRect');
+    const background = await loadImage(path.join(process.cwd(), 'public/images/nenhatde.png'));
+
+    drawHatdeBoardImage(ctx, report, background);
+    const png = canvas.toBuffer('image/png');
+    const lastRowBottom = ROWS_TOP + 12 * ROW_STEP + 108;
+    const totalsY = TOTALS_BASE_Y + 6 * ROW_STEP;
+
+    expect(png.readUInt32BE(20)).toBe(2170);
+    for (const rank of [1, 2, 3, 10, 11, 12, 13]) {
+      expect(fillTextSpy).toHaveBeenCalledWith(String(rank), 88, ROWS_TOP + (rank - 1) * ROW_STEP + 54);
+    }
+    expect(fillTextSpy).toHaveBeenCalledWith('157 ĐS 1 Q7', 145, ROWS_TOP + 10 * ROW_STEP + 40);
+    expect(fillTextSpy).toHaveBeenCalledWith('201 TẠ QUANG BỬU Q8', 145, ROWS_TOP + 11 * ROW_STEP + 40);
+    expect(fillTextSpy).toHaveBeenCalledWith('195A HOÀNG HOA THÁM VT', 145, ROWS_TOP + 12 * ROW_STEP + 40);
+    expect(roundRectSpy).toHaveBeenCalledWith(26, totalsY, 1028, 98, 22);
+    expect(totalsY).toBeGreaterThan(lastRowBottom);
+    expect(totalsY + 98).toBeLessThan(height);
   });
 
   it('render đủ 10 hàng và khung tổng dưới hàng cuối', async () => {

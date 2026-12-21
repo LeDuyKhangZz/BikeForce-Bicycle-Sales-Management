@@ -8,6 +8,13 @@ Kiểm chứng: 24/24 test route/view model/ảnh pass, gồm toàn bộ doanh t
 
 **Next Exact Steps:** khi môi trường tải được Google Inter, chạy lại `npm run build`; deploy bản sửa rồi gửi payload đủ 10 mã thực qua n8n, xác nhận HTTP 200 PNG 1080×1810. Không dùng payload 9 mã cũ.
 
+
+## 2026-12-12 — Đồng bộ lại ảnh báo cáo Vy
+
+Theo yêu cầu đồng bộ ngay, lượt thủ công đầu tiên bị sandbox chặn mạng; lượt có quyền mạng lúc 18:20 ghi thành công AMIS 15 dòng và CRM 2 nhân viên nhưng SaleWork gặp 500/403 nên tổng `exit=1`. Thử lại riêng `npm run salework:sync` lúc 18:25–18:26 thành công: 13 tài khoản SaleWork và 2 dòng CRM đã ghi Supabase. Đọc lại báo cáo Vy từ Supabase: 45 hội thoại, 545 tin gửi, 183 tin nhận, 23 gọi đi, 3 gọi đến, 24.44 phút; AMIS đồng bộ 18:20:20 giờ VN, doanh số 34.299.000, công nợ thu 439.000, 4 đơn. Không thay code hoặc schema; không gửi Telegram trong lượt thủ công.
+
+**Next Exact Steps:** tải lại và xuất lại ảnh Vy để thấy số mới; nếu SaleWork lại trả 403, kiểm log lượt lịch kế tiếp và trạng thái phiên nguồn trước khi coi số ngày là mới.
+
 ## 2026-12-11 — ISSUE-072: Tin Telegram đồng bộ dễ hiểu
 
 Người dùng cho biết tin lỗi cũ quá dài và khó đọc. Đã đổi wrapper gửi tin tiếng Việt gồm giờ, nguyên nhân, việc cần làm và lưu ý ảnh có thể dùng số liệu cũ; log kỹ thuật chỉ lưu tại máy. Lỗi phiên MISA hướng dẫn đăng nhập lại, lỗi widget hướng dẫn chờ lượt thử lại, lỗi khác hướng dẫn gửi tin để kiểm tra. Smoke test HTTP giả 3 trường hợp PASS; không gửi cảnh báo giả qua Telegram thật. Trước đó lượt lịch 19:12 đã `exit=0`; chưa có lỗi thật mới để quan sát tin thực tế. Trước khi push, test MISA/JWT 3/3 và typecheck pass; full lint còn 8 lỗi/2 cảnh báo cũ ở file khác, build lỗi không tải được Google Inter.

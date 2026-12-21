@@ -219,39 +219,46 @@ function drawTotals(ctx: SKRSContext2D, report: HatdeBoardViewModel, y: number =
 export function drawHatdeBoardImage(ctx: SKRSContext2D, report: HatdeBoardViewModel, background: Image) {
   const extra = Math.max(0, report.branches.length - BASE_ROWS) * ROW_STEP;
   if (extra > 0) {
+    // Kéo dãn vùng bokeh mềm ở giữa (350..1080) thay vì cắt sát lá cây phía dưới
+    // để không xuất hiện đường nối ngang hay vệt lá bị kéo dãn khi có 10–13+ dòng.
+    const middleStart = 350;
+    const footerStart = 1080;
     const scaleY = background.height / HATDE_BOARD_IMAGE_HEIGHT;
+    const srcMiddleY = middleStart * scaleY;
+    const srcFooterY = footerStart * scaleY;
+
     ctx.drawImage(
       background,
       0,
       0,
       background.width,
-      1235 * scaleY,
+      srcMiddleY,
       0,
       0,
       HATDE_BOARD_IMAGE_WIDTH,
-      1235,
+      middleStart,
     );
     ctx.drawImage(
       background,
       0,
-      1195 * scaleY,
+      srcMiddleY,
       background.width,
-      40 * scaleY,
+      srcFooterY - srcMiddleY,
       0,
-      1235,
+      middleStart,
       HATDE_BOARD_IMAGE_WIDTH,
-      extra,
+      footerStart - middleStart + extra,
     );
     ctx.drawImage(
       background,
       0,
-      1235 * scaleY,
+      srcFooterY,
       background.width,
-      background.height - 1235 * scaleY,
+      background.height - srcFooterY,
       0,
-      1235 + extra,
+      footerStart + extra,
       HATDE_BOARD_IMAGE_WIDTH,
-      HATDE_BOARD_IMAGE_HEIGHT - 1235,
+      HATDE_BOARD_IMAGE_HEIGHT - footerStart,
     );
   } else {
     ctx.drawImage(background, 0, 0, HATDE_BOARD_IMAGE_WIDTH, HATDE_BOARD_IMAGE_HEIGHT);

@@ -6,6 +6,13 @@
 
 **Next Exact Steps:** chạy lại build khi có mạng tới Google Fonts, deploy rồi smoke POST production với 10 mã n8n thật và xác nhận 200 PNG; không gửi key vào log/chat.
 
+
+## 2026-12-12 — Đồng bộ ngay báo cáo Vy
+
+Ảnh người dùng gửi có mốc MISA 11:02. Lượt `-NoTelegram` lúc 18:17 bị sandbox chặn mạng; lượt có quyền mạng 18:20–18:22 cập nhật AMIS 15 dòng và CRM 2 nhân viên nhưng SaleWork lỗi 500/403, `exit=1`. Thử lại riêng `npm run salework:sync` lúc 18:25–18:26 `exit=0`, ghi 13 tài khoản SaleWork và 2 dòng CRM. Đọc trực tiếp từ `getSaleWorkReportByAccountName` sau đồng bộ: Vy 45 hội thoại, 545 gửi, 183 nhận, 23 gọi đi, 3 gọi đến, 24.44 phút; MISA 34.299.000 doanh số, 439.000 công nợ thu, 4 đơn, `syncedAt=2026-12-12T11:20:20.751204+00:00`. Không thay code/schema, không gửi Telegram; file kiểm chứng tạm đã xoá.
+
+**Next Exact Steps:** tải lại trang và xuất lại ảnh Vy, đối chiếu sáu chỉ số và mốc MISA 18:20. Nếu lượt lịch tiếp theo SaleWork lỗi, xem `logs/auto-sync.log` và phiên nguồn; không suy ra số ngày mới chỉ từ việc AMIS/CRM thành công.
+
 ## 2026-12-11 — ISSUE-072: Rút gọn cảnh báo Telegram
 
 Wrapper `scripts/sync-all-reports-hidden.ps1` gửi tin tiếng Việt dễ hiểu khi lần đồng bộ thất bại; log chi tiết vẫn ở `logs/auto-sync.log`. Có phân loại phiên MISA hết hạn và widget chắn thao tác; lỗi khác có hướng dẫn kiểm tra. Test giả lập ở `scripts/test-hidden-sync.ps1` PASS 3 trường hợp, dùng thư mục log riêng để không tranh lock với task thật. Không gửi tin Telegram thật để tránh báo động giả.

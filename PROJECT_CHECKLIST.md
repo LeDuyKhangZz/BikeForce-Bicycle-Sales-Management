@@ -7,6 +7,14 @@
 - [x] 24/24 test liên quan, typecheck và lint file sửa pass.
 - [ ] Build toàn repo: môi trường chưa tải được font Inter từ Google; lint toàn repo còn 8 lỗi/2 cảnh báo ở file khác.
 
+
+## 2026-12-12 — Đồng bộ ảnh Vy
+
+- [x] Đồng bộ AMIS tháng: 15 dòng, mốc Vy 18:20:20 giờ VN.
+- [x] Đồng bộ SaleWork ngày: 13 tài khoản lúc 18:26; CRM: 2 nhân viên, có `VP-TLS-005`.
+- [x] Đọc lại báo cáo Vy từ Supabase: 45 hội thoại, 545 gửi, 183 nhận, 23 gọi đi, 3 gọi đến, 24.44 phút.
+- [ ] Kiểm tra ảnh mới sau khi tải lại trang và xuất lại; ảnh 11:02 là bản cũ.
+
 ## 2026-12-11 — ISSUE-072: Tin Telegram lỗi đồng bộ
 
 - [x] Thay log kỹ thuật trong tin bằng giờ, nguyên nhân, hướng dẫn và lưu ý số liệu có thể cũ.

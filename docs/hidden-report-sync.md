@@ -1,5 +1,9 @@
 # Chạy Scheduled Task đồng bộ ẩn
 
+## Kiểm chứng 12/12/2026 lúc 18:26 — ảnh Vy
+
+Theo yêu cầu đồng bộ ngay, AMIS ghi 15 dòng và CRM ghi 2 nhân viên lúc 18:20; SaleWork của lượt tổng gặp 500/403. Thử lại riêng `npm run salework:sync` thành công lúc 18:26, ghi 13 tài khoản ngày và cập nhật lại CRM. Đọc trực tiếp báo cáo Vy trong Supabase cho 45 hội thoại, 545 tin gửi, 183 tin nhận, 23 gọi đi, 3 gọi đến, 24.44 phút. AMIS tháng có `current_amount=34.299.000`, `receive_amount=439.000`, `no_of_orders=4`, mốc 18:20:20 giờ Việt Nam. Ảnh cũ có mốc 11:02 cần tải lại/xuất lại để thấy dữ liệu mới. Lượt thủ công tắt Telegram; không thay lịch hoặc code.
+
 ## Chẩn đoán 05/12/2026 sau đổi telesale Vy (DEC-126)
 
 Theo ảnh/xác nhận người dùng, chọn biệt danh `Vy Telesale` và giữ khóa `Abraham Kế Toán Bánhàng`; báo cáo đọc CRM `VP-TLS-005`, hiển thị Huỳnh Tố Vy. Script lịch dùng source trong workspace nên nhận mapping mới từ lượt khởi động tiếp theo, web cần deploy riêng. Refresh CRM-only thành công; worker cuộc gọi trả HTTP 200/ghi 1 nhân viên ngày 05/12, chưa có mã Vy. Lượt thử SaleWork có quyền mạng gặp HTTP 403 và `boot-verify-failed-after-3-attempts`, rồi timeout 90 giây chờ Tổng quan; đây là lỗi phiên/nguồn, chưa tới bước chọn tài khoản. Không tuyên bố số liệu Vy đã đầy đủ. Không thay lịch hoặc cấu hình cảnh báo; lượt thử thủ công tắt Telegram.
