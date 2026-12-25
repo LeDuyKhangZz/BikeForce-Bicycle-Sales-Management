@@ -1,5 +1,18 @@
 # 12 — Known Issues
 
+## ISSUE-075 — Cuộc gọi CRM và Report 26 bị 401 dù phiên MISA còn hạn
+
+- **Severity:** P1.
+- **Status:** CLOSED — 2026-12-25.
+- **Module:** `scripts/amis-sync/fetch_call_statistics.py`, `scripts/amis-sync/sync-dashboard-report26.ts`.
+- **Description:** Sau khi đăng nhập lại MISA, số AMIS tháng về bình thường nhưng cuộc gọi CRM và Report 26 vẫn trả 401; script báo nhầm là hết phiên.
+- **Expected:** Phiên còn hạn đọc được Report 70 và Report 26.
+- **Actual:** Cùng token và cookie, cụm `/crm/g1/` trả 401 còn `/crm/g2/` trả 200.
+- **Root Cause:** Hai script ghi cứng cụm `g1`, trong khi trình duyệt của phiên hiện tại gọi `g2`.
+- **Fix:** Gọi `g2` trước; chỉ khi bị 401/403 mới thử `g1`. Cả hai cùng từ chối thì mới báo hết phiên.
+- **Verification:** 7/7 test Python (3 test mới cho thứ tự cụm); chạy thật Report 70 HTTP 200 và Report 26 ghi 11 dòng. Report 70 ngày 18/12 qua `g2` khớp bảng MISA: Vy 33, Hằng 43.
+- **Còn lại:** `fetch_dashboard7.py` và `sync_crm_customers.ts` vẫn trỏ `g1`, chưa kiểm trong lượt này.
+
 ## ISSUE-074 — POST ảnh Hạt Dẻ từ chối hai mã chi nhánh CUKCUK mới
 
 - **Severity:** P1.

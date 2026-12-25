@@ -700,7 +700,7 @@ giao `TargetAmount`, pipeline lưu `null` và ảnh hiển thị `—`, không �
 ## 16. API báo cáo cuộc gọi AMIS — Report 70
 
 `scripts/amis-sync/fetch_call_statistics.py` gọi endpoint nội bộ đã bắt từ trình duyệt:
-`POST /crm/g1/api/report/Report/reportPaging`. Body dùng `ID=70`, `ReportDynamicID=0`,
+`POST /crm/g2/api/report/Report/reportPaging`, bị 401/403 thì thử lại ở cụm `g1` (ISSUE-075). Body dùng `ID=70`, `ReportDynamicID=0`,
 `AnalysisType=2`, `OrganizationUnitID=1`, `IsViewEmployee=true` và danh sách cột được mã hóa Base64
 đúng như trang `/crm/report/view/70/0`.
 

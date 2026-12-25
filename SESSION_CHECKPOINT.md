@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-25 — ISSUE-075: MISA và cuộc gọi CRM đồng bộ lại
+
+Người dùng đã đăng nhập lại MISA trong profile `.playwright-amis-profile`; số MISA mốc 08:21 ngày 25/12. `fetch_call_statistics.py` và `sync-dashboard-report26.ts` gọi cụm `g2`, dự phòng `g1`. Chrome AMIS có thể bị `accounting-overview-read.mjs` của Dashboard bật ở chế độ ẩn; khi đó `--login` không hiện cửa sổ, phải đóng Chrome ẩn và mở lại cùng profile dạng thường. Chạy Vitest từ đường dẫn `C:\` viết hoa; `c:` viết thường làm mọi file test lỗi khởi động. Unit còn 7 test fail và lint còn 8 lỗi/2 cảnh báo ngoài phần sửa.
+
+**Next Exact Steps:** xác nhận lượt lịch kế tiếp `exit=0` trong `logs/auto-sync.log`; kiểm Anh Thy (mốc 10/12) và Bảo Trân (thiếu doanh thu/số đơn).
+
 ## 2026-12-20 — ISSUE-074: POST ảnh Hạt Dẻ 10 chi nhánh
 
 Đã cập nhật danh mục và tên CUKCUK cho POST, bỏ mã `157_duong_so_1`; Zod yêu cầu 10 mã và giữ kiểm tra thiếu/trùng. Renderer căn tên chữ hoa, canvas 1080×1810 và khung tổng sau dòng 10. 24/24 test liên quan, typecheck, lint file sửa pass. Build fail do không tải được Google Inter; full lint còn 8 lỗi/2 cảnh báo cũ. GET, DB/RPC/RLS không thay đổi. Giữ nguyên thay đổi người dùng đã có trong ba file log/checklist và `docs/hidden-report-sync.md`.

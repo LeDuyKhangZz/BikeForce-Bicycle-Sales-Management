@@ -1,5 +1,13 @@
 # BikeForce Worklog
 
+## 2026-12-25 — ISSUE-075: Khôi phục đồng bộ MISA và cuộc gọi CRM
+
+Ảnh cam kết của Thiện trống phần online và dừng số MISA ở 18/12. Lịch đồng bộ không chạy từ 09:01 ngày 22/12 đến 08:11 ngày 25/12 (máy ngủ nhiều lần; chưa rõ vì sao có lúc máy thức mà lịch không chạy), và profile Chrome AMIS dùng chung mất phiên đăng nhập. Đã mở lại đúng profile đó dạng cửa sổ thường để người dùng đăng nhập; lượt 08:20 ghi số MISA mới cho 15 dòng. Cuộc gọi CRM và Report 26 vẫn 401 do ghi cứng cụm `g1`; đã đổi sang `g2`, dự phòng `g1`.
+
+Kiểm chứng: Python 7/7, typecheck, ESLint file sửa, build pass; chạy thật Report 70 HTTP 200 (hôm nay 0 cuộc gọi lúc 08:34) và Report 26 ghi 11 dòng. Unit toàn repo 1079/1087 khi chạy song song với build; `survey-overlay` quá giờ do tải máy, chạy riêng pass. Còn 7 test fail ở 4 file không import các script đã sửa. Integration/RLS chưa chạy. Lint toàn repo còn 8 lỗi/2 cảnh báo ở file khác.
+
+**Next Exact Steps:** xem lượt lịch kế tiếp trong `logs/auto-sync.log` có `exit=0`; tìm lý do Anh Thy đứng ở mốc 10/12 và Bảo Trân thiếu doanh thu/số đơn; Admin nhập chỉ tiêu Doanh số tháng 12 ở `/admin/targets`.
+
 ## 2026-12-20 — ISSUE-074: Cập nhật POST ảnh Hạt Dẻ lên 10 chi nhánh
 
 Thay mã `157_duong_so_1` bằng `38_bo_bao_tan_thang`, thêm `36_duong_so_17a` và hai tên hiển thị theo CUKCUK. Schema Zod đã lấy số lượng từ danh mục nên nay yêu cầu đúng 10, vẫn báo mã trùng/thiếu. Renderer đo bề rộng tên sau khi chuyển chữ hoa; ảnh 10 hàng cao 1080×1810, khung tổng dưới dòng cuối. Không đổi payload, GET, bảng snapshot, RPC hoặc RLS.

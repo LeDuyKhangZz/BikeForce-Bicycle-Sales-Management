@@ -9,7 +9,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 // ghi vao file nay, nen bat buoc ghi de bien ke thua de khong dung token cu.
 config({ path: resolve(here, '.env'), quiet: true, override: true });
 
-const reportUrl = 'https://amisapp.misa.vn/crm/g1/api/report/report/Grid';
+// MISA định tuyến phiên vào cụm g1 hoặc g2; gọi sai cụm bị 401 dù token còn hạn.
+const primaryReportUrl = 'https://amisapp.misa.vn/crm/g2/api/report/report/Grid';
+const fallbackReportUrl = 'https://amisapp.misa.vn/crm/g1/api/report/report/Grid';
 const dashboardSyncUrl = process.env.DASHBOARD_REPORT26_SYNC_URL?.trim() || '';
 const dashboardSyncSecret = process.env.DASHBOARD_REPORT_SYNC_SECRET?.trim() || '';
 
@@ -60,7 +62,7 @@ async function main(): Promise<void> {
   const requestedMonth = requestedMonthIndex >= 0 ? process.argv[requestedMonthIndex + 1] : undefined;
   const month = requestedMonth || getVietnamCurrentMonth();
   const parameters = reportParameters(month);
-  const response = await fetch(reportUrl, {
+  const requestReport = (url: string) => fetch(url, {
     method: 'POST',
     headers: {
       Accept: 'application/json, text/plain, */*', Authorization: `Bearer ${token}`,
@@ -71,6 +73,8 @@ async function main(): Promise<void> {
     body: JSON.stringify({ ID: 26, IsGetCache: false, Data: parameters }),
     cache: 'no-store',
   });
+  let response = await requestReport(primaryReportUrl);
+  if (response.status === 401 || response.status === 403) response = await requestReport(fallbackReportUrl);
   if (!response.ok) throw new Error(`AMIS Report 26 HTTP ${response.status}`);
 
   const report = await response.json() as { Success?: boolean; Data?: unknown[]; SummaryData?: Record<string, unknown> };

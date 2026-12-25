@@ -1,5 +1,12 @@
 # BikeForce Project Checklist
 
+## 2026-12-25 — ISSUE-075: Cuộc gọi CRM và Report 26 bị 401
+
+- [x] Gọi cụm `g2`, dự phòng `g1`; chỉ báo hết phiên khi cả hai từ chối.
+- [x] Python 7/7, typecheck, lint file sửa, build pass; chạy thật hai nguồn thành công.
+- [ ] Unit toàn repo: 7 test fail ở 4 file khác; lint toàn repo còn 8 lỗi/2 cảnh báo ở file khác.
+- [ ] Kiểm Anh Thy và Bảo Trân thiếu số MISA.
+
 ## 2026-12-20 — ISSUE-074: Ảnh Hạt Dẻ dùng 10 chi nhánh
 
 - [x] Danh mục POST đủ 10 mã, bỏ `157_duong_so_1`, thêm hai tên CUKCUK mới.

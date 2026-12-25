@@ -37,7 +37,11 @@ HERE = Path(__file__).resolve().parent
 load_dotenv(HERE / ".env")
 load_dotenv(HERE.parent.parent / ".env.local")
 
-API_URL = "https://amisapp.misa.vn/crm/g1/api/report/Report/reportPaging"
+# MISA định tuyến phiên đăng nhập vào cụm g1 hoặc g2; gọi sai cụm bị 401 dù token còn hạn.
+API_URLS = (
+    "https://amisapp.misa.vn/crm/g2/api/report/Report/reportPaging",
+    "https://amisapp.misa.vn/crm/g1/api/report/Report/reportPaging",
+)
 REPORT_URL = "https://amisapp.misa.vn/crm/report/view/70/0"
 REPORT_ID = 70
 PAGE_SIZE = 100
@@ -181,12 +185,15 @@ def fetch(report_day: datetime) -> dict[str, Any]:
     if COOKIE:
         headers["Cookie"] = COOKIE
 
-    response = requests.post(
-        API_URL,
-        headers=headers,
-        json=request_body(report_day),
-        timeout=90,
-    )
+    for api_url in API_URLS:
+        response = requests.post(
+            api_url,
+            headers=headers,
+            json=request_body(report_day),
+            timeout=90,
+        )
+        if response.status_code not in (401, 403):
+            break
 
     if response.status_code in (401, 403):
         stop("Phiên AMIS đã hết hạn. Chạy lại amis-harvest.ts --login để lấy token mới.")
