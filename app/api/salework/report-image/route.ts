@@ -13,6 +13,7 @@ import {
   buildSaleWorkReportImageUrl,
   ECOMMERCE_REPORT_ACCOUNT,
   getSaleWorkReportBackgroundPath,
+  resolveReportAccountName,
 } from '@/lib/reports/salework-image-accounts';
 import { getLatestPancakeReportForImage } from '@/services/pancake-reports';
 import { getAdFinanceRows } from '@/services/ad-finance';
@@ -76,7 +77,7 @@ export async function GET(request: Request) {
   }
 
   const url = new URL(request.url);
-  const accountName = url.searchParams.get('account');
+  const accountName = resolveReportAccountName(url.searchParams.get('account') ?? '');
 
   // Không truyền ?account= → trả về danh sách tài khoản hiện có để n8n biết cần gọi những gì
   if (!accountName) {

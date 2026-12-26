@@ -1,5 +1,11 @@
 # BikeForce Project Checklist
 
+## 2026-12-26 — Đổi người phụ trách sàn TMĐT (DEC-137)
+
+- [x] Ảnh, trang Sàn TMĐT, Xem trước và danh sách n8n dùng Trịnh Vũ Phương Uyên, `VP-VHSTM-002`; URL tên cũ vẫn chạy.
+- [x] Typecheck, lint file sửa, build pass; đã xem PNG mẫu.
+- [ ] Chạy E2E và kiểm ảnh production sau deploy.
+
 ## 2026-12-25 — ISSUE-075: Cuộc gọi CRM và Report 26 bị 401
 
 - [x] Gọi cụm `g2`, dự phòng `g1`; chỉ báo hết phiên khi cả hai từ chối.

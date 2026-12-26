@@ -3,16 +3,16 @@ import { expect, test } from '@playwright/test';
 import { E2E_ADMIN_EMAIL } from './accounts';
 import { expectNoHorizontalScroll, signIn } from './helpers';
 
-test('Admin xem trước ảnh Sàn TMĐT của Nguyễn Ngọc Triết', async ({ page }) => {
+test('Admin xem trước ảnh Sàn TMĐT của Trịnh Vũ Phương Uyên', async ({ page }) => {
   await signIn(page, E2E_ADMIN_EMAIL);
   await page.goto('/admin/report-previews');
 
-  await page.getByRole('link', { name: 'Xem trước báo cáo Sàn TMĐT của Nguyễn Ngọc Triết' }).click();
+  await page.getByRole('link', { name: 'Xem trước báo cáo Sàn TMĐT của Trịnh Vũ Phương Uyên' }).click();
 
-  await expect(page.getByText('Báo cáo Sàn TMĐT từ Pancake của Nguyễn Ngọc Triết.')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Bản xem trước báo cáo Sàn TMĐT của Nguyễn Ngọc Triết' })).toHaveAttribute(
+  await expect(page.getByText('Báo cáo Sàn TMĐT từ Pancake của Trịnh Vũ Phương Uyên.')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Bản xem trước báo cáo Sàn TMĐT của Trịnh Vũ Phương Uyên' })).toHaveAttribute(
     'src',
-    '/api/salework/report-image?account=Nguy%E1%BB%85n%20Ng%E1%BB%8Dc%20Tri%E1%BA%BFt',
+    '/api/salework/report-image?account=Tr%E1%BB%8Bnh%20V%C5%A9%20Ph%C6%B0%C6%A1ng%20Uy%C3%AAn',
   );
   await expectNoHorizontalScroll(page);
 });

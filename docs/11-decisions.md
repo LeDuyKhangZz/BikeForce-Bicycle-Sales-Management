@@ -1,5 +1,14 @@
 # 11 — Decision Log
 
+## DEC-137 — Báo cáo sàn TMĐT chuyển sang VP-VHSTM-002 Trịnh Vũ Phương Uyên
+
+- **Date:** 2026-12-26.
+- **Decision:** Người phụ trách báo cáo sàn TMĐT là Trịnh Vũ Phương Uyên, mã `VP-VHSTM-002`, thay Nguyễn Ngọc Triết. Ảnh, trang Sàn TMĐT, trang Xem trước và danh sách account cho n8n dùng tên mới; ảnh và hai trang Admin hiện thêm mã. Tên và mã khai báo ở `lib/reports/salework-image-accounts.ts`. URL ảnh theo tên cũ vẫn trả báo cáo của người mới.
+- **Reason:** Người dùng yêu cầu đổi người phụ trách.
+- **Alternatives:** Sửa `employee_name`, constraint và RPC trong DB như lần sửa tên trước sẽ gán các ngày cũ cho người mới và buộc deploy phải chờ migration.
+- **Impact:** Không đổi schema, RPC, RLS hay số liệu. Cột `pancake_daily_reports.employee_name` vẫn ghi tên cũ, không dùng để hiển thị.
+- **Status:** APPROVED — yêu cầu trực tiếp của người dùng ngày 26/12/2026.
+
 ## DEC-136 — Cập nhật ảnh bảng thi đua Hạt Dẻ lên 10 chi nhánh
 
 - **Date:** 2026-12-20.

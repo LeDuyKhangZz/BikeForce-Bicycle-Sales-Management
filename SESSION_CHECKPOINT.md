@@ -1,5 +1,11 @@
 # BikeForce Session Checkpoint
 
+## 2026-12-26 — DEC-137: Báo cáo sàn TMĐT của Trịnh Vũ Phương Uyên
+
+Tên và mã `VP-VHSTM-002` khai báo ở `lib/reports/salework-image-accounts.ts`; `resolveReportAccountName()` giữ URL cũ theo tên Triết. DB cố ý không đổi, `employee_name` vẫn là tên cũ. Ba migration `20261225*` chưa commit là việc riêng, không thuộc thay đổi này.
+
+**Next Exact Steps:** sau deploy, mở `/admin/report-previews?ecommerce=1#report-preview` xác nhận ảnh hiện `Trịnh Vũ Phương Uyên` và `VP-VHSTM-002`. Nếu n8n có bước lọc theo tên cũ, đổi sang tên mới.
+
 ## 2026-12-25 — ISSUE-075: MISA và cuộc gọi CRM đồng bộ lại
 
 Người dùng đã đăng nhập lại MISA trong profile `.playwright-amis-profile`; số MISA mốc 08:21 ngày 25/12. `fetch_call_statistics.py` và `sync-dashboard-report26.ts` gọi cụm `g2`, dự phòng `g1`. Chrome AMIS có thể bị `accounting-overview-read.mjs` của Dashboard bật ở chế độ ẩn; khi đó `--login` không hiện cửa sổ, phải đóng Chrome ẩn và mở lại cùng profile dạng thường. Chạy Vitest từ đường dẫn `C:\` viết hoa; `c:` viết thường làm mọi file test lỗi khởi động. Unit còn 7 test fail và lint còn 8 lỗi/2 cảnh báo ngoài phần sửa.

@@ -87,6 +87,9 @@ describe('buildEcommerceReportViewModel', () => {
   it('giữ tổng quan Việt Nam và tách TikTok Singapore bằng SGD', () => {
     const result = buildEcommerceReportViewModel(REPORT);
 
+    // DB còn tên người cũ, báo cáo phải hiện người phụ trách mới (DEC-137).
+    expect(result?.employeeName).toBe('Trịnh Vũ Phương Uyên');
+    expect(result?.employeeCode).toBe('VP-VHSTM-002');
     expect(result?.metrics[1]?.display).toBe('1.834.650 ₫');
     expect(result?.metrics[2]).toEqual({ label: 'Đơn hủy', display: '0' });
     expect(result?.cancelledNote).toBe(

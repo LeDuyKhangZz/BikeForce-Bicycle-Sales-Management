@@ -1,5 +1,9 @@
 # 01 — Business Analysis (Phân tích nghiệp vụ)
 
+## 26/12/2026 — Người phụ trách sàn TMĐT (DEC-137)
+
+Báo cáo sàn TMĐT thuộc Trịnh Vũ Phương Uyên, mã `VP-VHSTM-002`, thay Nguyễn Ngọc Triết. Số liệu và nguồn Pancake không đổi.
+
 ## 09/12/2026 — Tiền nạp Ads trên báo cáo Nguyễn Ngọc Triết (DEC-134)
 
 Hai chỉ số “TikTok · Tiền nạp Ads” và “Shopee · Tiền nạp Ads” trên báo cáo Sàn TMĐT chỉ tính tổng các khoản nạp phát sinh trong **tháng hiện tại theo giờ Việt Nam**, không lấy tổng lũy kế. Giá trị hiển thị dạng `10.000.000/T12`; sang tháng 1 chỉ cộng các lần nạp tháng 1 và hiển thị `/T1`. Tiền nạp trước lúc bắt đầu lưu lịch sử chỉ có số dư mở đầu, không được gán vào tháng hiện tại. Tổng lũy kế vẫn có trong form Admin để đối chiếu.

@@ -1,5 +1,9 @@
 import { formatCurrencySGDFromCents, formatCurrencyVND } from '@/lib/currency';
 import { formatVietnamDate, formatVietnamDateTime } from '@/lib/date';
+import {
+  ECOMMERCE_REPORT_ACCOUNT,
+  ECOMMERCE_REPORT_EMPLOYEE_CODE,
+} from '@/lib/reports/salework-image-accounts';
 import type { Database } from '@/types/database.types';
 
 type PancakeDailyReportRow = Database['public']['Tables']['pancake_daily_reports']['Row'];
@@ -23,6 +27,7 @@ export type EcommerceReportData = {
 
 export type EcommerceReportViewModel = {
   employeeName: string;
+  employeeCode: string;
   reportDate: string;
   syncedAt: string;
   cancelledNote?: string;
@@ -101,7 +106,9 @@ export function buildEcommerceReportViewModel(
       ? `${daily.cancelled_count} (${cancelledValueDisplay} · mất ${cancelledLossDisplay})`
       : String(daily.cancelled_count);
   return {
-    employeeName: daily.employee_name,
+    // Cột employee_name trong DB còn tên người phụ trách cũ; tên hiển thị lấy từ đây (DEC-137).
+    employeeName: ECOMMERCE_REPORT_ACCOUNT,
+    employeeCode: ECOMMERCE_REPORT_EMPLOYEE_CODE,
     reportDate: formatVietnamDate(daily.report_date),
     syncedAt: formatVietnamDateTime(daily.synced_at),
     cancelledNote: `Tổng giá trị đơn hàng bị hủy là ${cancelledValueDisplay} — số tiền shop bị mất/phải trả là ${cancelledLossDisplay}.`,

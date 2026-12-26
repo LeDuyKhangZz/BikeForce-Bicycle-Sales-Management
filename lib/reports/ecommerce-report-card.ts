@@ -120,7 +120,7 @@ export function drawEcommerceReportCard(ctx: EcommerceCanvas2DLike, report: Ecom
   ctx.fillStyle = '#ffffff'; ctx.font = '700 16px ReportFont-Bold'; ctx.fillText('Báo cáo Sàn TMĐT', 64, 76);
   ctx.fillStyle = RED; ctx.font = '700 27px ReportFont-Bold';
   ctx.fillText(report.employeeName, 38, 116); ctx.fillStyle = MUTED; ctx.font = '400 13px ReportFont';
-  ctx.fillText(`Dữ liệu ngày ${report.reportDate}`, 38, 141);
+  ctx.fillText(`${report.employeeCode} · Dữ liệu ngày ${report.reportDate}`, 38, 141);
   ctx.fillStyle = 'rgba(255, 245, 220, 0.96)'; roundedRect(ctx, 416, 31, 95, 113, 12); ctx.fill();
   ctx.strokeStyle = '#9f6330'; ctx.lineWidth = 1; roundedRect(ctx, 416.5, 31.5, 94, 112, 12); ctx.stroke();
   const dateParts = /^(?:(.+?),\s*)?(\d{2})\/(\d{2})\/(\d{4})$/.exec(report.reportDate);

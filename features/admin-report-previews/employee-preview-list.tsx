@@ -5,7 +5,11 @@ import { buttonClassName } from '@/components/ui/button';
 import { Card, CardTitle } from '@/components/ui/card';
 import { LinkSpinner } from '@/components/ui/link-spinner';
 import { shareImageViewPath, type ShareCardVariant } from '@/lib/reports/share-card';
-import { buildSaleWorkReportImageUrl, ECOMMERCE_REPORT_ACCOUNT } from '@/lib/reports/salework-image-accounts';
+import {
+  buildSaleWorkReportImageUrl,
+  ECOMMERCE_REPORT_ACCOUNT,
+  ECOMMERCE_REPORT_EMPLOYEE_CODE,
+} from '@/lib/reports/salework-image-accounts';
 import { getSaleWorkDisplayName } from '@/lib/salework/sales-account-map';
 import type { SalesDailyPreviewOption } from '@/services/profiles';
 import type { SaleWorkReport } from '@/services/salework';
@@ -102,7 +106,7 @@ export function EmployeePreviewList({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-heading">{ECOMMERCE_REPORT_ACCOUNT}</p>
-              <p className="text-sm text-muted-foreground">Đơn hàng, doanh thu, Ads và nguồn Shopee/Tiktok</p>
+              <p className="text-sm text-muted-foreground">{ECOMMERCE_REPORT_EMPLOYEE_CODE} · Đơn hàng, doanh thu, Ads và nguồn Shopee/Tiktok</p>
             </div>
             <Link
               href="/admin/report-previews?ecommerce=1#report-preview"

@@ -1,4 +1,12 @@
-export const ECOMMERCE_REPORT_ACCOUNT = 'Nguyễn Ngọc Triết';
+export const ECOMMERCE_REPORT_ACCOUNT = 'Trịnh Vũ Phương Uyên';
+export const ECOMMERCE_REPORT_EMPLOYEE_CODE = 'VP-VHSTM-002';
+
+/** Người phụ trách cũ: URL n8n đã lưu theo tên này vẫn phải ra báo cáo sàn hiện tại (DEC-137). */
+const LEGACY_ECOMMERCE_REPORT_ACCOUNT = 'Nguyễn Ngọc Triết';
+
+export function resolveReportAccountName(accountName: string): string {
+  return accountName === LEGACY_ECOMMERCE_REPORT_ACCOUNT ? ECOMMERCE_REPORT_ACCOUNT : accountName;
+}
 
 export const DEFAULT_REPORT_BACKGROUND_PATH = '/images/background2010.png';
 export const HALLOWEEN_REPORT_BACKGROUND_PATH = '/images/halloween-report-background.png';

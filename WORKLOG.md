@@ -1,5 +1,13 @@
 # BikeForce Worklog
 
+## 2026-12-26 — Báo cáo sàn TMĐT chuyển sang Trịnh Vũ Phương Uyên (DEC-137)
+
+Đổi người phụ trách từ Nguyễn Ngọc Triết sang Trịnh Vũ Phương Uyên, mã `VP-VHSTM-002`, trên ảnh, trang Sàn TMĐT, trang Xem trước và danh sách account n8n. URL ảnh theo tên cũ vẫn chạy. Không sửa DB: cột `employee_name` còn tên cũ, không dùng để hiển thị.
+
+Kiểm chứng: typecheck, lint file sửa và build pass; đã dựng và xem PNG 1080×1920 bằng dữ liệu mẫu. Unit 1081/1088, 7 test fail cũ ở 4 file ngoài phần sửa. E2E đã cập nhật nhưng chưa chạy; RLS không chạy vì không đổi DB.
+
+**Next Exact Steps:** sau deploy, mở `/admin/report-previews?ecommerce=1#report-preview` xác nhận ảnh hiện `Trịnh Vũ Phương Uyên` và `VP-VHSTM-002`. Nếu n8n có bước lọc theo tên cũ, đổi sang tên mới.
+
 ## 2026-12-25 — ISSUE-075: Khôi phục đồng bộ MISA và cuộc gọi CRM
 
 Ảnh cam kết của Thiện trống phần online và dừng số MISA ở 18/12. Lịch đồng bộ không chạy từ 09:01 ngày 22/12 đến 08:11 ngày 25/12 (máy ngủ nhiều lần; chưa rõ vì sao có lúc máy thức mà lịch không chạy), và profile Chrome AMIS dùng chung mất phiên đăng nhập. Đã mở lại đúng profile đó dạng cửa sổ thường để người dùng đăng nhập; lượt 08:20 ghi số MISA mới cho 15 dòng. Cuộc gọi CRM và Report 26 vẫn 401 do ghi cứng cụm `g1`; đã đổi sang `g2`, dự phòng `g1`.

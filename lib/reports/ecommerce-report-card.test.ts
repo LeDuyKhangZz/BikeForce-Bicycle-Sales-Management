@@ -7,6 +7,7 @@ import {
 import {
   buildSaleWorkReportImageUrl,
   ECOMMERCE_REPORT_ACCOUNT,
+  ECOMMERCE_REPORT_EMPLOYEE_CODE,
 } from '@/lib/reports/salework-image-accounts';
 
 function recordingContext(): { context: EcommerceCanvas2DLike; texts: string[] } {
@@ -28,10 +29,10 @@ function recordingContext(): { context: EcommerceCanvas2DLike; texts: string[] }
 }
 
 describe('ảnh báo cáo Sàn TMĐT', () => {
-  it('sinh URL n8n cho Nguyễn Ngọc Triết bằng cùng API key', () => {
-    expect(ECOMMERCE_REPORT_ACCOUNT).toBe('Nguyễn Ngọc Triết');
+  it('sinh URL n8n cho Trịnh Vũ Phương Uyên bằng cùng API key', () => {
+    expect(ECOMMERCE_REPORT_ACCOUNT).toBe('Trịnh Vũ Phương Uyên');
     expect(buildSaleWorkReportImageUrl(ECOMMERCE_REPORT_ACCOUNT, 'key test')).toBe(
-      '/api/salework/report-image?account=Nguy%E1%BB%85n%20Ng%E1%BB%8Dc%20Tri%E1%BA%BFt&key=key%20test',
+      '/api/salework/report-image?account=Tr%E1%BB%8Bnh%20V%C5%A9%20Ph%C6%B0%C6%A1ng%20Uy%C3%AAn&key=key%20test',
     );
   });
 
@@ -39,6 +40,7 @@ describe('ảnh báo cáo Sàn TMĐT', () => {
     const { context, texts } = recordingContext();
     drawEcommerceReportCard(context, {
       employeeName: ECOMMERCE_REPORT_ACCOUNT,
+      employeeCode: ECOMMERCE_REPORT_EMPLOYEE_CODE,
       reportDate: 'Thứ Năm, 08/10/2026',
       syncedAt: '08/10/2026, 23:50',
       metrics: [
@@ -80,6 +82,7 @@ describe('ảnh báo cáo Sàn TMĐT', () => {
       'Nguồn Việt Nam', 'Nguồn Singapore', 'Shopee', 'Tiktok', 'S$3.49',
       'Tổng giá trị đơn hàng bị hủy là 0\u00a0₫ — số tiền shop bị mất/phải trả là 0\u00a0₫.',
     ]));
+    expect(texts).toContain('VP-VHSTM-002 · Dữ liệu ngày Thứ Năm, 08/10/2026');
     expect(texts).not.toContain('Đơn từ Ads');
     expect(texts).not.toContain('GMV Ads');
     expect(texts).toContain('Thứ Năm');
@@ -96,6 +99,7 @@ describe('ảnh báo cáo Sàn TMĐT', () => {
     const { context, texts } = recordingContext();
     drawEcommerceReportCard(context, {
       employeeName: ECOMMERCE_REPORT_ACCOUNT,
+      employeeCode: ECOMMERCE_REPORT_EMPLOYEE_CODE,
       reportDate: '27/10/2026',
       syncedAt: '27/10/2026, 17:00',
       cancelledNote:
